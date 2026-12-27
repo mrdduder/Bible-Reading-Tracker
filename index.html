@@ -39,7 +39,7 @@ window.paintTheme()})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark}
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--p);outline-offs
 .bar{position:sticky;top:0;z-index:30;background-color:var(--sf);flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
 .r1,.r2{display:flex;align-items:center;gap:8px}
 .r2{margin-top:8px}
-h1{flex:1;min-width:0;margin:0;font:400 clamp(14px,4.3vw,18px)/1.2 Marcellus,Optima,Candara,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap}
 .ico{flex:none;background:var(--pc);color:var(--opc);border-radius:999px;width:40px;height:40px;font-size:20px;line-height:1;padding-bottom:4px}
 .vseg{flex:none;display:flex;border:1px solid var(--ov);border-radius:999px;overflow:hidden}
 .vseg button{height:40px;padding:0 13px;font-weight:600;font-size:14px}
@@ -282,7 +282,7 @@ h1{flex:1;min-width:0;margin:0;font:400 clamp(14px,4.3vw,18px)/1.2 Marcellus,Opt
 
 <script>
 'use strict';
-const BUILD='1.1.1';
+const BUILD='1.1.2';
 const PREVIEW=!!window.BIBLE_PREVIEW;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
