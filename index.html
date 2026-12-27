@@ -6,7 +6,7 @@
 <title>The Books of the Bible</title>
 <!--APP-->
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="open-bible-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bible">
@@ -131,6 +131,10 @@ h1{flex:1;min-width:0;margin:0;font:400 clamp(14px,4.3vw,18px)/1.2 Marcellus,Opt
 .chs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;justify-items:center}
 .ch{width:48px;height:48px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mu) 55%,var(--ov));font-size:17px;font-weight:500;transition:transform .12s,background .12s}
 .ch.on{background:var(--p);border-color:var(--p);color:var(--onp);font-weight:600}
+.chs,.sel .tiles,.sel .rows{touch-action:pan-y}
+.sl .ch:active,.sl .t:active{transform:none}
+.sl .ch.cur,.sl .t.cur{transform:scale(1.08)}
+.tip{margin:-2px 2px 12px;font-size:13px;color:var(--mu)}
 .ch.fl{animation:fl 1.1s ease 2}
 @keyframes fl{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 5px color-mix(in srgb,var(--p) 45%,transparent)}}
 
@@ -152,7 +156,15 @@ h1{flex:1;min-width:0;margin:0;font:400 clamp(14px,4.3vw,18px)/1.2 Marcellus,Opt
 .x:disabled{opacity:.3}
 #bk h2{text-align:center}
 #bk{top:var(--hh,104px)}
-#bk .sh{max-height:100%}
+#bk .sh{height:100%;max-height:100%}
+#bkT{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;height:42px;padding:0 10px 0 12px;border-radius:999px;background:var(--sch);font-size:clamp(16px,4.7vw,20px);font-weight:600;white-space:nowrap}
+#bkT span{overflow:hidden;text-overflow:ellipsis}
+#bk .sh-h{gap:6px}
+#bkT svg{flex:none;width:14px;height:14px;transition:transform .2s}
+#bkT[aria-expanded="true"]{background:var(--pc);color:var(--opc)}
+#bkT[aria-expanded="true"] svg{transform:rotate(180deg)}
+.t.here{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.t.full.here{box-shadow:0 0 0 2px var(--sc),0 0 0 4.5px var(--ink)}
 .ov.top{align-items:flex-start}
 .ov.top .sh{border-radius:0 0 28px 28px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;animation:down .2s ease}
 .srb{display:flex;gap:8px;align-items:center}
@@ -215,7 +227,7 @@ h1{flex:1;min-width:0;margin:0;font:400 clamp(14px,4.3vw,18px)/1.2 Marcellus,Opt
 <div class="sbar" id="sbar" hidden><b id="sbN"></b><button id="sbU">Uncheck</button><button class="pri" id="sbR">Mark read</button></div>
 
 <div class="ov" id="bk" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="bkT">
- <div class="sh-h"><button class="x nv" id="bkP" aria-label="Previous book">‹</button><h2 id="bkT"></h2><button class="x nv" id="bkN" aria-label="Next book">›</button><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><button class="x nv" id="bkP" aria-label="Previous book">‹</button><h2><button id="bkT" aria-expanded="false"><span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h2><button class="x nv" id="bkN" aria-label="Next book">›</button><button class="x" data-x aria-label="Close">✕</button></div>
  <div id="bkC"></div>
 </div></div>
 
@@ -269,7 +281,7 @@ h1{flex:1;min-width:0;margin:0;font:400 clamp(14px,4.3vw,18px)/1.2 Marcellus,Opt
 
 <script>
 'use strict';
-const BUILD='1.0.0';
+const BUILD='1.1.0';
 const PREVIEW=!!window.BIBLE_PREVIEW;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -431,7 +443,7 @@ function drawCard(){
   $('tt').textContent=n.toLocaleString('en-US')+' of '+TOTAL.toLocaleString('en-US')+' chapters';
   const u=nextUp();$('bNext').textContent=u?(n?'Next: ':'Start: ')+u.b.n+' '+u.c:'All 66 books read';$('bNext').disabled=!u;
 }
-const tile=b=>{const f=cnt(b)===b.c,k=picked.has(b.i);return`<button class="t${f?' full':''}${k?' pk':''}" data-b="${b.i}" style="--w:${pct(b)}%" aria-label="${b.n}, ${say(b)}"${picking?` aria-pressed="${k}"`:''}><span>${b.s}</span></button>`};
+const tile=(b,here)=>{const f=cnt(b)===b.c,k=picked.has(b.i);return`<button class="t${f?' full':''}${k?' pk':''}${here===true?' here':''}" data-b="${b.i}" style="--w:${pct(b)}%" aria-label="${b.n}, ${say(b)}"${picking?` aria-pressed="${k}"`:''}><span>${b.s}</span></button>`};
 const row=b=>{ // the circle marks the whole book, the name opens its chapters
   const f=cnt(b)===b.c,k=picked.has(b.i),name=`<button class="nm" data-b="${b.i}">${b.n}<em>${shortSay(b)}</em></button>`;
   const dot=picking?`<button class="dot" data-b="${b.i}" aria-pressed="${k}" aria-label="Select ${b.n}">`:`<button class="dot" data-one="${b.i}" role="checkbox" aria-checked="${f}" aria-label="${b.n}, whole book">`;
@@ -445,7 +457,7 @@ function section(nt,cls,fn){
 const chapters=b=>{
   const n=cnt(b),f=n===b.c;let h='';
   for(let c=1;c<=b.c;c++)h+=`<button class="ch${has(b,c)?' on':''}" data-ch="${c}" role="checkbox" aria-checked="${has(b,c)}" aria-label="${b.n} ${c}">${c}</button>`;
-  return`<div class="bk-h"><p>${f?'All '+b.c+' read':n+' of '+b.c+' read'}</p><button class="pri mk${f?' off':''}" data-mk="${f?0:1}">${f?'Uncheck whole book':'Mark whole book read'}</button></div><div class="chs" data-bk="${b.i}">${h}</div>`;
+  return`<div class="bk-h"><p>${f?'All '+b.c+' read':n+' of '+b.c+' read'}</p><button class="pri mk${f?' off':''}" data-mk="${f?0:1}">${f?'Uncheck whole book':'Mark whole book read'}</button></div>${b.c>1&&lsGet('bible-slid','')!=='1'?'<p class="tip">Slide your finger across chapters to mark several at once.</p>':''}<div class="chs" data-bk="${b.i}">${h}</div>`;
 };
 function drawView(){
   $('main').classList.toggle('sel',picking);
@@ -476,28 +488,40 @@ function wheelTo(i,smooth){
   if(smooth){l.scrollTo({top:i*40,behavior:'smooth'});return}
   l.style.scrollSnapType='none';l.scrollTop=i*40;wheelI=i;lsSet('bible-wheel',String(i));requestAnimationFrame(()=>{l.style.scrollSnapType=''});
 }
+let choosing=false; // the book's name was tapped: show all 66 in place of the chapters
 function drawBook(){
-  if(openI<0)return;const b=BOOKS[openI];
-  $('bkT').textContent=b.n;$('bkP').disabled=openI===0;$('bkN').disabled=openI===65;$('bkC').innerHTML=chapters(b);
+  if(openI<0)return;const b=BOOKS[openI],pick=x=>tile(x,x.i===openI);lsSet('bible-open',String(openI));
+  $('bkT').firstElementChild.textContent=b.n;$('bkT').setAttribute('aria-expanded',choosing);$('bkP').disabled=openI===0;$('bkN').disabled=openI===65;
+  $('bkC').innerHTML=choosing?section(false,'tiles',pick)+section(true,'tiles',pick):chapters(b);
 }
+function showBook(i){openI=i;choosing=false;drawBook();$('bk').firstElementChild.scrollTop=0}
 function refresh(){drawCard();drawView();if(!$('bk').hidden)drawBook()}
 function flash(root,c){const el=c&&root.querySelector(`[data-ch="${c}"]`);if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('fl')}
 function openBook(i,c){
   if(view==='wheel'){wheelTo(i,false);drawWheel();if(c)flash($('whC'),c);else $('main').scrollTop=0;return}
-  openI=i;drawBook();openOv('bk');$('bk').firstElementChild.scrollTop=0;flash($('bkC'),c);
+  openOv('bk');showBook(i);flash($('bkC'),c);
 }
 
 /* ---------- sheets, questions, messages ---------- */
+let dragged=false;
 function openOv(id){$(id).hidden=false}
-function closeOv(id){$(id).hidden=true;if(id==='bk')openI=-1;const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
+function closeOv(id){$(id).hidden=true;if(id==='bk'){openI=-1;choosing=false;lsSet('bible-open','')}const q=$(id).querySelector('.sh');if(q)q.style.animation='';const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
 document.querySelectorAll('.ov').forEach(o=>{
   if(o.id==='ask')return;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))closeOv(o.id)});
   const h=o.querySelector('.sh-h'),sh=o.querySelector('.sh');if(!h)return;
   let d=null; // drag the top of a sheet down to close it
-  h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d={y:e.clientY,t:e.timeStamp};sh.style.animation='none';sh.style.transition='none';try{h.setPointerCapture(e.pointerId)}catch(_){}});
-  h.addEventListener('pointermove',e=>{if(d)sh.style.transform=`translateY(${Math.max(0,e.clientY-d.y)}px)`});
-  const end=e=>{if(!d)return;const dy=e.clientY-d.y,v=dy/Math.max(1,e.timeStamp-d.t);d=null;sh.style.transition='';sh.style.transform='';if(e.type==='pointerup'&&(dy>110||(dy>24&&v>.5)))closeOv(o.id);setTimeout(()=>{if(o.hidden)sh.style.animation=''},0)};
+  h.addEventListener('pointerdown',e=>{if(!e.target.closest('.x'))d={y:e.clientY,t:e.timeStamp,on:false}});
+  h.addEventListener('pointermove',e=>{
+    if(!d)return;const dy=e.clientY-d.y;
+    if(!d.on){if(dy<7)return;d.on=true;sh.style.animation='none';sh.style.transition='none';try{h.setPointerCapture(e.pointerId)}catch(_){}}
+    sh.style.transform=`translateY(${Math.max(0,dy)}px)`;
+  });
+  const end=e=>{
+    if(!d)return;const x=d,dy=e.clientY-x.y,v=dy/Math.max(1,e.timeStamp-x.t);d=null;if(!x.on)return;
+    dragged=true;setTimeout(()=>{dragged=false},50);sh.style.transition='';sh.style.transform='';
+    if(e.type==='pointerup'&&(dy>110||(dy>24&&v>.5)))closeOv(o.id);
+  };
   h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
 });
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('ask').hidden){$('akN').click();return}const o=[...document.querySelectorAll('.ov')].reverse().find(x=>!x.hidden);if(o)closeOv(o.id);else if(picking)setPicking(false)});
@@ -514,13 +538,14 @@ function setPicking(on){picking=on;picked.clear();drawView()}
 $('bSel').onclick=()=>{if(openI>=0)closeOv('bk');setPicking(!picking)};
 const hdr=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('.bar').getBoundingClientRect().bottom+'px'));hdr.observe(document.querySelector('.bar'));
 function chapterTap(e){
+  if(slidOff)return true; // the click a mouse sends when a slide ends
   const c=e.target.closest('[data-ch]'),m=e.target.closest('[data-mk]');
   const box=e.currentTarget.querySelector('[data-bk]');if(!box)return false;const b=BOOKS[+box.dataset.bk];
   if(c){tapCh(b,+c.dataset.ch);return true}
   if(m){markBooks([b],m.dataset.mk==='1');return true}
   return false;
 }
-$('bkC').addEventListener('click',chapterTap);
+$('bkC').addEventListener('click',e=>{if(chapterTap(e))return;const t=e.target.closest('[data-b]');if(t)showBook(+t.dataset.b)});
 $('view').addEventListener('click',e=>{
   if(chapterTap(e))return;
   const w=e.target.closest('[data-w]'),j=e.target.closest('[data-j]'),a=e.target.closest('[data-all]'),o=e.target.closest('[data-one]'),b=e.target.closest('[data-b]');
@@ -531,9 +556,59 @@ $('view').addEventListener('click',e=>{
   else if(b){const i=+b.dataset.b;if(picking){picked.has(i)?picked.delete(i):picked.add(i);drawView()}else openBook(i)}
 });
 $('view').addEventListener('keydown',e=>{if(e.target.id!=='whL')return;const s={ArrowDown:1,ArrowUp:-1}[e.key];if(s){e.preventDefault();wheelTo(Math.max(0,Math.min(65,wheelI+s)),false);drawWheel()}});
+/* ---------- slide to mark several, like picking photos: start sideways (or press and hold), then go anywhere ----------
+   The first circle decides: unread turns the whole range on, read turns it off. Sliding back lets go of the ones you leave.
+   Starting straight up or down still scrolls. Nothing on screen is rebuilt until the finger lifts, so the touch is never lost. */
+let slidOff=false;
+(()=>{
+  let g=null,hold=0,raf=0;
+  const kind=t=>{const c=t.closest&&t.closest('.ch');if(c)return{one:c,all:[...c.parentNode.children],cls:'on',box:c.closest('#bk')?$('bk').firstElementChild:$('main')};
+    const k=picking&&t.closest&&t.closest('#view [data-b]');if(k){const tile=x=>x.closest('.row')||x;return{one:tile(k),all:[...$('view').querySelectorAll('.t,.row')],cls:'pk',box:$('main')}}return null};
+  const near=(x,y)=>{let best=0,bd=1e9;g.all.forEach((el,i)=>{const q=el.getBoundingClientRect(),d=Math.max(0,Math.abs(y-q.top-q.height/2)-q.height/2)*1000+Math.abs(x-q.left-q.width/2);if(d<bd){bd=d;best=i}});return best};
+  function begin(){
+    g.on=true;clearTimeout(hold);g.was=g.all.map(el=>el.classList.contains(g.cls));g.a=g.all.indexOf(g.one);g.to=!g.was[g.a];
+    document.body.classList.add('sl');paint(g.a);
+    const edge=()=>{if(!g||!g.on)return;const q=g.box.getBoundingClientRect(),top=q.top+(g.box.id==='main'?0:70),bot=Math.min(q.bottom,innerHeight)-(picking?90:0),v=g.y<top+44?-(top+44-g.y):g.y>bot-54?g.y-bot+54:0;
+      if(v){g.box.scrollTop+=Math.max(-14,Math.min(14,v/3.5));paint(near(g.x,g.y))}raf=requestAnimationFrame(edge)};raf=requestAnimationFrame(edge);
+  }
+  function paint(i){
+    if(i===g.i)return;g.i=i;const lo=Math.min(g.a,i),hi=Math.max(g.a,i);let n=0;
+    g.all.forEach((el,k)=>{const v=k>=lo&&k<=hi?g.to:g.was[k];el.classList.toggle(g.cls,v);el.classList.toggle('cur',k===i);if(v)n++});
+    if(g.cls==='on'){const p=g.one.closest('.chs').parentNode.querySelector('.bk-h p');if(p)p.textContent=n+' of '+g.all.length+' read'}
+    else $('sbN').textContent=n+(n===1?' book selected':' books selected');
+  }
+  function down(t,x,y){if(g)finish();const k=kind(t);if(!k)return;g={...k,x,y,x0:x,y0:y,i:-1};hold=setTimeout(()=>{if(g&&!g.on)begin()},380)}
+  function move(x,y){ // true once we own the gesture
+    if(!g)return false;g.x=x;g.y=y;
+    if(!g.on){const dx=Math.abs(x-g.x0),dy=Math.abs(y-g.y0);if(dx<7&&dy<7)return false;if(dy>=dx){drop();return false}begin()}
+    paint(near(x,y));return true;
+  }
+  const drop=()=>{clearTimeout(hold);cancelAnimationFrame(raf);g=null};
+  function finish(){ // finger up, or the phone took over (a call): keep exactly what was showing
+    if(!g)return false;const d=g;drop();if(!d.on)return false;
+    document.body.classList.remove('sl');
+    const ch=d.all.map((el,k)=>({k,v:el.classList.contains(d.cls)})).filter(o=>o.v!==d.was[o.k]);
+    if(d.cls==='pk'){ch.forEach(o=>{const i=+(d.all[o.k].dataset.b||d.all[o.k].querySelector('[data-b]').dataset.b);o.v?picked.add(i):picked.delete(i)});drawView();return true}
+    const b=BOOKS[+d.one.closest('.chs').dataset.bk],snap=JSON.stringify(S);
+    ch.forEach(o=>setCh(b,o.k+1,o.v));if(d.to&&ch.length)S.last=[b.id,Math.max(...ch.map(o=>o.k+1))];
+    if(ch.length>1)lsSet('bible-slid','1');
+    save();refresh();
+    if(ch.length>1)toast(cnt(b)===b.c?b.n+' finished':ch.length+' chapters '+(d.to?'marked read':'unchecked'),()=>{S=tidy(JSON.parse(snap));save();refresh()});
+    return true;
+  }
+  document.addEventListener('touchstart',e=>{if(e.touches.length>1){finish();return}const t=e.touches[0];down(e.target,t.clientX,t.clientY)},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0];if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+  document.addEventListener('touchend',e=>{if(finish()&&e.cancelable)e.preventDefault()},{passive:false});
+  document.addEventListener('touchcancel',finish);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)down(e.target,e.clientX,e.clientY)});
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&g){if(!g.on&&Math.abs(e.clientY-g.y0)>6)begin();move(e.clientX,e.clientY)}});
+  document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&finish()){slidOff=true;setTimeout(()=>{slidOff=false},50)}});
+})();
 $('sbR').onclick=()=>{const l=BOOKS.filter(b=>picked.has(b.i));picking=false;picked.clear();markBooks(l,true)};
 $('sbU').onclick=()=>{const l=BOOKS.filter(b=>picked.has(b.i));picking=false;picked.clear();markBooks(l,false)};
-const step=n=>{const i=openI+n;if(i<0||i>65)return;openI=i;drawBook();$('bk').firstElementChild.scrollTop=0};
+const step=n=>{const i=openI+n;if(i>=0&&i<=65)showBook(i)};
+$('bkT').onclick=()=>{if(dragged)return;choosing=!choosing;drawBook();$('bk').firstElementChild.scrollTop=0};
 $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);
 $('bNext').onclick=()=>{const u=nextUp();if(u)openBook(u.b.i,u.c)};
 document.querySelector('h1').onclick=()=>$('main').scrollTo({top:0,behavior:'smooth'});
@@ -678,7 +753,7 @@ async function checkUpdate(force){
     try{const r=await fetch('./',{cache:'no-cache'});if(r.ok){const m=/const BUILD='([^']+)'/.exec(await r.text());if(m&&m[1]!==BUILD)newer=m[1]}}catch(e){}
   }
   let tried='';try{tried=sessionStorage.getItem('bible-up')||''}catch(e){}
-  if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!cBusy){try{sessionStorage.setItem('bible-up',newer)}catch(e){return}location.reload()}
+  if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!cBusy&&!document.body.classList.contains('sl')){try{sessionStorage.setItem('bible-up',newer)}catch(e){return}location.reload()}
 }
 let day=dk(new Date());
 function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard()}checkUpdate()}
@@ -691,6 +766,7 @@ addEventListener('online',()=>{if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoo
 if(PREVIEW)document.querySelectorAll('[data-app]').forEach(e=>e.hidden=true);
 $('ver').textContent=PREVIEW?'Preview':'Version '+BUILD;
 load();applyTheme();cloudInfo();refresh();
+{const i=lsGet('bible-open','');if(/^\d+$/.test(i)&&+i<66&&view!=='wheel')openBook(+i)}
 try{if(lsGet('bible-build','')&&lsGet('bible-build','')!==BUILD&&!PREVIEW)toast('Updated to version '+BUILD);lsSet('bible-build',BUILD)}catch(e){}
 if(!PREVIEW){
   if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoon();

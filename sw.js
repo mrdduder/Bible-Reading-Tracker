@@ -1,5 +1,5 @@
 /* Newest version first; the saved copy when there is no signal (or it takes over 3 seconds). */
-const C='bible-files-v1',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='bible-files-v2',F=['./','index.html','manifest.webmanifest','open-bible-180.png','open-bible-192.png','open-bible-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bible-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
