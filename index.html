@@ -98,6 +98,7 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 /* finished: solid box with a faint X; the glow in the box color keeps the X off the letters */
 .t.full{--x:color-mix(in srgb,var(--onp) 34%,transparent);color:var(--onp);background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--x) calc(50% - .9px),var(--x) calc(50% + .9px),transparent calc(50% + 1.5px)),linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--x) calc(50% - .9px),var(--x) calc(50% + .9px),transparent calc(50% + 1.5px)),var(--p)}
 .t.full span{text-shadow:0 0 2px var(--p),0 0 3px var(--p),0 0 4px var(--p),0 0 5px var(--p)}
+html[data-theme="dark"][data-style="slate"] .t.full{--p:#fff;--onp:#000} /* dark Slate: pure white, black X */
 /* started: fills from the left as chapters are marked; the name switches color where the fill passes under it */
 .t.part{--f:max(var(--w),14%);--fill:color-mix(in srgb,var(--p) 80%,var(--sch));--on:#fff}
 html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch));--on:#000}
@@ -289,7 +290,7 @@ html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch)
 
 <script>
 'use strict';
-const BUILD='1.1.3';
+const BUILD='1.1.4';
 const PREVIEW=!!window.BIBLE_PREVIEW;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
