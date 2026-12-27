@@ -65,7 +65,7 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 #bSearch{flex:1;min-width:0}
 .pill svg{flex:none}
 
-.main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:2px 10px calc(14px + env(safe-area-inset-bottom))}
+.main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:2px 10px max(14px,env(safe-area-inset-bottom))}
 .main.sel{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 .card{background:var(--sc);border-radius:22px;padding:10px 14px 12px}
@@ -95,11 +95,18 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 .t{position:relative;height:clamp(40px,5.55dvh,52px);border-radius:12px;background:var(--sch);font-size:clamp(11.5px,3.25vw,14px);font-weight:600;overflow:hidden;white-space:nowrap;transition:transform .12s}
 .t::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:var(--pc);transition:width .25s}
 .t span{position:relative}
-.t.full{background:var(--p);color:var(--onp)}
+/* finished: solid box with a faint X; the glow in the box color keeps the X off the letters */
+.t.full{--x:color-mix(in srgb,var(--onp) 34%,transparent);color:var(--onp);background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--x) calc(50% - .9px),var(--x) calc(50% + .9px),transparent calc(50% + 1.5px)),linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--x) calc(50% - .9px),var(--x) calc(50% + .9px),transparent calc(50% + 1.5px)),var(--p)}
+.t.full span{text-shadow:0 0 2px var(--p),0 0 3px var(--p),0 0 4px var(--p),0 0 5px var(--p)}
+/* started: fills from the left as chapters are marked; the name switches color where the fill passes under it */
+.t.part{--f:max(var(--w),14%);--fill:color-mix(in srgb,var(--p) 80%,var(--sch));--on:#fff}
+html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch));--on:#000}
+.t.part::before{width:var(--f);background:var(--fill)}
+.t.part span{position:absolute;inset:0;display:grid;place-items:center;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--on) var(--f),var(--ink) 0);-webkit-background-clip:text;background-clip:text}
 .t.full::before{display:none}
 .t:active,.ch:active{transform:scale(.94)}
 .sel .t{opacity:.72}.sel .t.pk{opacity:1;box-shadow:inset 0 0 0 2.5px var(--ink)}
-.sel .t.full.pk{box-shadow:0 0 0 2px var(--sf),0 0 0 4.5px var(--ink)}
+.sel .t.full.pk,.sel .t.part.pk{box-shadow:0 0 0 2px var(--sf),0 0 0 4.5px var(--ink)}
 
 .row{display:flex;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--ov) 55%,transparent)}
 .row .nm{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 6px;text-align:left;font-size:17px;font-weight:500}
@@ -165,7 +172,7 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 #bkT[aria-expanded="true"]{background:var(--pc);color:var(--opc)}
 #bkT[aria-expanded="true"] svg{transform:rotate(180deg)}
 .t.here{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.t.full.here{box-shadow:0 0 0 2px var(--sc),0 0 0 4.5px var(--ink)}
+.t.full.here,.t.part.here{box-shadow:0 0 0 2px var(--sc),0 0 0 4.5px var(--ink)}
 .ov.top{align-items:flex-start}
 .ov.top .sh{border-radius:0 0 28px 28px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;animation:down .2s ease}
 .srb{display:flex;gap:8px;align-items:center}
@@ -282,7 +289,7 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 
 <script>
 'use strict';
-const BUILD='1.1.2';
+const BUILD='1.1.3';
 const PREVIEW=!!window.BIBLE_PREVIEW;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -444,7 +451,7 @@ function drawCard(){
   $('tt').textContent=n.toLocaleString('en-US')+' of '+TOTAL.toLocaleString('en-US')+' chapters';
   const u=nextUp();$('bNext').textContent=u?(n?'Next: ':'Start: ')+u.b.n+' '+u.c:'All 66 books read';$('bNext').disabled=!u;
 }
-const tile=(b,here)=>{const f=cnt(b)===b.c,k=picked.has(b.i);return`<button class="t${f?' full':''}${k?' pk':''}${here===true?' here':''}" data-b="${b.i}" style="--w:${pct(b)}%" aria-label="${b.n}, ${say(b)}"${picking?` aria-pressed="${k}"`:''}><span>${b.s}</span></button>`};
+const tile=(b,here)=>{const f=cnt(b)===b.c,k=picked.has(b.i);return`<button class="t${f?' full':cnt(b)?' part':''}${k?' pk':''}${here===true?' here':''}" data-b="${b.i}" style="--w:${pct(b)}%" aria-label="${b.n}, ${say(b)}"${picking?` aria-pressed="${k}"`:''}><span>${b.s}</span></button>`};
 const row=b=>{ // the circle marks the whole book, the name opens its chapters
   const f=cnt(b)===b.c,k=picked.has(b.i),name=`<button class="nm" data-b="${b.i}">${b.n}<em>${shortSay(b)}</em></button>`;
   const dot=picking?`<button class="dot" data-b="${b.i}" aria-pressed="${k}" aria-label="Select ${b.n}">`:`<button class="dot" data-one="${b.i}" role="checkbox" aria-checked="${f}" aria-label="${b.n}, whole book">`;
