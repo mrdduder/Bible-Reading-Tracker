@@ -221,7 +221,7 @@ export default {
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 1.9.1 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));
