@@ -297,13 +297,29 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 .hit mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .hit:active{background:var(--sch)}
 .srm{display:block;margin:14px auto 6px;height:44px;padding:0 22px}
-#vdC{display:block;width:100%;margin-top:8px;text-align:left;background:var(--sc);border-radius:18px;padding:10px 14px 11px}
-#vdC small{display:flex;gap:6px;font-size:12px;font-weight:600;color:var(--mu)}
-#vdC small b{color:var(--ink)}
-#vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:14.5px;line-height:1.4}
+#vdC{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:136px;margin-top:8px;padding:13px 16px 14px;border-radius:22px;text-align:left;color:#fff;background:linear-gradient(165deg,#56788f 0,#8089a0 52%,#4b4450 100%)}
+#vdC:active{opacity:.9}
+#vdC img{position:absolute;z-index:-2;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .35s;pointer-events:none}
+#vdC img.in{opacity:1}
+#vdC::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.34) 40%,rgba(0,0,0,.6) 100%)}
+.vdt{display:flex;align-items:flex-start;gap:10px;width:100%}
+.vdt>span:first-child{flex:1;min-width:0;font-size:12.5px;font-weight:500;line-height:1.3;color:rgba(255,255,255,.88)}
+.vdt b{display:block;font-size:17px;font-weight:700;color:#fff}
+#vdC .blt{flex:none;height:32px;padding:0 12px 0 9px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:14.5px}
+#vdC .blt.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+#vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:auto;padding-top:10px;font:400 18px/1.38 ui-serif,"New York",Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 #vd{align-items:stretch;background:#26343f}
-#vd .sh{max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:linear-gradient(180deg,#5f7f95 0,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
-.vdh{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 0;background-color:#5f7f95;position:sticky;top:0}
+#vd .sh{position:relative;isolation:isolate;max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:linear-gradient(180deg,#5f7f95 0,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
+/* the day's art has its own words printed across the middle: that part is shown soft, the top and bottom sharp */
+.vda{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
+.vda.in{opacity:1}
+.vda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vda img:first-child{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(30px)}
+.vda img:last-child{-webkit-mask-image:linear-gradient(#000 0 20%,transparent 33%,transparent 74%,#000 88%);mask-image:linear-gradient(#000 0 20%,transparent 33%,transparent 74%,#000 88%)}
+.vda::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.42) 45%,rgba(0,0,0,.6))}
+.vdb p,.vdb h2,.vdb small{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+#vdQ{margin-top:26px;font-size:11.5px;opacity:.7}
+.vdh{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0}
 .vdh button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(20,30,40,.32)}
 .vdh svg{width:22px;height:22px}
 .vdh{display:flex;justify-content:space-between;align-items:center}
@@ -311,8 +327,7 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 .vdh .blt svg{width:21px;height:21px}
 .blt{display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .blt svg{width:17px;height:17px}
-#vdC .blt{margin-left:auto;color:var(--ink);font-size:13px}#vdC .blt.off{color:var(--mu)}
-#vdC small{align-items:center}
+body:has(#vd:not([hidden])) .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .vsb{text-align:center;padding:6px 0 4px}
 .vsb>svg{width:44px;height:44px}
 .vsb>b{display:block;font-size:54px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
@@ -522,8 +537,9 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <p class="hint">Done this before? Skip step 2 and open the <a href="https://github.com/mrdduder/Bible-Reading-Tracker/settings/secrets/actions/VOTD" target="_blank" rel="noopener" style="color:var(--ink)">saved secret</a> instead, paste the new code and save. Don’t share the code with anyone.</p>
 </div></div>
 <div class="ov" id="vd" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse of the day">
+ <div class="vda" id="vdA" aria-hidden="true"></div>
  <div class="vdh"><button data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="blt" data-bolt id="vdB"></button></div>
- <div class="vdb"><small>Verse of the Day</small><h2 id="vdR"></h2><p id="vdT"></p></div>
+ <div class="vdb"><small>Verse of the Day</small><h2 id="vdR"></h2><p id="vdT"></p><small id="vdQ" hidden></small></div>
  <div class="vdf"><button id="vdO">Read the chapter</button><button id="vdS">Share</button></div>
 </div></div>
 
@@ -550,7 +566,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='1.6.0';
+const BUILD='1.6.1';
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1406,12 +1422,35 @@ function drawBolt(){
   $('vsW').innerHTML='SMTWTFS'.split('').map((l,i)=>`<span class="${S.vd.days[dk(addD(sun,i))]?'on ':''}${isMul('v',dk(addD(sun,i)))?'mg ':''}${i===t.getDay()?'td':i>t.getDay()?'fut':''}">${l}<i></i></span>`).join('');
 }
 function openStreak(){drawBolt();$('vsQ').value='';openOv('vs')}
+/* the picture for the day: YouVersion's own art, asked for once a day and shown straight from them */
+async function verseArt(){
+  const key=yv(),n=new Date(),day=dk(n);if(!key)return null;
+  try{const c=JSON.parse(lsGet('bible-art','null'));if(c&&c.day===day&&Date.now()-c.at<DAY/2)return c.url?c:null}catch(e){}
+  const get=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),15000);try{const r=await fetch(u,{headers:{'X-YVP-App-Key':key,Accept:'application/json'},signal:a.signal});if(r.status===204)return null;if(!r.ok)throw bad(r);return await r.json()}finally{clearTimeout(t)}};
+  const L='language_ranges[]=en',v=await get(YV+'/'+dayNo(n)+'?'+L),d=v&&(v.data||v);let g=null;
+  if(d&&d.image_id)try{g=await get('https://api.youversion.com/v1/images/'+encodeURIComponent(d.image_id))}catch(e){}
+  if(!(g&&(g.data||g).image_url)&&d&&d.passage_id){const l=await get('https://api.youversion.com/v1/images?passage_id='+encodeURIComponent(d.passage_id)+'&'+L);g=l&&l.data&&l.data[0]}
+  g=g&&(g.data||g);const c={day,at:Date.now(),url:'',by:'',r:1};
+  if(g&&/^https:\/\//.test(g.image_url||'')){c.url=g.image_url;c.by=String(g.attribution||'').slice(0,120);c.r=+g.aspect_ratio||(+g.width/+g.height)||1}
+  lsSet('bible-art',JSON.stringify(c));return c.url?c:null;
+}
+const sized=(u,s)=>{try{const x=new URL(u);x.searchParams.set('size',s);return x.href}catch(e){return u}};
+async function drawArt(){
+  let a=null;try{a=await verseArt()}catch(e){}
+  const card=$('vdC'),pg=$('vdA');if(!a){card.querySelectorAll('img').forEach(x=>x.remove());card.dataset.art='';pg.innerHTML='';pg.dataset.art='';pg.classList.remove('in');$('vdQ').hidden=true;return}
+  const pic=(s,done)=>{const i=new Image();i.alt='';i.decoding='async';i.referrerPolicy='no-referrer';i.onload=done;i.onerror=()=>{i.remove();lsSet('bible-art','')};i.src=sized(a.url,s);return i};
+  if(!card.querySelector('img')||card.dataset.art!==a.url){card.querySelectorAll('img').forEach(x=>x.remove());card.dataset.art=a.url;
+    // only the top of the picture is free of words; a tall one can start a little lower
+    const i=pic('full',()=>i.classList.add('in'));i.style.transform='translateY(-'+(a.r<.8?9:0)+'%)';card.prepend(i)}
+  if(pg.dataset.art!==a.url||!pg.firstChild){pg.dataset.art=a.url;pg.classList.remove('in');pg.innerHTML='';const one=pic('card',()=>pg.classList.add('in'));pg.append(one,pic('full',null))}
+  $('vdQ').textContent=a.by?'Picture '+a.by:'';$('vdQ').hidden=!a.by;
+}
 let VD=null,vdDay='';
 async function drawVerse(){
-  const c=$('vdC');if(!yv()){c.hidden=true;VD=null;vdDay='';return}
-  const t=dk(new Date());if(vdDay===t&&VD)return;vdDay=t;
+  const c=$('vdC');if(!yv()){c.hidden=true;c.innerHTML='';VD=null;vdDay='';return}
+  const t=dk(new Date());if(vdDay===t&&VD){if(!c.querySelector('img'))drawArt();return}vdDay=t;
   try{const p=await verseToday();if(!p){vdDay='';c.hidden=true;return}VD={...p,text:''};try{VD.text=await verseText(p)}catch(e){vdDay=''}
-    c.innerHTML=`<small>Verse of the day · <b>${esc(VD.ref)}</b><span class="blt" data-bolt></span></small>${VD.text?`<span class="vx">${esc(VD.text)}</span>`:''}`;c.hidden=false;drawBolt()}
+    const keepImg=c.querySelector('img');c.innerHTML=`<span class="vdt"><span>Verse of the day<b>${esc(VD.ref)}</b></span><span class="blt" data-bolt></span></span>${VD.text?`<span class="vx">${esc(VD.text)}</span>`:''}`;if(keepImg)c.prepend(keepImg);c.hidden=false;drawBolt();drawArt()}
   catch(e){vdDay='';if(!VD)c.hidden=true}
 }
 async function openVerse(){vdDay=VD&&VD.text?vdDay:'';await drawVerse();if(!VD){toast('Couldn’t load the verse of the day. Check your connection.');return}$('vdR').textContent=VD.ref+' NLT';$('vdT').textContent=VD.text||'Couldn’t load the text. Check your connection.';openOv('vd');if(VD.text){if(mulligan('v')&&!S.vd.days[dk(new Date())])await useMulligan('v');countVerse()}drawBolt()}
@@ -1434,7 +1473,7 @@ function vdInfo(){
   $('vnI').textContent=(any&&done?'Notifications come at about the time you picked. Tap one to open it here.':'')+old;$('vnI').hidden=!$('vnI').textContent;
 }
 $('bYv').onclick=()=>{const k=yv();$('yvK').value='';$('yvK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('yvM').textContent='';$('yvOff').hidden=!k;$('mn').hidden=true;openOv('yv')};
-$('yvOff').onclick=async()=>{if(!await ask('Turn off the verse of the day?','The key is erased from this phone, and its reminder is turned off.','Turn off'))return;lsSet('bible-vn','0');if(!remR())await unPush();['bible-yv','bible-votd'].forEach(k=>lsSet(k,''));vdInfo();drawVerse();closeOv('yv');toast('Verse of the day is off')};
+$('yvOff').onclick=async()=>{if(!await ask('Turn off the verse of the day?','The key is erased from this phone, and its reminder is turned off.','Turn off'))return;lsSet('bible-vn','0');if(!remR())await unPush();['bible-yv','bible-votd','bible-art'].forEach(k=>lsSet(k,''));vdInfo();drawVerse();closeOv('yv');toast('Verse of the day is off')};
 $('yvOk').onclick=async()=>{
   const key=$('yvK').value.replace(/[\s\u200b-\u200f\u2060\ufeff]/g,'')||yv(),m=$('yvM'),b=$('yvOk');if(!key){m.textContent='Paste your key first.';return}
   b.disabled=true;m.textContent='Checking…';
@@ -1483,8 +1522,8 @@ async function checkUpdate(force){
   let tried='';try{tried=sessionStorage.getItem(LSP+'bible-up')||''}catch(e){}
   if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!cBusy&&!document.body.classList.contains('sl')){try{sessionStorage.setItem(LSP+'bible-up',newer)}catch(e){return}location.reload()}
 }
-let day=dk(new Date());
-function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard();drawVerse()}checkUpdate()}
+let day=dk(new Date()),artTry=0;
+function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard();drawVerse()}else if(yv()&&++artTry%4===0&&!document.hidden&&(!VD||!VD.text||!$('vdC').querySelector('img')))drawVerse();checkUpdate()}
 setInterval(tick,15000);
 document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tick();drawCard();drawVerse();checkUpdate(true);if(d)cloudSoon()}});
 addEventListener('storage',e=>{if(e.key===LSP+KEY){load();refresh()}});
