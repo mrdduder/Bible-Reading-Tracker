@@ -88,10 +88,11 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 .trk i{display:block;height:100%;border-radius:9px;background:var(--p);transition:width .25s}
 .pri{background:var(--p);color:var(--onp);border-radius:999px;font-weight:600}
 #bNext{flex:none;max-width:62%;height:40px;padding:0 16px;font-size:14px;display:flex;align-items:center;gap:7px}
-#bNext.bkm{position:relative;height:52px;max-width:66%;padding:0 42px 0 14px;border-radius:11px;text-align:left}
+#bNext.bkm{position:relative;height:52px;max-width:66%;padding:0 calc(42px + var(--more,0px)) 0 14px;border-radius:11px;text-align:left}
 #bNext.bkm:active{opacity:.85}
 #bNext small{display:block;font-size:11px;font-weight:500;line-height:1.25;opacity:.72}
-.rib{position:absolute;right:13px;top:0;width:16px;height:32px;fill:#c62f36}
+.rib{position:absolute;right:13px;top:0;width:16px;height:32px;fill:var(--bk,var(--bkc,#c62f36));stroke:rgba(128,128,128,.45);stroke-width:1}
+.rib.mo{right:calc(13px + 7px*var(--n));height:calc(32px - 5px*var(--n))}
 #bNext span{min-width:0;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0;padding:10px 4px 6px}
@@ -194,7 +195,7 @@ html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch)
 .rd-c.pling .vb:not(.now) .hls{opacity:.5}
 .vb.sel{text-decoration:underline dotted 1.5px;text-underline-offset:.3em}
 .hn{display:inline-grid;place-items:center;width:44px;height:44px;margin:-14px -8px -14px -4px;vertical-align:middle;color:var(--ink)}
-.hn i{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:var(--hc,var(--sch));color:#1b1b1f}.hn.no i{opacity:.55}.hn svg{width:16px;height:16px}
+.hn i{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:var(--hc,var(--sch));color:#1b1b1f}.hn svg{width:16px;height:16px}
 #hp{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--sc);border-radius:24px 24px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgb(0 0 0/.35)}
 #hp .hph{display:flex;align-items:center;gap:10px}#hp .hph b{flex:1;font-size:17px}#hp .hph button{width:44px;height:44px;border-radius:50%;background:var(--sch)}
 #hpW{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:10px;padding:0 16px;border-radius:16px;background:var(--sch);font-size:16px;font-weight:600;text-align:left}#hpW svg{flex:none;width:20px;height:20px}#hpW span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -208,6 +209,10 @@ html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch)
 .hac{display:flex;gap:8px;margin-top:6px}.hac button{flex:1;min-height:46px;border-radius:999px;background:var(--sch);font-weight:600;font-size:15px}.hac .pri{background:var(--p);color:var(--onp)}
 #ntT{width:100%;min-height:170px;max-height:44vh;resize:none;border:0;border-radius:16px;background:var(--sch);color:var(--ink);font:400 17px/1.45 var(--sans);padding:14px}
 .hr{display:flex;gap:12px;width:100%;text-align:left;padding:13px 2px;border-bottom:1px solid var(--sch);font-size:16px}.hr i{flex:none;width:8px;border-radius:4px;background:var(--c,var(--ov))}.hr span{min-width:0;flex:1}.hr b{display:block;font-weight:600}.hr small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;color:var(--mu);white-space:pre-line}
+.bkw{display:flex;align-items:center;border-bottom:1px solid var(--sch)}.bkw .hr{border:0;flex:1;min-width:0;align-items:center}.bkw .rib{position:static;flex:none;width:17px;height:34px}.bkw .hr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkw .ib svg{width:22px;height:22px;fill:var(--mu);stroke:none}
+.hn.bkr{width:34px;margin:-14px -4px -14px -10px}.hn.bkr .rib{position:static;width:12px;height:23px}
+.hcs label.on i{background:var(--own);box-shadow:0 0 0 2.5px var(--sc),0 0 0 5px var(--ink)}#beC{margin-top:4px}#beC button,#beC label{width:40px}
+#hpK{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-size:15px}#hpK[hidden]{display:none}#hpK span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}#hpK button{flex:none;min-height:44px;padding:0 4px;font-weight:600;color:#ff6b66}:root[data-theme=light] #hpK button{color:#c0261f}
 .vb.lv{font-style:italic}.lv small{display:block;margin-top:6px;font:normal 400 13px/1.4 var(--sans);color:var(--mu)}
 .afh{font-size:15px;font-weight:600;margin:0 0 4px}
 .afr{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--sch);font-size:16px}.afr b{font-weight:600;color:var(--mu)}.afr.on b{color:var(--ink)}
@@ -394,9 +399,9 @@ body:has(#vd:not([hidden])) .toast{bottom:calc(88px + env(safe-area-inset-bottom
 .rd-f{flex:none;background:var(--sf);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 .rd-f svg{fill:currentColor}
 .rd-h{gap:4px}.rd-h h2{padding:0 4px}
-#rdB svg{fill:none}#rdB.on{color:#d23b42}#rdB.on svg{fill:currentColor}
+#rdB svg{fill:none}#rdB.on{color:var(--bkc,#d23b42)}#rdB.on svg{fill:currentColor}
 #rdW{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:42px;margin-bottom:6px;border-radius:12px;background:var(--sc);font-size:14.5px;font-weight:600}
-#rdW svg{flex:none;width:11px;height:20px;fill:#d23b42}
+#rdW svg{flex:none;width:11px;height:20px;fill:var(--bkc,#d23b42)}
 .f1{display:flex;align-items:flex-start;gap:14px}
 .f1>div{flex:1;min-width:0;padding-top:12px}
 .f1 .ib svg{width:29px;height:29px}
@@ -467,6 +472,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
    <button id="hpW" hidden></button>
    <div class="hcs" id="hpC"></div>
    <label class="hsl">See-through<input type="range" id="hpA" min="10" max="90" step="5"><b id="hpP"></b></label>
+   <div id="hpK" hidden><span></span><button>Delete note</button></div>
    <div class="hac"><button id="hpD">Remove</button><button id="hpY">Copy</button><button class="pri" id="hpN">Note</button></div></div>
   <button id="rdW" hidden></button>
   <div class="f1" id="pl" hidden><button class="ib" id="plL" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.6L7.2 5.6 12 9.6V6.4a6.9 6.9 0 1 1-6.9 6.9H3.7A8.3 8.3 0 1 0 12 5z"/><text x="12" y="16" text-anchor="middle" font-size="7.4" font-weight="800" font-family="Inter,system-ui,sans-serif">15</text></svg></button><div><input type="range" id="plR" min="0" max="1000" value="0" aria-label="Place in the chapter"><div id="plT"><span></span><span></span></div></div><button class="ib" id="plF" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.6l4.8 4-4.8 4V6.4a6.9 6.9 0 1 0 6.9 6.9h1.4A8.3 8.3 0 1 1 12 5z"/><text x="12" y="16" text-anchor="middle" font-size="7.4" font-weight="800" font-family="Inter,system-ui,sans-serif">15</text></svg></button></div>
@@ -501,6 +507,16 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div class="acts" style="margin-top:12px"><button id="ntD">Delete note</button><button class="pri" id="ntS">Save</button></div></div></div>
 <div class="ov" id="hv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Highlights and notes"><div class="sh-h"><h2>Highlights and notes</h2><button class="x" data-x aria-label="Close">✕</button></div><div id="hvL"></div></div></div>
 
+<div class="ov" id="bs" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Bookmarks"><div class="sh-h"><h2>Bookmarks</h2><button class="x" data-x aria-label="Close">✕</button></div><div id="bsL"></div>
+ <div class="acts"><button class="pri" id="bsA" hidden></button></div><p class="hint" id="bsH" style="margin-top:14px">To add one, open a chapter and hold the ribbon at the top.</p></div></div>
+<div class="ov" id="be" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="beH"><div class="sh-h"><h2 id="beH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="hcs" id="beC"></div>
+ <label class="fld" style="margin-top:12px">Name (optional)<input id="beN" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Study, With my wife…"></label>
+ <button class="mb" id="beM">Make this my main bookmark<small>It goes on the front page and moves along as you read. Your main one now stays where it is, in this list.</small></button>
+ <button class="mb" id="beV" hidden></button>
+ <p class="hint" id="beI">This is your main bookmark. It moves along as you read.</p>
+ <div class="acts"><button id="beD">Delete</button><button class="pri" id="beO">Done</button></div></div></div>
+
 <div class="ov" id="cp" hidden><div class="sh cp" role="dialog" aria-modal="true" aria-label="Copyright"><div class="sh-h"><h2>Copyright</h2><button class="x" data-x aria-label="Close">✕</button></div>
  <p id="cpN">Scripture quotations marked (NLT) are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved.</p>
  <p id="cpT"></p>
@@ -516,6 +532,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <button class="mb" id="bAu"></button>
  <button class="mb" id="bOf" hidden></button>
  <button class="mb" id="bHl" hidden></button>
+ <button class="mb" id="bBm" hidden></button>
  <label class="ck" style="margin:10px 2px 4px"><input type="checkbox" id="cAp"> Show the Apocrypha</label>
  <p class="hint" id="apI" style="margin-left:34px">14 more books, in the King James wording. They get their own section and don’t change your 1,189.</p>
  <button class="mb" id="bRs">Player settings<small>Font size, red letters, footnotes, speed and more.</small></button>
@@ -689,7 +706,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.3.0';
+const BUILD='2.4.0';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -772,7 +789,7 @@ const ALLB=[...BOOKS,...APO],bookAt=i=>i>=100?APO[i-100]:BOOKS[i],apoOn=()=>lsGe
 
 /* ---------- saved data: every tap is written to the phone right away ---------- */
 const KEY='bible-v1';
-const blank=()=>({v:1,read:{},days:{},last:null,vd:{days:{},base:null},mul:{v:[],r:[]},bm:null,hl:{}});
+const blank=()=>({v:1,read:{},days:{},last:null,vd:{days:{},base:null},mul:{v:[],r:[]},bm:null,bmk:{k:'',n:''},bks:[],hl:{}});
 /* accepts anything, keeps only real books, chapters and dates */
 function tidy(j){
   const o=blank();if(!j||typeof j!=='object')return o;
@@ -785,6 +802,8 @@ function tidy(j){
   const bk=x=>x&&byId[x.b]&&+x.c>=1&&+x.c<=byId[x.b].c?{b:x.b,c:+x.c,v:Math.max(0,Math.min(200,Math.floor(+x.v||0))),r:x.r?1:0}:null;
   if(j.hl&&typeof j.hl==='object')for(const k in j.hl){const m=/^([1-3A-Z]{3})\.(\d+)$/.exec(k);if(!m||!byId[m[1]]||+m[2]<1||+m[2]>byId[m[1]].c||!Array.isArray(j.hl[k]))continue;
     const l=j.hl[k].map((x,i)=>{const v=x&&Array.isArray(x.v)?[...new Set(x.v.map(Number))].filter(n=>n>=1&&n<=200&&n%1===0).sort((a,b)=>a-b):[];return v.length&&(/^#[0-9a-f]{6}$/i.test(x.c||'')||x.n)?{i:String(x.i||k+i).slice(0,40),v,c:/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'',a:Math.max(10,Math.min(90,+x.a||40)),n:String(x.n||'').slice(0,20000)}:null}).filter(Boolean);if(l.length)o.hl[k]=l}
+  const bn=x=>({k:/^#[0-9a-f]{6}$/i.test(x&&x.k||'')?x.k.toLowerCase():'',n:String(x&&x.n||'').slice(0,40)});o.bmk=bn(j.bmk);
+  if(Array.isArray(j.bks))for(const x of j.bks.slice(0,50)){const y=bk(x);if(y)o.bks.push({i:'b'+o.bks.length+'-'+String(x.i||'').replace(/^b\d+-/,'').replace(/[^a-z0-9]/gi,'').slice(0,24),b:y.b,c:y.c,v:y.v,...bn(x)})}
   o.bm=bk(j.bm);if(o.bm&&j.bm.p){const p=bk(j.bm.p);if(p)o.bm.p=p}
   return o;
 }
@@ -867,6 +886,33 @@ function place(){const m=S.bm;if(total()===TOTAL&&!(m&&m.r))return null;return m
 const placeName=p=>(p.b.id==='PSA'?'Psalm':p.b.n)+' '+p.c+(p.v?':'+p.v:'');
 function goPlace(){const u=place();if(!u)return;nlt()?openReader(u.b,u.c,0,0,{at:u.v||0}):openBook(u.b.i,u.c)}
 
+/* ---------- more bookmarks ----------
+   S.bm is the main one: it is on the front page and moves along as you read. S.bks are the others, which stay where you put them. S.bmk is the main one's color and name. */
+const BC=['#c62f36','#2f7de1','#2e9e57','#e0a100','#8f5be8','#ef7a22','#e0559a'],bksOn=()=>S.bks.filter(x=>apoOn()||!byId[x.b].ap),bkAt=x=>placeName({b:byId[x.b],c:x.c,v:x.v>1?x.v:0});
+const paintBk=()=>{const e=document.documentElement;S.bmk.k?e.style.setProperty('--bkc',S.bmk.k):e.style.removeProperty('--bkc')};
+const here=()=>R&&R.ready&&!$('rd').hidden?{b:R.b.id,c:R.c,v:nowV>0?nowV:topVerse()}:null;
+let BE='';
+function drawBs(){
+  const m=place(),l=bksOn(),row=(id,k,t,sub)=>`<div class="bkw"><button class="hr" data-bg="${id}" style="--bk:${k}">${RIB}<span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button><button class="ib" data-be="${id}" aria-label="Change ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button></div>`;
+  $('bsL').innerHTML=(m&&m.mark?row('main',S.bmk.k||BC[0],S.bmk.n||placeName(m),(S.bmk.n?placeName(m)+' · ':'')+(S.bmk.n?'Main':'Main bookmark')+', moves as you read'):'')+l.map(x=>row(x.i,x.k||BC[1],x.n||bkAt(x),x.n?bkAt(x):'Stays here')).join('');
+  const h=here();$('bsA').hidden=!h;if(h)$('bsA').textContent='Add a bookmark at '+bkAt(h);$('bsH').hidden=!!h;
+}
+function openBs(){$('mn').hidden=$('toast').hidden=true;drawBs();openOv('bs');$('bs').firstElementChild.scrollTop=0}
+const bkSave=()=>{save();paintBk();drawCard();if(R){drawMark();drawHl()}if(!$('bs').hidden)drawBs();bmInfo()};
+const bkSnap=()=>{const t=JSON.stringify([S.bm,S.bmk,S.bks]);return()=>{[S.bm,S.bmk,S.bks]=JSON.parse(t);if(R)R.follow=!R.look&&!!(S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c);bkSave()}};
+function goBk(id){
+  const x=id!=='main'&&S.bks.find(y=>y.i===id);if(id!=='main'&&!x)return;['bs','be','mn'].forEach(o=>$(o).hidden=true);if(!x){goPlace();return}
+  openReader(byId[x.b],x.c,0,0,{at:x.v||0,look:true});
+}
+function openBe(id){
+  const x=id==='main'?S.bmk:S.bks.find(y=>y.i===id),m=place();if(!x||id==='main'&&!(m&&m.mark))return;BE=id;$('toast').hidden=true;const h=here(),w=id==='main'?placeName(m):bkAt(x);
+  $('beH').textContent=w;$('beN').value=x.n;drawBc();$('beM').hidden=$('beD').hidden=id==='main';$('beI').hidden=id!=='main';
+  const mv=id!=='main'&&h&&!(h.b===x.b&&h.c===x.c&&(h.v||1)===(x.v||1));$('beV').hidden=!mv;if(mv)$('beV').textContent='Move it to '+bkAt(h);
+  openOv('be');$('be').firstElementChild.scrollTop=0;
+}
+const beX=()=>BE==='main'?S.bmk:S.bks.find(y=>y.i===BE);
+function drawBc(){const x=beX();if(!x)return;const k=x.k||BC[BE==='main'?0:1],own=!BC.includes(k);$('beC').innerHTML=BC.map((c,i)=>`<button data-bc="${c}" class="${c===k?'on':''}" style="--c:${c}" aria-label="${['Red','Blue','Green','Gold','Purple','Orange','Pink'][i]}"><i></i></button>`).join('')+`<label class="${own?'on':''}" aria-label="Pick any color"${own?` style="--own:${k}"`:''}><i></i><input type="color" id="beU" value="${k}"></label>`}
+
 /* ---------- drawing ---------- */
 const RIB='<svg class="rib" viewBox="0 0 17 34" aria-hidden="true"><path d="M0 0h17v34l-8.5-8L0 34z"/></svg>';
 const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg>';
@@ -879,6 +925,7 @@ const say=b=>cnt(b)===b.c?'finished':cnt(b)+' of '+b.c+' chapters read';
 const shortSay=b=>{const n=cnt(b);return n===b.c?'Done':n?n+' of '+b.c:b.c+(b.c===1?' chapter':' chapters')};
 
 function drawCard(){
+  paintBk();
   const s=streak(),n=total(),t=new Date();
   $('stN').textContent=s.n;$('stL').textContent=s.n===1?'day in a row':'days in a row';
   $('stS').textContent=s.today?'Read today'+(s.best>s.n?' · best '+s.best:''):s.n?'Read today to keep it going':'Check off a chapter to start';
@@ -888,7 +935,7 @@ function drawCard(){
   $('wkd').innerHTML='SMTWTFS'.split('').map((l,i)=>{const d=addD(sun,i);return`<span class="${S.days[dk(d)]?'on ':''}${isMul('r',dk(d))?'mg ':''}${i===t.getDay()?'td':i>t.getDay()?'fut':''}">${l}<i></i></span>`}).join('');
   $('tb').style.width=(n?Math.max(1.5,n/TOTAL*100):0)+'%';
   $('tt').textContent=n.toLocaleString('en-US')+' of '+TOTAL.toLocaleString('en-US')+' chapters';
-  const u=place(),bn=$('bNext');bn.classList.toggle('bkm',!!(u&&u.mark));bn.innerHTML=!u?'<span>All 66 books read</span>':u.mark?'<span><small>Bookmark</small>'+esc(placeName(u))+'</span>'+RIB:'<span>Start: '+esc(placeName(u))+'</span>';bn.disabled=!u;bn.setAttribute('aria-label',u?(u.mark?'Bookmark. Continue at ':'Start at ')+placeName(u):'All 66 books read');
+  const u=place(),bn=$('bNext');bn.classList.toggle('bkm',!!(u&&u.mark));{const x=u&&u.mark?bksOn().slice(0,3):[];bn.style.setProperty('--more',x.length*7+'px')}bn.innerHTML=!u?'<span>All 66 books read</span>':u.mark?'<span><small>'+esc(S.bmk.n||'Bookmark')+'</small>'+esc(placeName(u))+'</span>'+bksOn().slice(0,3).map((x,i)=>RIB.replace('class="rib"',`class="rib mo" style="--bk:${x.k||BC[1]};--n:${i+1}"`)).reverse().join('')+RIB:'<span>Start: '+esc(placeName(u))+'</span>';bn.disabled=!u;bn.setAttribute('aria-label',u?(u.mark?'Bookmark. Continue at ':'Start at ')+placeName(u):'All 66 books read');
 }
 const tile=(b,here)=>{const f=cnt(b)===b.c,k=picked.has(b.i);return`<button class="t${f?' full':cnt(b)?' part':''}${k?' pk':''}${here===true?' here':''}" data-b="${b.i}" style="--w:${pct(b)}%" aria-label="${b.n}, ${say(b)}"${picking?` aria-pressed="${k}"`:''}><span>${b.s}</span></button>`};
 const row=b=>{ // the circle marks the whole book, the name opens its chapters
@@ -1060,6 +1107,32 @@ const step=n=>{const i=openI+n;if(bookAt(i))showBook(i)};
 $('bkT').onclick=()=>{if(dragged)return;choosing=!choosing;drawBook();$('bk').firstElementChild.scrollTop=0};
 $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);
 $('bNext').onclick=goPlace;
+/* hold the bookmark, on the front page or while reading, for the others */
+function onHold(el,fn){
+  let t=0,x=0,y=0,hit=0;const off=()=>{clearTimeout(t);t=0},go=()=>{t=0;hit=Date.now();fn()};
+  el.addEventListener('touchstart',e=>{off();hit=0;if(e.touches.length!==1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(go,430)},{passive:true});
+  el.addEventListener('touchmove',e=>{if(t&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>9)off()},{passive:true});
+  ['touchend','touchcancel'].forEach(n=>el.addEventListener(n,e=>{off();if(hit){hit=Date.now();if(n==='touchend'&&e.cancelable)e.preventDefault()}}));
+  el.addEventListener('contextmenu',e=>{e.preventDefault();if(t||Date.now()-hit>900){off();go()}});
+  el.addEventListener('click',e=>{if(hit&&Date.now()-hit<600){hit=0;e.stopImmediatePropagation();e.preventDefault()}},true);
+}
+onHold($('bNext'),()=>{if(nlt())openBs()});onHold($('rdB'),()=>{if(R&&R.ready)openBs()});
+$('bsL').onclick=e=>{const g=e.target.closest('[data-bg]'),c=e.target.closest('[data-be]');if(c)openBe(c.dataset.be);else if(g)goBk(g.dataset.bg)};
+$('bsA').onclick=()=>{const h=here();if(!h)return;if(S.bks.length>=50){toast('That is the most bookmarks it can hold');return}const used=[S.bmk.k||BC[0],...S.bks.map(x=>x.k)],k=BC.find(c=>!used.includes(c))||BC[1+S.bks.length%6],i='x'+Date.now().toString(36);S.bks.push({i,...h,k,n:''});bkSave();openBe(i)};
+$('beC').addEventListener('click',e=>{const b=e.target.closest('[data-bc]'),x=beX();if(!b||!x)return;x.k=BE==='main'&&b.dataset.bc===BC[0]?'':b.dataset.bc;bkSave();drawBc()});
+$('beC').addEventListener('input',e=>{const x=beX();if(e.target.id!=='beU'||!x)return;x.k=e.target.value.toLowerCase();const l=e.target.parentElement;l.classList.add('on');l.style.setProperty('--own',x.k);$('beC').querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));bkSave()});
+$('beN').addEventListener('input',e=>{const x=beX();if(x){x.n=e.target.value.trim().slice(0,40);bkSave()}});
+$('beN').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('beO').onclick=()=>closeOv('be');
+$('beM').onclick=()=>{
+  const i=S.bks.findIndex(y=>y.i===BE),x=S.bks[i];if(!x)return;const back=bkSnap(),m=S.bm;
+  S.bks.splice(i,1,...(m?[{i:'x'+Date.now().toString(36),b:m.b,c:m.c,v:m.v,k:S.bmk.k||BC[0],n:S.bmk.n}]:[]));S.bm={b:x.b,c:x.c,v:x.v,r:has(byId[x.b],x.c)?1:0};S.bmk={k:x.k,n:x.n};
+  if(R){R.follow=S.bm.b===R.b.id&&S.bm.c===R.c;if(R.follow)R.look=false}BE='';closeOv('be');bkSave();cloudSoon();toast((x.n||bkAt(x))+' is your main bookmark now',back);
+};
+$('beV').onclick=()=>{const x=beX(),h=here();if(!x||!h)return;const back=bkSnap();Object.assign(x,h);closeOv('be');bkSave();toast('Moved to '+bkAt(x),back)};
+$('beD').onclick=()=>{const x=beX();if(!x)return;const back=bkSnap();S.bks=S.bks.filter(y=>y!==x);BE='';closeOv('be');bkSave();toast('Bookmark deleted',back)};
+$('bBm').onclick=openBs;
+function bmInfo(){const n=bksOn().length;$('bBm').hidden=PREVIEW||!nlt();$('bBm').innerHTML='Bookmarks<small>'+(n?'Your main one and '+n+' more.':'Hold the ribbon while reading to add more, each in its own color.')+'</small>'}
 document.querySelector('h1').onclick=()=>$('main').scrollTo({top:0,behavior:'smooth'});
 
 /* ---------- search: "gen", "1 cor", "first john", "psalm 23", and close misspellings ---------- */
@@ -1698,11 +1771,14 @@ function inkOn(hex,a){
   return L>.2?['#141416','#a3150f']:['#ffffff',L<.05?'#ff5c55':'#ffc9c4'];
 }
 function drawHl(){
+  paintBk();
   const box=$('rdC');box.querySelectorAll('.hn').forEach(e=>e.remove());box.querySelectorAll('.hls').forEach(e=>e.replaceWith(...e.childNodes));if(!R)return;
   for(const m of hlOf(R.b.id+'.'+R.c)){let last=null;
     for(const v of m.v)for(const el of verses.get(v)||[]){last=el;if(!m.c||el.querySelector('.hls'))continue;const w=document.createElement('span'),n=parseInt(m.c.slice(1),16),a=m.a/100,k=inkOn(m.c,a);w.className='hls';w.style.background=`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;w.style.setProperty('--vt',k[0]);w.style.setProperty('--red',k[1]);const kids=[...el.childNodes].filter(x=>x.nodeName!=='SMALL');el.prepend(w);w.append(...kids)}
-    if(last){const b=document.createElement('button');b.className='hn'+(m.n?'':' no');b.dataset.hn=m.i;b.style.setProperty('--hc',m.c||'#c5c6d0');b.setAttribute('aria-label',(m.n?'Read your note on ':'Add a note to ')+hRef(R.b.id+'.'+R.c,m.v));b.innerHTML='<i>'+PEN+'</i>';const sm=last.querySelector('small');sm?sm.before(b):last.append(b)}
+    if(last&&m.n){const b=document.createElement('button');b.className='hn';b.dataset.hn=m.i;b.style.setProperty('--hc',m.c||'#c5c6d0');b.setAttribute('aria-label','Read your note on '+hRef(R.b.id+'.'+R.c,m.v));b.innerHTML='<i>'+PEN+'</i>';const sm=last.querySelector('small');sm?sm.before(b):last.append(b)}
   }
+  for(const x of bksOn()){if(x.b!==R.b.id||x.c!==R.c)continue;let k=0;for(const v of verses.keys())if(v>0&&v<=(x.v||1)&&v>k)k=v;if(!k)k=[...verses.keys()].filter(v=>v>0).sort((a,b)=>a-b)[0];const el=(verses.get(k)||[])[0];if(!el)continue;
+    const b=document.createElement('button');b.className='hn bkr';b.dataset.bk=x.i;b.style.setProperty('--bk',x.k||BC[1]);b.setAttribute('aria-label','Bookmark'+(x.n?': '+x.n:''));b.innerHTML=RIB;el.prepend(b)}
   box.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(SEL)for(const v of SEL.v)(verses.get(v)||[]).forEach(e=>e.classList.add('sel'));
 }
 const hlSave=()=>{save();drawHl();hlInfo()};
@@ -1718,7 +1794,7 @@ function dropMark(id,i){S.hl[id]=hlOf(id).filter(x=>x.i!==i);if(!S.hl[id].length
 function drawPanel(){
   const m=SEL.i&&hlFind(SEL.id,SEL.i),l=[...SEL.v].sort((a,b)=>a-b),c=m?m.c:'',mine=lsGet('bible-hl-own',''),a=m&&m.c?m.a:+lsGet('bible-hl-a','40')||40;
   $('hpR').textContent=hRef(SEL.id,l);$('hpC').innerHTML=HC.map((x,i)=>`<button data-hc="${x}" class="${x===c.toLowerCase()?'on':''}" style="--c:${x}" aria-label="${['Yellow','Green','Blue','Pink','Orange','Purple'][i]}"><i></i></button>`).join('')+(/^#[0-9a-f]{6}$/.test(mine)?`<button data-hc="${mine}" class="${mine===c.toLowerCase()?'on':''}" style="--c:${mine}" aria-label="Your color"><i></i></button>`:'')+`<label aria-label="Pick any color"><i></i><input type="color" id="hpU" value="${/^#[0-9a-f]{6}$/.test(mine)?mine:'#ffe14d'}"></label>`;
-  $('hpW').hidden=!SEL.w;$('hpW').innerHTML=LENS+'<span>Study the word “'+esc(SEL.w||'')+'”</span>';$('hpA').value=100-a;$('hpP').textContent=(100-a)+'%';$('hpD').hidden=!m;$('hpN').textContent=m&&m.n?'Edit note':'Add note';
+  $('hpW').hidden=!SEL.w;$('hpW').innerHTML=LENS+'<span>Study the word “'+esc(SEL.w||'')+'”</span>';$('hpA').value=100-a;$('hpP').textContent=(100-a)+'%';$('hpD').hidden=!m;$('hpN').textContent=m&&m.n?'Edit note':'Add note';$('hpK').hidden=!(m&&m.n);$('hpK').firstElementChild.textContent=m?m.n:'';
 }
 function openHl(v,w){
   if(!R||!R.ready||v<1)return;const id=R.b.id+'.'+R.c,m=hlOf(id).find(x=>x.v.includes(v));SEL={id,v:new Set(m?m.v:[v]),i:m?m.i:'',w:R.b.ap?'':w||'',wv:v};
@@ -1744,8 +1820,10 @@ let ntW=0;function keepNote(){clearTimeout(ntW);if(!NT)return;const m=hlFind(NT.
 function doneNote(){keepNote();if(!NT)return;const m=hlFind(NT.id,NT.i);if(m&&!m.c&&!m.n){dropMark(NT.id,NT.i);if(SEL&&SEL.i===NT.i)SEL.i='';hlSave();if(SEL)drawPanel()}NT=null;if(!$('hv').hidden)drawHv()}
 $('ntT').addEventListener('input',()=>{clearTimeout(ntW);ntW=setTimeout(keepNote,500)});
 $('ntS').onclick=()=>{closeOv('nt');closeHl();toast('Saved')};
-$('ntD').onclick=async()=>{if(!await ask('Delete this note?','The highlight stays.','Delete'))return;$('ntT').value='';closeOv('nt')};
-function hlInfo(){const l=Object.values(S.hl).flat(),n=l.filter(m=>m.n).length,h=l.filter(m=>m.c).length;$('cAp').checked=apoOn();$('cAp').parentElement.hidden=$('apI').hidden=PREVIEW||!nlt();$('bHl').hidden=PREVIEW||!nlt();$('bHl').innerHTML='Highlights and notes<small>'+(l.length?h+(h===1?' highlight, ':' highlights, ')+n+(n===1?' note':' notes'):'Hold a word while reading to make one.')+'</small>'}
+function delNote(id,i){const m=hlFind(id,i);if(!m||!m.n)return;const snap=JSON.stringify(S.hl),re=()=>{hlSave();if(SEL){if(SEL.i&&!hlFind(SEL.id,SEL.i))SEL.i='';drawPanel()}if(!$('hv').hidden)drawHv()};m.n='';if(!m.c)dropMark(id,i);re();toast(m.c?'Note deleted. The highlight stays.':'Note deleted',()=>{S.hl=JSON.parse(snap);re()})}
+$('ntD').onclick=()=>{if(!NT)return;if($('ntT').value.trim())keepNote();clearTimeout(ntW);const{id,i}=NT;NT=null;closeOv('nt');delNote(id,i)};
+$('hpK').lastElementChild.onclick=()=>{if(SEL&&SEL.i)delNote(SEL.id,SEL.i)};
+function hlInfo(){bmInfo();const l=Object.values(S.hl).flat(),n=l.filter(m=>m.n).length,h=l.filter(m=>m.c).length;$('cAp').checked=apoOn();$('cAp').parentElement.hidden=$('apI').hidden=PREVIEW||!nlt();$('bHl').hidden=PREVIEW||!nlt();$('bHl').innerHTML='Highlights and notes<small>'+(l.length?h+(h===1?' highlight, ':' highlights, ')+n+(n===1?' note':' notes'):'Hold a word while reading to make one.')+'</small>'}
 function drawHv(){
   const l=[];for(const b of ALLB)for(let c=1;c<=b.c;c++)for(const m of [...hlOf(b.id+'.'+c)].sort((x,y)=>x.v[0]-y.v[0]))l.push([b.id+'.'+c,m]);
   $('hvL').innerHTML=l.length?l.map(([id,m])=>`<button class="hr" data-hg="${id}.${m.v[0]}" style="--c:${m.c||'var(--ov)'}"><i></i><span><b>${esc(hRef(id,m.v))}</b>${m.n?`<small>${esc(m.n)}</small>`:''}</span></button>`).join(''):'<p class="hint">Nothing yet. While reading, hold a verse to highlight it or add a note.</p>';
@@ -1757,11 +1835,13 @@ $('hvL').onclick=e=>{const g=e.target.closest('[data-hg]');if(!g)return;const[b,
 /* hold for just under half a second; scrolling or swiping cancels it */
 const verseAt=t=>{const e=t.closest&&t.closest('.vb[data-v]');if(!e||e.classList.contains('hd'))return 0;const m=/\.(\d+)[a-z]?(?:-.*)?$/.exec(e.dataset.v);return m?+m[1]:0};
 (()=>{let t=0,x=0,y=0;const box=$('rdC'),off=()=>{clearTimeout(t);t=0};
-  box.addEventListener('touchstart',e=>{off();held=0;if(e.touches.length!==1||e.target.closest('button,a'))return;const v=verseAt(e.target);if(!v)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(()=>{t=0;held=Date.now();openHl(v,wordAt(e.target.closest('.vb'),x,y))},430)},{passive:true});
+  box.addEventListener('touchstart',e=>{off();held=0;const ic=e.target.closest('[data-hn]');if(e.touches.length!==1||!ic&&e.target.closest('button,a'))return;const v=verseAt(e.target);if(!v)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(()=>{t=0;held=Date.now();openHl(v,ic?'':wordAt(e.target.closest('.vb'),x,y))},430)},{passive:true});
   box.addEventListener('touchmove',e=>{if(t&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>9)off()},{passive:true});
   ['touchend','touchcancel'].forEach(n=>box.addEventListener(n,e=>{off();if(held){held=Date.now();if(n==='touchend'&&e.cancelable)e.preventDefault()}}));
   box.addEventListener('contextmenu',e=>{const v=verseAt(e.target);if(v){e.preventDefault();if(!held)openHl(v,wordAt(e.target.closest('.vb'),e.clientX,e.clientY))}});
   box.addEventListener('click',e=>{
+    if(held&&Date.now()-held<600&&e.target.closest('.hn')){held=0;e.stopImmediatePropagation();return}
+    const bk=e.target.closest('[data-bk]');if(bk){e.stopImmediatePropagation();openBe(bk.dataset.bk);return}
     const n=e.target.closest('[data-hn]');if(n){e.stopImmediatePropagation();if(SEL&&Date.now()-held>600){pickMore(verseAt(n));return}openNote(R.b.id+'.'+R.c,n.dataset.hn);return}
     if(held&&Date.now()-held<600){held=0;e.stopImmediatePropagation();return}held=0;
     if(SEL&&!e.target.closest('button,a')){const v=verseAt(e.target);if(v){e.stopImmediatePropagation();pickMore(v)}}
