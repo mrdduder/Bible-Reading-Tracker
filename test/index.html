@@ -197,6 +197,11 @@ html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch)
 .hn i{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:var(--hc,var(--sch));color:#1b1b1f}.hn.no i{opacity:.55}.hn svg{width:16px;height:16px}
 #hp{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--sc);border-radius:24px 24px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgb(0 0 0/.35)}
 #hp .hph{display:flex;align-items:center;gap:10px}#hp .hph b{flex:1;font-size:17px}#hp .hph button{width:44px;height:44px;border-radius:50%;background:var(--sch)}
+#hpW{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:10px;padding:0 16px;border-radius:16px;background:var(--sch);font-size:16px;font-weight:600;text-align:left}#hpW svg{flex:none;width:20px;height:20px}#hpW span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wsc{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px;scrollbar-width:none}.wsc::-webkit-scrollbar{display:none}.wsc button{flex:none;min-height:44px;padding:0 14px;border-radius:14px;background:var(--sch);font-size:15px;text-align:left}.wsc .on{background:var(--p);color:var(--onp);font-weight:600}
+.wsl{font:600 34px/1.35 "Times New Roman",serif;margin:0}.wsp{margin:2px 0 14px;color:var(--mu);font-size:15px}.wsx{margin:0 0 14px;font-size:16.5px;line-height:1.45}.wsx b{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}.wsx button{color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:30px}
+.wsr{display:block;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--sch);font-size:15.5px;line-height:1.45}.wsr b{display:block;font-size:14px;margin-bottom:2px}.wsr mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#ws .sh-h h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#wsB{font-size:26px;line-height:1;margin-right:10px}
 .hcs{display:flex;gap:0;justify-content:space-between;margin:10px 0 6px}.hcs button,.hcs label{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .hcs i{width:32px;height:32px;border-radius:50%;background:var(--c)}.hcs .on i{box-shadow:0 0 0 2.5px var(--sc),0 0 0 5px var(--ink)}.hcs label i{background:conic-gradient(#f44,#fd4,#4d6,#4cf,#64f,#f4c,#f44)}.hcs input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .hsl{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mu);min-height:44px}.hsl input{flex:1;min-width:0;accent-color:var(--ink)}.hsl b{min-width:42px;text-align:right;color:var(--ink);font-weight:600}
@@ -459,6 +464,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div class="rd-c" id="rdC" tabindex="-1"></div>
  <div class="rd-f">
   <div id="hp" role="dialog" aria-label="Highlight" hidden><div class="hph"><b id="hpR"></b><button id="hpX" aria-label="Close">✕</button></div>
+   <button id="hpW" hidden></button>
    <div class="hcs" id="hpC"></div>
    <label class="hsl">See-through<input type="range" id="hpA" min="10" max="90" step="5"><b id="hpP"></b></label>
    <div class="hac"><button id="hpD">Remove</button><button id="hpY">Copy</button><button class="pri" id="hpN">Note</button></div></div>
@@ -486,6 +492,9 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <div class="ov" id="fo" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="foH"><div class="sh-h"><h2 id="foH"></h2><button class="x" data-x aria-label="Close">✕</button></div><p class="fnx" id="foT"></p></div></div>
 
+<div class="ov" id="ws" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="wsH"><div class="sh-h"><button id="wsB" class="x" aria-label="Back" hidden>‹</button><h2 id="wsH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <p class="hint" id="wsM" role="status"></p><div id="wsC" class="wsc"></div><div id="wsD"></div><div id="wsU"></div>
+ <p class="hint" style="margin-top:18px">From Strong’s Concordance and the King James Version. Dictionary files by <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noopener" style="color:var(--ink)">Open Scriptures</a>, shortened, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:var(--ink)">CC BY-SA</a>.</p></div></div>
 <div class="ov" id="nt" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="ntH"><div class="sh-h"><h2 id="ntH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
  <textarea id="ntT" placeholder="Write your note" aria-label="Your note"></textarea>
  <div class="acts" style="margin-top:12px"><button id="ntD">Delete note</button><button class="pri" id="ntS">Save</button></div></div></div>
@@ -506,6 +515,8 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <button class="mb" id="bAu"></button>
  <button class="mb" id="bOf" hidden></button>
  <button class="mb" id="bHl" hidden></button>
+ <label class="ck" style="margin:10px 2px 4px"><input type="checkbox" id="cAp"> Show the Apocrypha</label>
+ <p class="hint" id="apI" style="margin-left:34px">14 more books, in the King James wording. They get their own section and don’t change your 1,189.</p>
  <button class="mb" id="bRs">Player settings<small>Font size, red letters, footnotes, speed and more.</small></button>
  <div class="lb">Verse of the day</div>
  <button class="mb" id="bYv"></button>
@@ -670,7 +681,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='1.8.0';
+const BUILD='1.9.0';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -746,6 +757,10 @@ JAS|James|Jas|5|
 JUD|Jude|Jude|1|
 REV|Revelation|Rev|22|revelations`.split('\n').map((l,i)=>{const p=l.split('|');return{i,id:p[0],n:p[1],s:p[2],c:+p[3],a:p[4]?p[4].split(','):[],nt:i>=39}});
 const TOTAL=BOOKS.reduce((a,b)=>a+b.c,0),byId=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+/* the Apocrypha: off until you switch it on, in its own section, and never part of the 1,189 */
+const APO=[['1ES','1 Esdras','1 Esd',9],['2ES','2 Esdras','2 Esd',16],['TOB','Tobit','Tobit',14],['JDT','Judith','Judith',16],['ESG','Additions to Esther','Esth+',16],['WIS','Wisdom','Wisd',19],['SIR','Sirach','Sirach',51],['BAR','Baruch','Baruch',6],['S3Y','Prayer of Azariah','Azar',1],['SUS','Susanna','Sus',1],['BEL','Bel and the Dragon','Bel',1],['MAN','Prayer of Manasseh','Man',1],['1MA','1 Maccabees','1 Mac',16],['2MA','2 Maccabees','2 Mac',15]].map(([id,n,s,c],k)=>({id,n,s,c,i:100+k,nt:false,ap:true,a:({SIR:['Ecclesiasticus'],WIS:['Wisdom of Solomon'],S3Y:['Song of the Three'],MAN:['Prayer of Manasses'],ESG:['Esther additions','Greek Esther']})[id]||[]}));
+APO.forEach(b=>byId[b.id]=b);
+const ALLB=[...BOOKS,...APO],bookAt=i=>i>=100?APO[i-100]:BOOKS[i],apoOn=()=>lsGet('bible-apo','')==='1',STUDY=(TEST?'../':'')+'study/';
 
 /* ---------- saved data: every tap is written to the phone right away ---------- */
 const KEY='bible-v1';
@@ -753,7 +768,7 @@ const blank=()=>({v:1,read:{},days:{},last:null,vd:{days:{},base:null},mul:{v:[]
 /* accepts anything, keeps only real books, chapters and dates */
 function tidy(j){
   const o=blank();if(!j||typeof j!=='object')return o;
-  for(const b of BOOKS){const r=j.read&&j.read[b.id];if(r&&typeof r==='object')for(let c=1;c<=b.c;c++)if(r[c])(o.read[b.id]=o.read[b.id]||{})[c]=+r[c]||1}
+  for(const b of ALLB){const r=j.read&&j.read[b.id];if(r&&typeof r==='object')for(let c=1;c<=b.c;c++)if(r[c])(o.read[b.id]=o.read[b.id]||{})[c]=+r[c]||1}
   if(j.days&&typeof j.days==='object')for(const k in j.days)if(/^\d{4}-\d\d-\d\d$/.test(k)&&+j.days[k]>0)o.days[k]=+j.days[k];
   if(Array.isArray(j.last)&&byId[j.last[0]])o.last=[j.last[0],Math.max(1,Math.min(byId[j.last[0]].c,+j.last[1]||1))];
   const w=j.vd,isDay=x=>/^\d{4}-\d\d-\d\d$/.test(x);
@@ -794,7 +809,7 @@ function streak(){
 /* ---------- marking ---------- */
 function setCh(b,c,on){
   const now=Date.now(),t=dk(new Date());
-  if(on){if(has(b,c))return;(S.read[b.id]=S.read[b.id]||{})[c]=Math.floor(now/1000);S.days[t]=(S.days[t]||0)+1;S.last=[b.id,c]}
+  if(on){if(has(b,c))return;(S.read[b.id]=S.read[b.id]||{})[c]=Math.floor(now/1000);S.days[t]=(S.days[t]||0)+1;if(!b.ap)S.last=[b.id,c]}
   else{
     if(!has(b,c))return;const w=S.read[b.id][c];delete S.read[b.id][c];if(!Object.keys(S.read[b.id]).length)delete S.read[b.id];
     if(dk(new Date(w*1000))===t&&S.days[t]){S.days[t]--;if(S.days[t]<=0)delete S.days[t]} // undoing today's tap also undoes today's streak
@@ -814,7 +829,7 @@ function markBooks(list,on){
   toast((list.length===1?list[0].n:list.length+' books')+(on?' marked read':' unchecked'),()=>{S=tidy(JSON.parse(snap));save();refresh()});
 }
 function nextUp(){
-  const l=S.last&&byId[S.last[0]]?S.last:['GEN',0],b0=byId[l[0]];
+  const l=S.last&&byId[S.last[0]]&&!byId[S.last[0]].ap?S.last:['GEN',0],b0=byId[l[0]];
   for(let c=l[1]+1;c<=b0.c;c++)if(!has(b0,c))return{b:b0,c};
   for(let k=0;k<BOOKS.length;k++){const b=BOOKS[(b0.i+k)%BOOKS.length];for(let c=1;c<=b.c;c++)if(!has(b,c))return{b,c}}
   return null;
@@ -824,6 +839,7 @@ function nextUp(){
    There is one, and it stays where it is. It moves only when you read on from it, check off the chapter it is in,
    or set it yourself with the ribbon. Opening anything else (search, verse of the day, another book) is just looking. */
 function nextFrom(b,c){
+  if(b.ap){for(let k=b.i-100;k<APO.length;k++)for(let n=APO[k]===b?c+1:1;n<=APO[k].c;n++)if(!has(APO[k],n))return{b:APO[k],c:n};return nextUp()}
   for(let k=0;k<=BOOKS.length;k++){const x=BOOKS[(b.i+k)%BOOKS.length];for(let n=k?1:c+1;n<=x.c;n++)if(!has(x,n))return{b:x,c:n}}
   return null;
 }
@@ -877,6 +893,7 @@ function section(nt,cls,fn){
   const l=BOOKS.filter(b=>b.nt===nt),d=l.filter(b=>cnt(b)===b.c).length,all=l.every(b=>picked.has(b.i));
   return`<div class="h">${nt?'New':'Old'} Testament${picking?`<button data-all="${nt?1:0}">${all?'Select none':'Select all'}</button>`:`<span>${d} of ${l.length} books done</span>`}</div><div class="${cls}">${l.map(b=>fn(b)).join('')}</div>`;
 }
+function apoSec(cls,fn){if(!apoOn()||picking)return'';const d=APO.filter(b=>cnt(b)===b.c).length;return`<div class="h" id="apH">Apocrypha<span>${d} of ${APO.length} books done</span></div><div class="${cls}">${APO.map(b=>fn(b)).join('')}</div>`}
 const chapters=b=>{
   const n=cnt(b),f=n===b.c,rd=readMode();let h='';
   for(let c=1;c<=b.c;c++)h+=`<button class="ch${has(b,c)?' on':''}" data-ch="${c}" ${rd?`aria-label="Open ${b.n} ${c}${has(b,c)?', read':''}"`:`role="checkbox" aria-checked="${has(b,c)}" aria-label="${b.n} ${c}"`}>${c}</button>`;
@@ -889,8 +906,8 @@ function drawView(){
   $('sbar').hidden=!picking;
   if(picking){const k=picked.size;$('sbN').textContent=k?k+(k===1?' book selected':' books selected'):'Tap the books you want';$('sbR').disabled=$('sbU').disabled=!k}
   const v=$('view');
-  if(view==='grid')v.innerHTML=section(false,'tiles',tile)+section(true,'tiles',tile);
-  else if(view==='list')v.innerHTML=section(false,'rows',row)+section(true,'rows',row);
+  if(view==='grid')v.innerHTML=section(false,'tiles',tile)+section(true,'tiles',tile)+apoSec('tiles',tile);
+  else if(view==='list')v.innerHTML=section(false,'rows',row)+section(true,'rows',row)+apoSec('rows',row);
   else if(!$('whL')){
     v.innerHTML=`<div class="wh"><div class="wh-bar"></div><div class="wh-l" id="whL" tabindex="0" role="listbox" aria-label="Books">${BOOKS.map(b=>`<div data-w="${b.i}" role="option">${b.n}<em></em></div>`).join('')}</div></div><div class="whj"><button class="pill" data-j="0">Old Testament</button><button class="pill" data-j="39">New Testament</button></div><div id="whC"></div>`;
     $('whL').addEventListener('scroll',wheelMove,{passive:true});wheelTo(wheelI,false);
@@ -899,7 +916,7 @@ function drawView(){
 }
 function drawWheel(){
   [...$('whL').children].forEach((d,i)=>{d.classList.toggle('on',i===wheelI);d.setAttribute('aria-selected',i===wheelI);d.lastChild.textContent=shortSay(BOOKS[i])});
-  $('whC').innerHTML=chapters(BOOKS[wheelI]);
+  $('whC').innerHTML=chapters(BOOKS[wheelI])+apoSec('tiles',tile);
 }
 let whT=0;
 function wheelMove(){
@@ -913,15 +930,15 @@ function wheelTo(i,smooth){
 }
 let choosing=false; // the book's name was tapped: show all 66 in place of the chapters
 function drawBook(){
-  if(openI<0)return;const b=BOOKS[openI],pick=x=>tile(x,x.i===openI);lsSet('bible-open',String(openI));
-  $('bkT').firstElementChild.textContent=b.n;$('bkT').setAttribute('aria-expanded',choosing);$('bkP').disabled=openI===0;$('bkN').disabled=openI===65;
-  $('bkC').innerHTML=choosing?section(false,'tiles',pick)+section(true,'tiles',pick):chapters(b);
+  if(openI<0)return;const b=bookAt(openI),pick=x=>tile(x,x.i===openI);lsSet('bible-open',String(openI));
+  $('bkT').firstElementChild.textContent=b.n;$('bkT').setAttribute('aria-expanded',choosing);$('bkP').disabled=openI===0||openI===100;$('bkN').disabled=openI===65||openI===113;
+  $('bkC').innerHTML=choosing?section(false,'tiles',pick)+section(true,'tiles',pick)+apoSec('tiles',pick):chapters(b);
 }
 function showBook(i){openI=i;choosing=false;drawBook();$('bk').firstElementChild.scrollTop=0}
 function refresh(){drawCard();drawBolt();drawView();if(!$('bk').hidden)drawBook()}
 function flash(root,c){const el=c&&root.querySelector(`[data-ch="${c}"]`);if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('fl')}
 function openBook(i,c){
-  if(view==='wheel'){wheelTo(i,false);drawWheel();if(c)flash($('whC'),c);else $('main').scrollTop=0;return}
+  if(view==='wheel'&&i<100){wheelTo(i,false);drawWheel();if(c)flash($('whC'),c);else $('main').scrollTop=0;return}
   openOv('bk');showBook(i);flash($('bkC'),c);
 }
 
@@ -964,7 +981,7 @@ function chapterTap(e){
   if(slidOff)return true; // the click a mouse sends when a slide ends
   const c=e.target.closest('[data-ch]'),m=e.target.closest('[data-mk]'),rm=e.target.closest('[data-rm]');
   if(rm){lsSet('bible-mode',rm.dataset.rm);refresh();return true}
-  const box=e.currentTarget.querySelector('[data-bk]');if(!box)return false;const b=BOOKS[+box.dataset.bk];
+  const box=e.currentTarget.querySelector('[data-bk]');if(!box)return false;const b=bookAt(+box.dataset.bk);
   if(c){readMode()?openReader(b,+c.dataset.ch):tapCh(b,+c.dataset.ch);return true}
   if(m){markBooks([b],m.dataset.mk==='1');return true}
   return false;
@@ -975,7 +992,7 @@ $('view').addEventListener('click',e=>{
   const w=e.target.closest('[data-w]'),j=e.target.closest('[data-j]'),a=e.target.closest('[data-all]'),o=e.target.closest('[data-one]'),b=e.target.closest('[data-b]');
   if(w)wheelTo(+w.dataset.w,true);
   else if(j){wheelTo(+j.dataset.j,false);drawWheel()}
-  else if(o){const k=BOOKS[+o.dataset.one];markBooks([k],cnt(k)<k.c)}
+  else if(o){const k=bookAt(+o.dataset.one);markBooks([k],cnt(k)<k.c)}
   else if(a){const l=BOOKS.filter(x=>x.nt===(a.dataset.all==='1')),all=l.every(x=>picked.has(x.i));l.forEach(x=>all?picked.delete(x.i):picked.add(x.i));drawView()}
   else if(b){const i=+b.dataset.b;if(picking){picked.has(i)?picked.delete(i):picked.add(i);drawView()}else openBook(i)}
 });
@@ -1013,7 +1030,7 @@ let slidOff=false;
     document.body.classList.remove('sl');
     const ch=d.all.map((el,k)=>({k,v:el.classList.contains(d.cls)})).filter(o=>o.v!==d.was[o.k]);
     if(d.cls==='pk'){ch.forEach(o=>{const i=+(d.all[o.k].dataset.b||d.all[o.k].querySelector('[data-b]').dataset.b);o.v?picked.add(i):picked.delete(i)});drawView();return true}
-    const b=BOOKS[+d.one.closest('.chs').dataset.bk],snap=JSON.stringify(S);
+    const b=bookAt(+d.one.closest('.chs').dataset.bk),snap=JSON.stringify(S);
     ch.forEach(o=>setCh(b,o.k+1,o.v));if(d.to&&ch.length)S.last=[b.id,Math.max(...ch.map(o=>o.k+1))];
     if(ch.length>1)lsSet('bible-slid','1');
     save();refresh();
@@ -1031,7 +1048,7 @@ let slidOff=false;
 })();
 $('sbR').onclick=()=>{const l=BOOKS.filter(b=>picked.has(b.i));picking=false;picked.clear();markBooks(l,true)};
 $('sbU').onclick=()=>{const l=BOOKS.filter(b=>picked.has(b.i));picking=false;picked.clear();markBooks(l,false)};
-const step=n=>{const i=openI+n;if(i>=0&&i<=65)showBook(i)};
+const step=n=>{const i=openI+n;if(bookAt(i))showBook(i)};
 $('bkT').onclick=()=>{if(dragged)return;choosing=!choosing;drawBook();$('bk').firstElementChild.scrollTop=0};
 $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);
 $('bNext').onclick=goPlace;
@@ -1044,7 +1061,7 @@ function find(q){
   let s=norm(q),ch=0,vs=0;if(!s)return BOOKS.map(b=>({b,c:0}));
   const m=/^(.*[a-z].*?) ?(\d{1,3})(?: (\d+))?(?: \d+)*$/.exec(s);if(m){s=m[1].trim();ch=+m[2];vs=+m[3]||0}
   const hit=[];
-  for(const b of BOOKS){
+  for(const b of apoOn()?ALLB:BOOKS){
     const n=norm(b.n),bare=n.replace(/^\d /,''),al=[norm(b.s),...b.a.map(norm)];
     const k=n===s||al.includes(s)?0:n.startsWith(s)?1:al.some(x=>x.startsWith(s))?2:bare.startsWith(s)?3:-1;
     if(k>=0)hit.push({b,k});
@@ -1079,7 +1096,7 @@ async function findText(q,from){
 }
 $('bSearch').onclick=()=>{$('srQ').value='';$('srQ').placeholder=nlt()?'Search Bible…':'Book, or book and chapter';drawSearch();openOv('sr');$('srQ').focus()};
 $('srQ').addEventListener('input',drawSearch);
-const goTo=el=>{if(!el)return;const i=+el.dataset.b,c=+el.dataset.c||0,v=+el.dataset.vs||0;closeOv('sr');if(picking)setPicking(false);if(c&&(R||v||readMode()))openReader(BOOKS[i],c,0,v);else{if(R)closeOv('rd');openBook(i,c)}};
+const goTo=el=>{if(!el)return;const i=+el.dataset.b,c=+el.dataset.c||0,v=+el.dataset.vs||0;closeOv('sr');if(picking)setPicking(false);if(c&&(R||v||readMode()))openReader(bookAt(i),c,0,v);else{if(R)closeOv('rd');openBook(i,c)}};
 $('srQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('srQ').value.trim();if(!q)return;const r=find(q);nlt()&&!r.some(x=>x.k<10)?findText(q,0):goTo($('srL').querySelector('[data-b]'))}});
 $('srL').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(e.target.closest('[data-tx]'))findText($('srQ').value.trim(),0);else if(m){m.disabled=true;findText($('srQ').value.trim(),+m.dataset.more)}else goTo(e.target.closest('[data-b]'))});
 
@@ -1200,7 +1217,11 @@ async function nltGet(key,path){
 const chPath=(bible,id)=>'/'+encodeURIComponent(bible)+'/chapters/'+id+'?content-type=json&include-notes=true&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false';
 const chUrl=(bible,id)=>new URL('nlt/'+encodeURIComponent(bible)+'/'+id,location.href).href;
 /* A chapter you opened stays on the phone for bad signal. It is fetched again after 21 days and never shown past 30 (API.Bible's rule). */
+const studyMem=new Map();
+function study(f){if(studyMem.has(f))return studyMem.get(f);const p=(async()=>{const r=await fetch(STUDY+f+'.json');if(!r.ok)throw bad(r);return await r.json()})();studyMem.set(f,p);p.catch(()=>studyMem.delete(f));while(studyMem.size>90)studyMem.delete(studyMem.keys().next().value);return p}
+async function apoChapter(b,c){const j=await study('a/'+b.id),v=j[c];if(!v)throw Object.assign(new Error('none'),{status:404});return{at:Date.now(),tok:'',copyright:'The Apocrypha is from the King James Version, which is in the public domain.',content:Object.keys(v).map(n=>({name:'para',attrs:{style:'p'},items:[{name:'verse',attrs:{number:n},items:[]},{type:'text',text:v[n]}]}))}}
 async function getChapter(b,c){
+  if(b.ap)return apoChapter(b,c);
   const k=nlt();if(!k)throw new Error('off');if(k.src==='esv')return esvChapter(b,c);
   const id=b.id+'.'+c,u=chUrl(k.bible,id);let store=null,old=null;
   try{store=await caches.open(TEXT);const m=await store.match(u);if(m){const j=await m.json();if(Date.now()-j.at<30*DAY)old=j;else await store.delete(u)}}catch(e){}
@@ -1256,12 +1277,12 @@ function words(c,id){
 const hostWhy=e=>e.status===410?'This invite was turned off. Ask the person who shared it with you.':e.status===429?'The Bible text is at its limit for now. Try again later.':e.status?'Something went wrong on our side ('+e.status+'). Try again in a minute.':'';
 const nltWhy=e=>HOST&&e.status?hostWhy(e):e.status&&(cur()||{}).src==='esv'?e.status===429?'The ESV is at its limit for now. Try again later.':'The ESV service had a problem ('+e.status+'). Try again in a minute.':e.message==='off'?'Connect the NLT in Settings first.':e.status===401||e.status===403?'API.Bible didn’t accept your key for this chapter. Check it in Settings, under Bible text.':e.status===429?'You’ve reached the limit of your free API.Bible plan for now. Try again later.':e.status?'API.Bible had a problem ('+e.status+'). Try again in a minute.':'No connection. Chapters you’ve opened lately still work offline.';
 let R=null,rdTurn=0,wake=null,rdT0=0;
-const chAt=(b,c,n)=>{c+=n;if(c<1)return b.i?[BOOKS[b.i-1],BOOKS[b.i-1].c]:null;if(c>b.c)return b.i<65?[BOOKS[b.i+1],1]:null;return[b,c]};
+const chAt=(b,c,n)=>{c+=n;if(b.ap){const k=b.i-100;return c<1?k?[APO[k-1],APO[k-1].c]:null:c>b.c?APO[k+1]?[APO[k+1],1]:null:[b,c]}if(c<1)return b.i?[BOOKS[b.i-1],BOOKS[b.i-1].c]:null;if(c>b.c)return b.i<65?[BOOKS[b.i+1],1]:null;return[b,c]};
 function drawReader(){
   if(!R)return;const{b,c}=R,on=has(b,c),n=b.id==='PSA'?'Psalm':b.n,mk=$('rdM');
   $('rdT').textContent=n+' '+c;$('rdT').setAttribute('aria-label',n+' '+c+', choose another chapter');
   if(mk){mk.classList.toggle('on',on);mk.lastElementChild.textContent=on?'Read':'Mark '+n+' '+c+' read';mk.setAttribute('aria-pressed',on)}
-  $('rdL').href='https://live.bible.is/bible/'+BBX()+'/'+b.id+'/'+c;$('rdV').textContent=AB().replace(/^(NASB)(\d+)$/,'$1');$('rdV').hidden=PREVIEW;
+  $('rdL').href='https://live.bible.is/bible/'+BBX()+'/'+b.id+'/'+c;$('rdV').textContent=b.ap?'KJV':AB().replace(/^(NASB)(\d+)$/,'$1');$('rdV').hidden=PREVIEW;
   drawMark();$('rdP').disabled=!chAt(b,c,-1);$('rdN').disabled=!chAt(b,c,1);
 }
 async function openReader(b,c,top,verse,o={}){
@@ -1271,8 +1292,8 @@ async function openReader(b,c,top,verse,o={}){
   try{
     const d=await getChapter(b,c);if(me!==rdTurn)return;
     $('cpT').textContent=d.copyright;
-    box.innerHTML=`${scripture(d.content,b.id+'.'+c)}<button class="pri" id="rdM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg><span></span></button><div class="rd-cr">${esc(cur().name)} (${AB()})<br><button data-cp>Copyright</button> &nbsp;·&nbsp; ${cur().src==='esv'?'<a href="https://www.esv.org" target="_blank" rel="noopener">ESV.org</a>':'<a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a>'}${audOn(b,c)?' &nbsp;·&nbsp; <a href="https://www.faithcomesbyhearing.com" target="_blank" rel="noopener">Audio: Faith Comes By Hearing</a>':''}</div>`;drawReader();
-    box.scrollTop=top||0;report(d.tok);mapVerses();drawHl();if(lsGet('bible-hl-tip','')!=='1'){lsSet('bible-hl-tip','1');setTimeout(()=>{if(R&&!SEL&&$('toast').hidden)toast('Hold a verse to highlight it or add a note')},1600)}if(verse)showVerse(verse);else if(o.at>1)toVerse(o.at);R.ready=true;keepPlace();fitVerses();
+    box.innerHTML=`${scripture(d.content,b.id+'.'+c)}<button class="pri" id="rdM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg><span></span></button><div class="rd-cr">${b.ap?'King James Version, the Apocrypha':esc(cur().name)+' ('+AB()+')'}<br><button data-cp>Copyright</button> &nbsp;·&nbsp; ${b.ap?'Public domain':cur().src==='esv'?'<a href="https://www.esv.org" target="_blank" rel="noopener">ESV.org</a>':'<a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a>'}${audOn(b,c)?' &nbsp;·&nbsp; <a href="https://www.faithcomesbyhearing.com" target="_blank" rel="noopener">Audio: Faith Comes By Hearing</a>':''}</div>`;drawReader();
+    box.scrollTop=top||0;report(d.tok);mapVerses();drawHl();if(lsGet('bible-hl-tip2','')!=='1'){lsSet('bible-hl-tip2','1');setTimeout(()=>{if(R&&!SEL&&$('toast').hidden)toast('Hold a word to mark it or study it')},1600)}if(verse)showVerse(verse);else if(o.at>1)toVerse(o.at);R.ready=true;keepPlace();fitVerses();
   }catch(e){if(me!==rdTurn)return;box.innerHTML=`<p class="rd-n">${esc(nltWhy(e))}<button class="pri" data-again>Try again</button></p>`}
 }
 /* tap a verse: the bar moves there, and the audio reads on from it (or starts there when you press Play) */
@@ -1366,7 +1387,7 @@ const auOpt=k=>lsGet('bible-au-'+k,k==='music'?'0':'1')==='1';
 const drama=s=>/drama/.test(s.type),covers=(s,nt)=>s.size==='C'||!s.size||s.size.includes(nt?'NT':'OT');
 /* right testament, music as chosen (the other kind only if that's all there is), plain MP3 before streams */
 const setsFor=(k,b)=>k.sets.filter(s=>covers(s,b.nt)).sort((x,y)=>(drama(x)===auOpt('music')?0:2)-(drama(y)===auOpt('music')?0:2)||/stream/.test(x.type)-/stream/.test(y.type));
-const memo=new Map(),chId=(b,c)=>pre()+b.id+'.'+c,audOn=(b,c)=>!!bb()||FA.has(chId(b,c))||yvaOn(),useFile=(b,c)=>FA.has(chId(b,c))&&(!bb()||auOpt('music')===(offl()[b.id]!=='n')||!setsFor(bb(),b).some(s=>drama(s)===auOpt('music')));
+const memo=new Map(),chId=(b,c)=>pre()+b.id+'.'+c,audOn=(b,c)=>!b.ap&&(!!bb()||FA.has(chId(b,c))||yvaOn()),useFile=(b,c)=>FA.has(chId(b,c))&&(!bb()||auOpt('music')===(offl()[b.id]!=='n')||!setsFor(bb(),b).some(s=>drama(s)===auOpt('music')));
 async function stamps(key,set,b,c){try{const l=((await bbGet(key,'/timestamps/'+encodeURIComponent(set)+'/'+b.id+'/'+c)).data||[]).map(x=>({v:parseInt(x.verse_start_alt||x.verse_start,10)||0,t:+x.timestamp})).filter(x=>isFinite(x.t)).sort((x,y)=>x.t-y.t||x.v-y.v);return l.some(x=>x.t>0)?l:[]}catch(e){return[]}}
 function getAudio(b,c){return useFile(b,c)?fileAudio(b,c):FA.has(chId(b,c))?netAudio(b,c).catch(()=>fileAudio(b,c)):bb()?netAudio(b,c).catch(e=>{if(yvaOn())return yvaAudio(b,c);throw e}):yvaAudio(b,c)}
 function netAudio(b,c){
@@ -1559,11 +1580,11 @@ function dropMark(id,i){S.hl[id]=hlOf(id).filter(x=>x.i!==i);if(!S.hl[id].length
 function drawPanel(){
   const m=SEL.i&&hlFind(SEL.id,SEL.i),l=[...SEL.v].sort((a,b)=>a-b),c=m?m.c:'',mine=lsGet('bible-hl-own',''),a=m&&m.c?m.a:+lsGet('bible-hl-a','40')||40;
   $('hpR').textContent=hRef(SEL.id,l);$('hpC').innerHTML=HC.map((x,i)=>`<button data-hc="${x}" class="${x===c.toLowerCase()?'on':''}" style="--c:${x}" aria-label="${['Yellow','Green','Blue','Pink','Orange','Purple'][i]}"><i></i></button>`).join('')+(/^#[0-9a-f]{6}$/.test(mine)?`<button data-hc="${mine}" class="${mine===c.toLowerCase()?'on':''}" style="--c:${mine}" aria-label="Your color"><i></i></button>`:'')+`<label aria-label="Pick any color"><i></i><input type="color" id="hpU" value="${/^#[0-9a-f]{6}$/.test(mine)?mine:'#ffe14d'}"></label>`;
-  $('hpA').value=100-a;$('hpP').textContent=(100-a)+'%';$('hpD').hidden=!m;$('hpN').textContent=m&&m.n?'Edit note':'Add note';
+  $('hpW').hidden=!SEL.w;$('hpW').innerHTML=LENS+'<span>Study the word “'+esc(SEL.w||'')+'”</span>';$('hpA').value=100-a;$('hpP').textContent=(100-a)+'%';$('hpD').hidden=!m;$('hpN').textContent=m&&m.n?'Edit note':'Add note';
 }
-function openHl(v){
-  if(!R||!R.ready||v<1)return;const id=R.b.id+'.'+R.c,m=hlOf(id).find(x=>x.v.includes(v));SEL={id,v:new Set(m?m.v:[v]),i:m?m.i:''};
-  $('hp').hidden=false;drawPanel();drawHl();lsSet('bible-hl-tip','1');
+function openHl(v,w){
+  if(!R||!R.ready||v<1)return;const id=R.b.id+'.'+R.c,m=hlOf(id).find(x=>x.v.includes(v));SEL={id,v:new Set(m?m.v:[v]),i:m?m.i:'',w:R.b.ap?'':w||'',wv:v};
+  $('hp').hidden=false;drawPanel();drawHl();lsSet('bible-hl-tip2','1');
   const el=(verses.get(v)||[])[0],box=$('rdC');if(el){handsOff=Date.now()+6000;const over=el.getBoundingClientRect().bottom-$('hp').getBoundingClientRect().top+24;if(over>0)box.scrollBy({top:over,behavior:'smooth'})}
 }
 function closeHl(){if(!SEL)return;SEL=null;$('hp').hidden=true;drawHl()}
@@ -1577,7 +1598,7 @@ $('hpA').addEventListener('input',e=>{const a=100-e.target.value;$('hpP').textCo
 $('hpA').addEventListener('change',()=>{if(SEL)save()});
 $('hpD').onclick=async()=>{const{id,i}=SEL,m=hlFind(id,i);if(m&&m.n&&!await ask('Remove this highlight?','Your note on it is deleted too.','Remove'))return;const snap=JSON.stringify(S.hl);dropMark(id,i);closeHl();hlSave();toast('Removed',()=>{S.hl=JSON.parse(snap);hlSave()})};
 const verseWords=l=>l.map(v=>(verses.get(v)||[]).map(e=>{const q=e.cloneNode(true);q.querySelectorAll('sup,.fn,.hn,small').forEach(x=>x.remove());return q.textContent.trim()}).join(' ')).join(' ').replace(/\s+/g,' ').trim();
-$('hpY').onclick=async()=>{const l=[...SEL.v].sort((a,b)=>a-b);try{await navigator.clipboard.writeText('“'+verseWords(l)+'” '+hRef(SEL.id,l)+' ('+AB()+')');toast('Copied')}catch(e){toast('Couldn’t copy. Please try again.')}};
+$('hpY').onclick=async()=>{const l=[...SEL.v].sort((a,b)=>a-b);try{await navigator.clipboard.writeText('“'+verseWords(l)+'” '+hRef(SEL.id,l)+' ('+(R.b.ap?'KJV':AB())+')');toast('Copied')}catch(e){toast('Couldn’t copy. Please try again.')}};
 $('hpN').onclick=()=>{if(!SEL.i||!hlFind(SEL.id,SEL.i))putMark({});openNote(SEL.id,SEL.i)};
 function openNote(id,i){const m=hlFind(id,i);if(!m)return;NT={id,i};$('ntH').textContent=hRef(id,m.v);$('ntT').value=m.n;$('ntD').hidden=!m.n;openOv('nt');if(!m.n)$('ntT').focus()}
 /* saved as you type, so closing it any way keeps the words */
@@ -1586,26 +1607,74 @@ function doneNote(){keepNote();if(!NT)return;const m=hlFind(NT.id,NT.i);if(m&&!m
 $('ntT').addEventListener('input',()=>{clearTimeout(ntW);ntW=setTimeout(keepNote,500)});
 $('ntS').onclick=()=>{closeOv('nt');closeHl();toast('Saved')};
 $('ntD').onclick=async()=>{if(!await ask('Delete this note?','The highlight stays.','Delete'))return;$('ntT').value='';closeOv('nt')};
-function hlInfo(){const l=Object.values(S.hl).flat(),n=l.filter(m=>m.n).length,h=l.filter(m=>m.c).length;$('bHl').hidden=PREVIEW||!nlt();$('bHl').innerHTML='Highlights and notes<small>'+(l.length?h+(h===1?' highlight, ':' highlights, ')+n+(n===1?' note':' notes'):'Hold a verse while reading to make one.')+'</small>'}
+function hlInfo(){const l=Object.values(S.hl).flat(),n=l.filter(m=>m.n).length,h=l.filter(m=>m.c).length;$('cAp').checked=apoOn();$('cAp').parentElement.hidden=$('apI').hidden=PREVIEW||!nlt();$('bHl').hidden=PREVIEW||!nlt();$('bHl').innerHTML='Highlights and notes<small>'+(l.length?h+(h===1?' highlight, ':' highlights, ')+n+(n===1?' note':' notes'):'Hold a word while reading to make one.')+'</small>'}
 function drawHv(){
-  const l=[];for(const b of BOOKS)for(let c=1;c<=b.c;c++)for(const m of [...hlOf(b.id+'.'+c)].sort((x,y)=>x.v[0]-y.v[0]))l.push([b.id+'.'+c,m]);
+  const l=[];for(const b of ALLB)for(let c=1;c<=b.c;c++)for(const m of [...hlOf(b.id+'.'+c)].sort((x,y)=>x.v[0]-y.v[0]))l.push([b.id+'.'+c,m]);
   $('hvL').innerHTML=l.length?l.map(([id,m])=>`<button class="hr" data-hg="${id}.${m.v[0]}" style="--c:${m.c||'var(--ov)'}"><i></i><span><b>${esc(hRef(id,m.v))}</b>${m.n?`<small>${esc(m.n)}</small>`:''}</span></button>`).join(''):'<p class="hint">Nothing yet. While reading, hold a verse to highlight it or add a note.</p>';
 }
+$('cAp').onchange=async e=>{const on=e.target.checked;lsSet('bible-apo',on?'1':'');if(!on&&openI>=100){openI=-1;$('bk').hidden=true}if(!on&&S.bm&&byId[S.bm.b].ap){S.bm=null;const u=nextUp();if(u&&S.last)S.bm={b:u.b.id,c:u.c,v:0,r:0};save()}refresh();toast(on?'The Apocrypha is under the New Testament':'The Apocrypha is hidden. Its check marks are kept');
+  if(on)for(const b of APO)try{await study('a/'+b.id)}catch(x){break}}; // all 14 are saved right away, so they open without a signal
 $('bHl').onclick=()=>{$('mn').hidden=true;drawHv();openOv('hv');$('hv').firstElementChild.scrollTop=0};
 $('hvL').onclick=e=>{const g=e.target.closest('[data-hg]');if(!g)return;const[b,c,v]=g.dataset.hg.split('.');closeOv('hv');openReader(byId[b],+c,0,+v)};
 /* hold for just under half a second; scrolling or swiping cancels it */
 const verseAt=t=>{const e=t.closest&&t.closest('.vb[data-v]');if(!e||e.classList.contains('hd'))return 0;const m=/\.(\d+)[a-z]?(?:-.*)?$/.exec(e.dataset.v);return m?+m[1]:0};
 (()=>{let t=0,x=0,y=0;const box=$('rdC'),off=()=>{clearTimeout(t);t=0};
-  box.addEventListener('touchstart',e=>{off();held=0;if(e.touches.length!==1||e.target.closest('button,a'))return;const v=verseAt(e.target);if(!v)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(()=>{t=0;held=Date.now();openHl(v)},430)},{passive:true});
+  box.addEventListener('touchstart',e=>{off();held=0;if(e.touches.length!==1||e.target.closest('button,a'))return;const v=verseAt(e.target);if(!v)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(()=>{t=0;held=Date.now();openHl(v,wordAt(e.target.closest('.vb'),x,y))},430)},{passive:true});
   box.addEventListener('touchmove',e=>{if(t&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>9)off()},{passive:true});
   ['touchend','touchcancel'].forEach(n=>box.addEventListener(n,e=>{off();if(held){held=Date.now();if(n==='touchend'&&e.cancelable)e.preventDefault()}}));
-  box.addEventListener('contextmenu',e=>{const v=verseAt(e.target);if(v){e.preventDefault();if(!held)openHl(v)}});
+  box.addEventListener('contextmenu',e=>{const v=verseAt(e.target);if(v){e.preventDefault();if(!held)openHl(v,wordAt(e.target.closest('.vb'),e.clientX,e.clientY))}});
   box.addEventListener('click',e=>{
     const n=e.target.closest('[data-hn]');if(n){e.stopImmediatePropagation();if(SEL&&Date.now()-held>600){pickMore(verseAt(n));return}openNote(R.b.id+'.'+R.c,n.dataset.hn);return}
     if(held&&Date.now()-held<600){held=0;e.stopImmediatePropagation();return}held=0;
     if(SEL&&!e.target.closest('button,a')){const v=verseAt(e.target);if(v){e.stopImmediatePropagation();pickMore(v)}}
   },true);
 })();
+
+/* ---------- word study: hold a word, and see the Hebrew or Greek behind it ----------
+   Only the King James is tagged word by word, so the word you hold is matched to the original words of the same verse. */
+const stem=w=>{w=w.toLowerCase().replace(/[’']s?$/,'').replace(/[^a-z]/g,'');for(const x of['ingly','edly','eth','est','ing','ies','ed','es','ly','s'])if(w.length-x.length>=3&&w.endsWith(x)){w=w.slice(0,-x.length);break}return w.replace(/(.)\1$/,'$1').replace(/[ey]$/,'')};
+const words2=t=>(String(t).match(/[\p{L}’']+/gu)||[]).map(stem),lexOf=async n=>(await study('d/'+n[0]+Math.floor(+n.slice(1)/200)))[n];
+/* the word under a finger: each word's own box is checked, since the page has text selection turned off */
+function wordAt(el,x,y){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,best='',far=400;
+  while(n=w.nextNode()){if(n.parentElement.closest('sup,button,small'))continue;for(const m of n.data.matchAll(/[\p{L}]+(?:[’'-][\p{L}]+)*/gu)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);for(const q of r.getClientRects()){const dx=Math.max(q.left-x,0,x-q.right),dy=Math.max(q.top-y,0,y-q.bottom),d=dx*dx+dy*dy;if(d<far){far=d;best=m[0]}}}}
+  return best;
+}
+let WS=null,wsTurn=0;
+async function openStudy(word,b,c,v){
+  const me=++wsTurn;WS={word,b,c,v,tags:[],back:[],n:''};$('wsH').textContent=word;$('wsM').textContent='Looking it up…';$('wsC').innerHTML=$('wsD').innerHTML=$('wsU').innerHTML='';$('wsB').hidden=true;openOv('ws');$('ws').firstElementChild.scrollTop=0;
+  try{
+    const t=((await study('w/'+b.id+'.'+c))[v]||[]).filter(x=>x.length>1);if(me!==wsTurn)return;
+    if(!t.length){$('wsM').textContent='There’s no word-by-word list for this verse.';return}
+    const s=stem(word);let pick='',top=0;WS.tags=[];
+    for(const x of t){const inP=words2(x[0]).includes(s);for(const n of x.slice(1)){const e=await lexOf(n);if(!e)continue;const pts=(inP?10-Math.min(4,words2(x[0]).length*.5):0)+(words2(e[5]).includes(s)?5:0)+(words2(e[4]).includes(s)?3:0);if(!WS.tags.some(q=>q.n===n&&q.p===x[0]))WS.tags.push({n,p:x[0]||e[1],pts});if(pts>top){top=pts;pick=n}}}
+    if(me!==wsTurn)return;WS.sure=top>=3;
+    $('wsM').textContent=WS.sure?hRef(b.id+'.'+c,[v])+'. Tap another word to see what’s behind it.':'No exact match for “'+word+'”, because '+(AB()==='KJV'?'it was added to make the English read smoothly':'the '+AB()+' words this verse its own way')+'. Pick from the King James words of '+hRef(b.id+'.'+c,[v])+':';
+    showStrong(WS.sure?pick:'',true);
+  }catch(e){if(me===wsTurn)$('wsM').textContent=e.status?'That study page couldn’t be opened. Try again in a minute.':'This needs a connection the first time you open a verse.'}
+}
+const linkNums=t=>esc(t).replace(/\b([HG])0*(\d+)\b(?: \(([^)]*)\))?/g,(m,l,n,w)=>`<button data-sn="${l+n}">${w?w+' ':''}${l+n}</button>`);
+async function showStrong(n,first){
+  const me=wsTurn;WS.n=n;$('wsC').innerHTML=WS.tags.map((t,i)=>`<button data-st="${t.n}" class="${t.n===n?'on':''}">${esc(t.p.replace(/[,.;:?!]+$/,''))}</button>`).join('');const on=$('wsC').querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  $('wsB').hidden=!WS.back.length;$('wsU').innerHTML='';if(!n){$('wsD').innerHTML='';return}
+  try{
+    const e=await lexOf(n),all=(await study('c/'+n[0]+Math.floor(+n.slice(1)/100)).catch(()=>({})))[n]||[];if(me!==wsTurn||WS.n!==n)return;if(!e){$('wsD').innerHTML='<p class="hint">Strong’s has no entry for this one.</p>';return}
+    const x=(h,t)=>t?`<p class="wsx"><b>${h}</b>${linkNums(t)}</p>`:'';
+    $('wsD').innerHTML=`<p class="wsl" lang="${n[0]==='H'?'he':'grc'}" dir="auto" style="text-align:left">${esc(e[0])}</p><p class="wsp">${esc(e[1])}${e[2]?', said “'+esc(e[2])+'”':''}. ${n[0]==='H'?'Hebrew':'Greek'}, Strong’s ${n}</p>`+x('Meaning',e[4])+x('Where it comes from',e[3].replace(/;$/,''))+x('King James renders it',e[5]);
+    WS.all=all;WS.shown=0;$('wsU').innerHTML=`<div class="afh" style="margin-top:20px">${all.length?'Used in '+all.length.toLocaleString('en-US')+(all.length===1?' verse':' verses'):'Not used on its own in the text'}</div><div id="wsV"></div><button class="srm pri" id="wsN" hidden>Show more</button>`;$('wsN').onclick=moreUses;moreUses();
+  }catch(e){if(me===wsTurn)$('wsD').innerHTML='<p class="hint">This needs a connection the first time you open a word.</p>'}
+}
+/* each verse in the King James wording with the word marked; tapping it opens your own version there */
+async function moreUses(){
+  const n=WS.n,me=wsTurn,l=WS.all.slice(WS.shown,WS.shown+15),btn=$('wsN');WS.shown+=l.length;btn.disabled=true;
+  const h=await Promise.all(l.map(async r=>{const b=BOOKS[Math.floor(r/1e6)],c=Math.floor(r/1e3)%1e3,v=r%1e3;let t='';try{t=((await study('w/'+b.id+'.'+c))[v]||[]).filter(x=>x[0]).map(x=>x.includes(n,1)?'<mark>'+esc(x[0])+'</mark>':esc(x[0])).join(' ')}catch(e){}return`<button class="wsr" data-go="${b.id}.${c}.${v}"><b>${hRef(b.id+'.'+c,[v])}</b>${t}</button>`}));
+  if(me!==wsTurn||WS.n!==n||!$('wsV'))return;$('wsV').insertAdjacentHTML('beforeend',h.join(''));btn.disabled=false;btn.hidden=WS.shown>=WS.all.length;
+}
+$('wsC').onclick=e=>{const b=e.target.closest('[data-st]');if(b){WS.back=[];showStrong(b.dataset.st)}};
+$('wsD').onclick=e=>{const b=e.target.closest('[data-sn]');if(b){WS.back.push(WS.n);showStrong(b.dataset.sn);$('ws').firstElementChild.scrollTop=0}};
+$('wsB').onclick=()=>{const n=WS.back.pop();if(n)showStrong(n)};
+$('wsU').onclick=e=>{const g=e.target.closest('[data-go]');if(!g)return;const[b,c,v]=g.dataset.go.split('.');wsTurn++;closeOv('ws');openReader(byId[b],+c,0,+v)};
+$('hpW').onclick=()=>{const{w,wv}=SEL;closeHl();openStudy(w,R.b,R.c,wv)};
 
 /* ---------- choosing and adding versions ---------- */
 function vrInfo(){const b=$('bVr');b.hidden=PREVIEW||!nlt();if(!b.hidden)b.innerHTML='Bible version: '+esc(AB())+'<small>'+esc(cur().name)+'</small>'}
@@ -1664,7 +1733,7 @@ async function loadVr(){
     const big=['NASB','NASB1995','NKJV','NIV','GNV','KJV','CSB','AMP','ASV','BSB'];
     for(const x of l){let ab=String(x.abbreviationLocal||x.abbreviation||'').replace(/^eng(?=[A-Z0-9])/i,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(/geneva/i.test(x.name))ab='GNV';if(/^KJV/.test(ab)&&!/apocr/i.test(x.name+(x.description||''))&&/king james/i.test(x.name)&&!/new/i.test(x.name)&&!seen.has('KJV'))ab='KJV';if(ab.length<2||seen.has(ab)||ids.has(x.id)||/new living/i.test(x.name))continue;seen.add(ab);VN.push({id:x.id,ab,name:String(x.nameLocal||x.name||ab).slice(0,80)})}
     VN.sort((p,q)=>(big.indexOf(p.ab)+1||99)-(big.indexOf(q.ab)+1||99)||p.ab.localeCompare(q.ab));
-    $('vrM').innerHTML='Everything your API.Bible key has right now. The free plan includes 3 big-name versions, and the NLT is one of them. To add the NASB, NKJV or another, open your app’s Plan on <a href="https://api.bible" target="_blank" rel="noopener" style="color:var(--ink)">API.Bible</a>, pick it, then come back here.';
+    $('vrM').innerHTML='Everything your API.Bible key has right now. The free plan includes 3 big-name versions, and the NLT is one of them. To add the NASB, NKJV or another, open your app on <a href="https://api.bible" target="_blank" rel="noopener" style="color:var(--ink)">API.Bible</a> and tap Plan, Edit Plan, then Edit Bible Licenses. Save it and come back here.';
   }catch(e){$('vrM').textContent=nltWhy(e)}
   const row=v=>`<div class="ofr"><span>${esc(v.ab)}<small>${esc(v.name)}</small></span><button data-va="${v.ab}">Add</button></div>`;
   $('vrN').innerHTML=(vers().some(v=>v.ab==='ESV')?'':row({ab:'ESV',name:'English Standard Version. Needs its own free key'}))+VN.filter(v=>v.ab!=='ESV').map(row).join('');
@@ -1803,7 +1872,7 @@ const mmss=s=>{s=Math.max(0,Math.floor(s||0));return p2(Math.floor(s/60))+':'+p2
 const len=()=>A&&A.url&&isFinite(au.duration)&&au.duration>0?au.duration:0;
 const auWhy=e=>HOST&&e&&e.status===410?hostWhy(e):e&&(e.status===401||e.status===403)?'Bible Brain didn’t allow this audio.':e&&e.status===404?'There’s no audio for this chapter.':e&&e.status===429?'Bible Brain is busy. Try again in a few minutes.':'Couldn’t load the audio. Check your connection.';
 function drawPlayer(){
-  const on=!!R&&audOn(R.b,R.c);$('pl').hidden=$('plB').hidden=$('plS').hidden=!on;$('rdL').hidden=on||!['NLT','ESV','KJV'].includes(AB());document.body.classList.toggle('aud',on);if(!on)return;
+  const on=!!R&&audOn(R.b,R.c);$('pl').hidden=$('plB').hidden=$('plS').hidden=!on;$('rdL').hidden=on||!R||R.b.ap||!['NLT','ESV','KJV'].includes(AB());document.body.classList.toggle('aud',on);if(!on)return;
   const go=!!A&&(A.want||!au.paused);$('plS').textContent=rate()+'x';$('rdC').classList.toggle('pling',!au.paused&&nowV>=0);$('plB').classList.toggle('on',go);$('plB').classList.toggle('wait',!!A&&A.want&&!A.url);$('plB').setAttribute('aria-label',go?'Pause':'Play');
   const d=len();if(!seeking)$('plR').value=d?au.currentTime/d*1000:0;$('plR').disabled=$('plL').disabled=$('plF').disabled=!d;fill($('plR'));
   $('plT').firstChild.textContent=d?mmss(seeking?$('plR').value/1000*d:au.currentTime):'';$('plT').lastChild.textContent=d?mmss(d):'';

@@ -107,7 +107,8 @@ async function person(e, code) {
 async function host(e) { const k = await get(e, 'keys') || {}, v = await get(e, 'vapid'); return { nlt: k.nlt ? { bible: k.nlt.bible, name: k.nlt.name } : null, vers: k.vers || [], bb: k.bb && bbSets(k.bb).length ? { sets: k.bb.sets, mark: k.bb.mark, dl: bbDl(k.bb), all: k.bb.all || {} } : null, yv: !!k.yv, push: v && v.pub }; }
 const gone = () => new Response('<!doctype html><meta name=viewport content="width=device-width"><title>Bible</title><body style="font:17px/1.5 system-ui;margin:20vh 28px;text-align:center;color-scheme:light dark"><p><b>This invite isn’t active.</b><p>Ask the person who shared it for a new one.', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 async function app(e, name) {
-  if (name && !FILES.has(name)) return new Response('Not found', { status: 404 });
+  if (name === 'index.html') name = ''; // the offline copy asks for it by name
+  if (name && !FILES.has(name) && !/^study\/[wcda]\/[A-Z0-9]{2,6}(\.\d{1,3})?\.json$/.test(name)) return new Response('Not found', { status: 404 });
   const r = await fetch(up(e, 'app') + (name || 'index.html'), { cf: { cacheTtl: 60, cacheEverything: true } }); if (!r.ok) return new Response('The app can’t be reached. Try again in a minute.', { status: 502 });
   const h = { 'cache-control': 'no-cache', 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin', 'x-robots-tag': 'noindex' };
   if (name) return new Response(r.body, { headers: h });
