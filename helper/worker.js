@@ -105,6 +105,12 @@ async function you(e, path, q) {
 /* the ESV comes from Crossway, which allows almost nothing to be kept, so it is only passed along */
 async function esv(e, path, q) {
   const k = await get(e, 'keys'); if (!k || !k.esv) return oops(404, 'version');
+  if (path === 'passage/audio/' || path === 'file') { // the ESV's own recording: its address, or the sound itself for working out verse times
+    const ref = (q.get('q') || '').slice(0, 60); if (!ref) return oops(400, 'q');
+    const r = await fetch(up(e, 'esv') + '/passage/audio/?' + new URLSearchParams({ q: ref }), { headers: { Authorization: 'Token ' + k.esv }, redirect: 'manual', signal: AbortSignal.timeout(20000) }), u = r.headers.get('location') || '';
+    if (!u) return oops(r.status >= 400 ? r.status : 404, 'audio'); const h = new URL(u); if (!e.ESV_URL && !/(^|\.)esv\.org$/.test(h.hostname)) return oops(502, 'audio');
+    return path === 'file' ? mp3(await fetch(u)) : json({ url: u });
+  }
   if (!/^passage\/(text|search)\/$/.test(path) || (q.get('q') || '').length > 200 || +q.get('page-size') > 50) return oops(404, 'path');
   return pass(await go(up(e, 'esv') + '/' + path + '?' + q, { Authorization: 'Token ' + k.esv }));
 }
@@ -233,15 +239,6 @@ async function daily(e) {
   const k = await get(e, 'keys'); if (k && k.bb) try { const f = await lookAll(e, k.bb.key, k.vers); if (bbSets(f).length) await put(e, 'keys', { ...k, bb: { key: k.bb.key, ...f } }); } catch {}
 }
 
-/* temporary: where the ESV recording comes from. Addresses and sizes only; each check runs once. */
-async function probe(e, n) {
-  const was = await get(e, 'aud' + n); if (was) return json(was); const T = ['John 3', 'Psalm 23', 'Jude', 'Genesis 1']; if (!T[n]) return oops(404, 'n');
-  const k = await get(e, 'keys'); if (!k || !k.esv) return oops(503, 'setup');
-  const r = await fetch(up(e, 'esv') + '/passage/audio/?' + new URLSearchParams({ q: T[n] }), { headers: { Authorization: 'Token ' + k.esv }, redirect: 'manual' }), u = (r.headers.get('location') || '').split(k.esv).join('KEY'), o = { q: T[n], s: r.status, u };
-  if (u) { const a = await fetch(u, { headers: { Range: 'bytes=0-1', Origin: 'https://mrdduder.github.io' }, redirect: 'manual' }); o.a = [a.status, a.headers.get('content-range'), a.headers.get('content-type'), a.headers.get('access-control-allow-origin'), a.headers.get('location')]; }
-  await put(e, 'aud' + n, o); return json(o);
-}
-
 export default {
   async fetch(q, e) {
     const u = new URL(q.url), from = q.headers.get('origin'), okFrom = new URL(up(e, 'app')).origin, cors = from === okFrom ? { 'access-control-allow-origin': okFrom, 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,DELETE', 'access-control-max-age': '86400', vary: 'origin' } : {};
@@ -249,9 +246,8 @@ export default {
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
-      m = /^\/probe\/(\d{1,2})$/.exec(u.pathname); if (m) return await probe(e, +m[1]);
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.2 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.3 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));
@@ -262,6 +258,7 @@ export default {
       if (a.startsWith('nlt/')) return out(await nlt(e, p, a.slice(4), u.searchParams));
       if (a.startsWith('bb/')) return out(await bible(e, a.slice(3)));
       if (a.startsWith('file/')) return out(await file(e, a.slice(5)));
+      if (a === 'esvfile') return out(await esv(e, 'file', u.searchParams));
       if (a.startsWith('esv/')) return out(await esv(e, a.slice(4), u.searchParams));
       if (a.startsWith('yv/')) return out(await you(e, a.slice(3), u.searchParams));
       return out(oops(404, 'path'));
