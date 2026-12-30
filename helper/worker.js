@@ -213,6 +213,21 @@ async function daily(e) {
   const k = await get(e, 'keys'); if (k && k.bb) try { const f = await lookAll(e, k.bb.key, k.vers); if (bbSets(f).length) await put(e, 'keys', { ...k, bb: { key: k.bb.key, ...f } }); } catch {}
 }
 
+/* temporary: checks how large a block API.Bible hands over. Shows shapes and sizes only, never keys or text; each check runs once. */
+async function probe(e, n) {
+  const T = ['GEN.1-GEN.6', 'GEN.1.1-GEN.6.22', 'GEN.1.1-GEN.8.22', 'PSA.1.1-PSA.40.17', 'GEN.1.1-GEN.17.27', 'REV.20.1-REV.22.21', 'GEN.50.1-EXO.2.25', '2JN.1.1-3JN.1.20'], was = await get(e, 'probe' + n); if (was) return json(was);
+  const k = await get(e, 'keys'); if (!k || !k.nlt) return oops(503, 'setup'); if (n === 99) return json({ nlt: k.nlt.name, vers: (k.vers || []).map(v => [v.ab, v.name, v.src || '']), rows: await e.DB.prepare('SELECT COUNT(*) c, SUM(LENGTH(body)) b FROM chapters').first(), used: await get(e, month()) });
+  if (!T[n]) return oops(404, 'n');
+  const t0 = Date.now(), r = await go(up(e, 'nlt') + '/' + encodeURIComponent(k.nlt.bible) + '/passages/' + T[n] + '?content-type=json&include-notes=true&include-titles=true&include-chapter-numbers=true&include-verse-numbers=true&include-verse-spans=false', { 'api-key': k.nlt.key }), x = await r.text();
+  let o = { id: T[n], status: r.status, bytes: x.length, ms: Date.now() - t0 };
+  try { const j = JSON.parse(x), d = j.data || {}, c = typeof d.content === 'string' ? JSON.parse(d.content) : d.content || [], sids = [], top = [], ch = [];
+    const walk = (i, a) => { if (i.name === 'verse') sids.push((i.attrs || {}).sid || '?' + (i.attrs || {}).number); if (i.name === 'chapter') ch.push(JSON.stringify(i).slice(0, 200)); for (const z of i.items || []) walk(z, a); };
+    c.forEach((i, a) => { walk(i); if (top.length < 12) top.push([i.name, i.type, (i.attrs || {}).style, Object.keys(i.attrs || {}).join(), (i.items || []).slice(0, 3).map(z => [z.name || 'text', z.type, Object.keys(z.attrs || {}).join()].join(':')).join(' ')].join('|')); });
+    o = { ...o, err: j.message || j.error, keys: Object.keys(d).join(), did: d.id, ref: d.reference, vc: d.verseCount, n: sids.length, first: sids[0], last: sids[sids.length - 1], chs: [...new Set(sids.map(z => z.split(':')[0]))].join(), ch: ch.slice(0, 3), top, tok: !!((j.meta || {}).fumsToken), cr: (d.copyright || '').length };
+  } catch (z) { o.bad = String(z).slice(0, 200); }
+  await put(e, 'probe' + n, o); return json(o);
+}
+
 export default {
   async fetch(q, e) {
     const u = new URL(q.url), from = q.headers.get('origin'), okFrom = new URL(up(e, 'app')).origin, cors = from === okFrom ? { 'access-control-allow-origin': okFrom, 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,DELETE', 'access-control-max-age': '86400', vary: 'origin' } : {};
@@ -220,6 +235,7 @@ export default {
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
+      m = /^\/probe\/(\d{1,2})$/.exec(u.pathname); if (m) return await probe(e, +m[1]);
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
       if (!m) return u.pathname === '/' ? new Response('Bible helper 1.9.1 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
