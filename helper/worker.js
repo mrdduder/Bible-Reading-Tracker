@@ -1,7 +1,7 @@
 /* The Books of the Bible: private helper.
    Keeps the owner's keys, serves the app to invited people without them ever seeing a key, saves chapters so the free
-   monthly allowance goes further (never older than 14 days here), and sends the reminders. Free plan only. */
-const APP = 'https://mrdduder.github.io/Bible-Reading-Tracker/', DAY = 864e5, KEEP = 14 * DAY, PER_DAY = 1500, PEOPLE = 50;
+   monthly allowance goes further (never older than 18 days here), and sends the reminders. Free plan only. */
+const APP = 'https://mrdduder.github.io/Bible-Reading-Tracker/', DAY = 864e5, KEEP = 14 * DAY, KEEPB = 18 * DAY, PER_DAY = 1500, PEOPLE = 50;
 const FILES = new Set(['sw.js', 'manifest.webmanifest', 'open-bible-180.png', 'open-bible-192.png', 'open-bible-512.png']);
 const te = new TextEncoder(), td = new TextDecoder();
 const up = (e, k) => ({ app: e.APP_URL || APP, nlt: e.NLT_URL || 'https://rest.api.bible/v1/bibles', bb: e.BB_URL || 'https://4.dbt.io/api', yv: e.YV_URL || 'https://api.youversion.com/v1', esv: e.ESV_URL || 'https://api.esv.org/v3' })[k];
@@ -52,6 +52,18 @@ async function nlt(e, p, path, q) {
     try { await e.DB.prepare('INSERT INTO chapters(id,at,body) VALUES(?1,?2,?3) ON CONFLICT(id) DO UPDATE SET at=?2, body=?3').bind(id + '/' + m[1], at, body).run(); } catch {}
     return new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
   }
+  /* a block of chapters, for phones that keep the whole version. The words are passed on untouched. */
+  m = /^passages\/([1-3A-Z]{3}\.\d{1,3}-[1-3A-Z]{3}\.\d{1,3})$/.exec(path);
+  if (m) {
+    const key = id + '/' + m[1], was = await (await db(e)).prepare('SELECT at,body FROM chapters WHERE id=?').bind(key).first(), wrap = (at, b) => new Response('{"at":' + at + ',"r":' + b + '}', { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+    if (was && Date.now() - was.at < KEEPB) return wrap(was.at, was.body);
+    if (!await count(e, p)) return oops(429, 'day');
+    const r = await go(base + '/passages/' + m[1] + '?content-type=json&include-notes=true&include-titles=true&include-chapter-numbers=true&include-verse-numbers=true&include-verse-spans=false', h);
+    if (!r.ok) return pass(r);
+    const at = Date.now(), b = await r.text(); if (b[0] !== '{') return oops(502, 'text');
+    try { await e.DB.prepare('INSERT INTO chapters(id,at,body) VALUES(?1,?2,?3) ON CONFLICT(id) DO UPDATE SET at=?2, body=?3').bind(key, at, b).run(); } catch {}
+    return wrap(at, b);
+  }
   if (path === 'search') {
     const s = new URLSearchParams({ query: (q.get('query') || '').slice(0, 200), limit: '20', offset: String(Math.max(0, Math.min(5000, +q.get('offset') || 0))), sort: 'relevance', fuzziness: q.get('fuzziness') === 'AUTO' ? 'AUTO' : '0' });
     if (!s.get('query')) return oops(400, 'query'); if (!await count(e, p)) return oops(429, 'day');
@@ -90,7 +102,7 @@ async function esv(e, path, q) {
   return pass(await go(up(e, 'esv') + '/' + path + '?' + q, { Authorization: 'Token ' + k.esv }));
 }
 /* asks Bible Brain which NLT recordings the key has, and which of those may be kept offline */
-async function lookAll(e, key, vers) { const o = await look(e, key, 'NLT'), all = {}; for (const v of (vers || []).slice(0, 6)) try { const x = await look(e, key, v.ab, 3); if (x.sets.length) all[v.ab] = x; } catch {} return { ...o, all }; }
+async function lookAll(e, key, vers) { const o = await look(e, key, 'NLT'), all = {}; for (const v of [...(vers || []).slice(0, 6), { ab: 'KJV' }]) try { const x = await look(e, key, v.ab, 3); if (x.sets.length) all[v.ab] = x; } catch {} return { ...o, all }; }
 async function look(e, key, ab, max = 8) {
   const r = await go(bbUrl(e, key, '/bibles/' + ab3(ab))); if (r.status === 404) return { sets: [], mark: '', dl: [] }; if (!r.ok) throw Object.assign(new Error('bb'), { status: r.status });
   const d = (await r.json()).data || {}, sets = Object.values(d.filesets || {}).flat().filter(s => s && s.id && /^audio(_drama)?(_stream)?$/.test(s.type || '') && !/opus/i.test(s.id + (s.codec || ''))).map(s => ({ id: s.id, type: s.type, size: String(s.size || '') }));
@@ -108,7 +120,7 @@ async function host(e) { const k = await get(e, 'keys') || {}, v = await get(e, 
 const gone = () => new Response('<!doctype html><meta name=viewport content="width=device-width"><title>Bible</title><body style="font:17px/1.5 system-ui;margin:20vh 28px;text-align:center;color-scheme:light dark"><p><b>This invite isn’t active.</b><p>Ask the person who shared it for a new one.', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 async function app(e, name) {
   if (name === 'index.html') name = ''; // the offline copy asks for it by name
-  if (name && !FILES.has(name) && !/^study\/[wcda]\/[A-Z0-9]{2,6}(\.\d{1,3})?\.json$/.test(name)) return new Response('Not found', { status: 404 });
+  if (name && !FILES.has(name) && !/^(study\/[wcda]\/[A-Z0-9]{2,6}(\.\d{1,3})?|bibles\/(KJV|GNV|BSB|WEB|ASV|study-[1-3]))\.json$/.test(name)) return new Response('Not found', { status: 404 });
   const r = await fetch(up(e, 'app') + (name || 'index.html'), { cf: { cacheTtl: 60, cacheEverything: true } }); if (!r.ok) return new Response('The app can’t be reached. Try again in a minute.', { status: 502 });
   const h = { 'cache-control': 'no-cache', 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin', 'x-robots-tag': 'noindex' };
   if (name) return new Response(r.body, { headers: h });
@@ -213,32 +225,6 @@ async function daily(e) {
   const k = await get(e, 'keys'); if (k && k.bb) try { const f = await lookAll(e, k.bb.key, k.vers); if (bbSets(f).length) await put(e, 'keys', { ...k, bb: { key: k.bb.key, ...f } }); } catch {}
 }
 
-/* temporary: compares a block cut into chapters with the same chapters fetched one by one. Reports shapes only, never keys or text; each check runs once. */
-const slim=n=>{if(typeof n.text==='string')return{text:n.text};const a=n.attrs||{},o={name:n.name};if(a.style||a.number)o.attrs={...(a.style?{style:a.style}:{}),...(a.number?{number:a.number}:{})};o.items=(n.items||[]).filter(x=>!(x.name==='note'&&/^x/.test((x.attrs||{}).style||''))).map(slim);return o};
-/* a block of chapters, cut at the chapter marks. A heading that sits just before a mark belongs to the chapter after it. */
-function cutUp(c){
-  if(typeof c==='string')c=JSON.parse(c);const out={};let l=null,up=[];
-  const lift=()=>{const u=[];while(l&&l.length){const s=((l[l.length-1].attrs||{}).style)||'';if(/^(mt|mte|is|ip|imt|cl|b)\d?$/.test(s))l.pop();else if(/^(s|ms|mr|sr|r|qa|d)\d?$/.test(s))u.unshift(l.pop());else break}return u};
-  for(const n of c){if(n.name==='chapter'){const m=/^([1-3A-Z]{3}) (\d{1,3})$/.exec((n.attrs||{}).sid||'');if(!m)throw new Error('mark');up=l?lift():up;l=out[m[1]+'.'+m[2]]=up;up=[]}else if(l)l.push(slim(n));else up.push(slim(n))}
-  return out;
-}
-
-async function probe(e, n) {
-  const was = await get(e, 'probe' + n); if (was) return json(was);
-  const k = await get(e, 'keys'); if (!k || !k.nlt) return oops(503, 'setup'); const B = up(e, 'nlt'), H = { 'api-key': k.nlt.key }; let o;
-  if (n === 20) { const r = await go(B + '?language=eng', H), j = await r.json(); o = { status: r.status, l: (j.data || []).map(x => [x.id, x.abbreviationLocal || x.abbreviation, x.nameLocal || x.name, String(x.description || '').slice(0, 40)]) }; }
-  else {
-    const L = (await get(e, 'probe20') || { l: [] }).l, V = [[k.nlt.bible, 'NLT'], ...L.filter(x => /new american standard|new king james/i.test(x[2]))], v = V[Math.floor((n - 30) / 4)], P = [['GEN.50-EXO.3', 'EXO.1', 'EXO.2'], ['PSA.71-PSA.74', 'PSA.72', 'PSA.73'], ['LUK.22-LUK.24', 'LUK.23', 'LUK.24'], ['2JN.1-JUD.1', '3JN.1', 'JUD.1']][(n - 30) % 4]; if (!v) return oops(404, 'n');
-    const q = c => '?content-type=json&include-notes=true&include-titles=true&include-chapter-numbers=' + c + '&include-verse-numbers=true&include-verse-spans=false';
-    const [a, ...cs] = await Promise.all([go(B + '/' + v[0] + '/passages/' + P[0] + q(true), H), ...P.slice(1).map(c => go(B + '/' + v[0] + '/chapters/' + c + q(false), H))]);
-    o = { v: v[1], name: v[2], p: P[0], st: [a.status, ...cs.map(x => x.status)] };
-    if (a.ok) { const j = await a.json(), cut = cutUp(j.data.content); o.vc = j.data.verseCount; o.got = Object.keys(cut).join(); o.cmp = [];
-      for (let i = 0; i < cs.length; i++) { if (!cs[i].ok) continue; const w = (await cs[i].json()).data.content, x = (typeof w === 'string' ? JSON.parse(w) : w).map(slim), y = cut[P[i + 1]] || [], st = z => (z.attrs || {}).style || z.name; let d = 0; while (d < x.length && d < y.length && JSON.stringify(x[d]) === JSON.stringify(y[d])) d++;
-        o.cmp.push({ c: P[i + 1], same: JSON.stringify(x) === JSON.stringify(y), n: [x.length, y.length], at: d, x: x.slice(d, d + 4).map(st), y: y.slice(d, d + 4).map(st), xs: x.slice(0, 3).map(st), xe: x.slice(-3).map(st), ye: y.slice(-3).map(st) }); } }
-  }
-  await put(e, 'probe' + n, o); return json(o);
-}
-
 export default {
   async fetch(q, e) {
     const u = new URL(q.url), from = q.headers.get('origin'), okFrom = new URL(up(e, 'app')).origin, cors = from === okFrom ? { 'access-control-allow-origin': okFrom, 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,DELETE', 'access-control-max-age': '86400', vary: 'origin' } : {};
@@ -246,9 +232,8 @@ export default {
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
-      m = /^\/probe\/(\d{1,2})$/.exec(u.pathname); if (m) return await probe(e, +m[1]);
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper 1.9.1 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.0 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));
