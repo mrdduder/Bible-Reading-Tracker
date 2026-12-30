@@ -82,10 +82,17 @@ async function bible(e, path) {
 /* offline copies: only through Bible Brain's own download address, which refuses anything not marked for it */
 async function file(e, path) {
   const k = await get(e, 'keys'), m = /^([A-Z0-9]{6,24}(?:-[a-z0-9]+)?)\/([1-3A-Z]{3})\/(\d{1,3})$/.exec(path);
+  if (m && m[1] === 'FREEBSB') { // the Berean recording is in the public domain; its own site doesn't let other pages save it, so it is passed along
+    const i = Object.keys(names).indexOf(m[2]); if (i < 0) return oops(404, 'path');
+    return mp3(await fetch((e.FREE_URL || 'https://openbible.com/audio/hays/') + 'BSB_' + String(i + 1).padStart(2, '0') + '_' + FAB[i] + '_' + m[3].padStart(3, '0') + '_H.mp3'));
+  }
   if (!m || !k || !k.bb || !bbDl(k.bb).includes(m[1])) return oops(404, 'path');
   const r = await go(bbUrl(e, k.bb.key, '/download/' + path)); if (!r.ok) return pass(r);
   const d = ((await r.json()).data || []).find(x => x && /^https?:\/\//.test(x.path || '')); if (!d) return oops(404, 'audio');
-  const a = await fetch(d.path); if (!a.ok || !a.body) return oops(502, 'audio');
+  return mp3(await fetch(d.path));
+}
+function mp3(a) {
+  if (!a.ok || !a.body) return oops(502, 'audio');
   const h = { 'content-type': 'audio/mpeg', 'cache-control': 'no-store' }; if (a.headers.get('content-length')) h['content-length'] = a.headers.get('content-length');
   return new Response(a.body, { headers: h });
 }
@@ -120,7 +127,7 @@ async function host(e) { const k = await get(e, 'keys') || {}, v = await get(e, 
 const gone = () => new Response('<!doctype html><meta name=viewport content="width=device-width"><title>Bible</title><body style="font:17px/1.5 system-ui;margin:20vh 28px;text-align:center;color-scheme:light dark"><p><b>This invite isn’t active.</b><p>Ask the person who shared it for a new one.', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 async function app(e, name) {
   if (name === 'index.html') name = ''; // the offline copy asks for it by name
-  if (name && !FILES.has(name) && !/^(study\/[wcda]\/[A-Z0-9]{2,6}(\.\d{1,3})?|bibles\/(KJV|GNV|BSB|WEB|ASV|study-[1-3]))\.json$/.test(name)) return new Response('Not found', { status: 404 });
+  if (name && !FILES.has(name) && !/^(study\/[wcda]\/[A-Z0-9]{2,6}(\.\d{1,3})?|bibles\/(KJV|GNV|BSB|BSB-times|WEB|ASV|study-[1-3]))\.json$/.test(name)) return new Response('Not found', { status: 404 });
   const r = await fetch(up(e, 'app') + (name || 'index.html'), { cf: { cacheTtl: 60, cacheEverything: true } }); if (!r.ok) return new Response('The app can’t be reached. Try again in a minute.', { status: 502 });
   const h = { 'cache-control': 'no-cache', 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin', 'x-robots-tag': 'noindex' };
   if (name) return new Response(r.body, { headers: h });
@@ -178,6 +185,7 @@ async function status(e) {
 
 /* ---------- reminders (Web Push, RFC 8291) ---------- */
 const NAMES = 'GEN Genesis|EXO Exodus|LEV Leviticus|NUM Numbers|DEU Deuteronomy|JOS Joshua|JDG Judges|RUT Ruth|1SA 1 Samuel|2SA 2 Samuel|1KI 1 Kings|2KI 2 Kings|1CH 1 Chronicles|2CH 2 Chronicles|EZR Ezra|NEH Nehemiah|EST Esther|JOB Job|PSA Psalm|PRO Proverbs|ECC Ecclesiastes|SNG Song of Songs|ISA Isaiah|JER Jeremiah|LAM Lamentations|EZK Ezekiel|DAN Daniel|HOS Hosea|JOL Joel|AMO Amos|OBA Obadiah|JON Jonah|MIC Micah|NAM Nahum|HAB Habakkuk|ZEP Zephaniah|HAG Haggai|ZEC Zechariah|MAL Malachi|MAT Matthew|MRK Mark|LUK Luke|JHN John|ACT Acts|ROM Romans|1CO 1 Corinthians|2CO 2 Corinthians|GAL Galatians|EPH Ephesians|PHP Philippians|COL Colossians|1TH 1 Thessalonians|2TH 2 Thessalonians|1TI 1 Timothy|2TI 2 Timothy|TIT Titus|PHM Philemon|HEB Hebrews|JAS James|1PE 1 Peter|2PE 2 Peter|1JN 1 John|2JN 2 John|3JN 3 John|JUD Jude|REV Revelation';
+const FAB = 'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tts Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' ');
 const names = Object.fromEntries(NAMES.split('|').map(x => [x.slice(0, 3), x.slice(4)]));
 function local(tz, d = new Date()) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d).map(x => [x.type, x.value])); return { day: `${p.year}-${p.month}-${p.day}`, no: Math.round((Date.UTC(+p.year, +p.month - 1, +p.day) - Date.UTC(+p.year, 0, 0)) / DAY), min: +p.hour * 60 + +p.minute }; }
 async function reference(e, t) {
@@ -233,7 +241,7 @@ export default {
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.0 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.1 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));

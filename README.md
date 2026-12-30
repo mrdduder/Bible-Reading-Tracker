@@ -8,4 +8,4 @@ To ship an update, change `BUILD` in `index.html`. Phones load the new version b
 
 ## Texts
 
-`bibles/` holds public domain Bibles (King James, Geneva 1599, American Standard, Berean Standard, World English) and the word study, saved to the phone by the app. Sources: scrollmapper/bible_databases, seven1m/open-bibles (eBible.org), openscriptures/strongs (CC BY-SA). Licensed versions are never stored in this repository.
+`bibles/` holds public domain Bibles (King James, Geneva 1599, American Standard, Berean Standard, World English) and the word study, saved to the phone by the app. Sources: scrollmapper/bible_databases, seven1m/open-bibles (eBible.org), openscriptures/strongs (CC BY-SA). The Berean recording is read by Barry Hays (public domain, OpenBible.com). Licensed versions are never stored in this repository.
