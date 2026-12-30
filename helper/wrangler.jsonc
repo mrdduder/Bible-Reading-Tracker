@@ -3,6 +3,7 @@
 	"main": "worker.js",
 	"compatibility_date": "2026-11-01",
 	"workers_dev": true,
+	"preview_urls": false,
 	"triggers": { "crons": ["*/5 * * * *"] },
-	"d1_databases": [{ "binding": "DB", "database_name": "bible-helper", "database_id": "00000000-0000-0000-0000-000000000000" }]
+	"d1_databases": [{ "binding": "DB", "database_name": "bible-helper", "database_id": "61ea9e36-8f6e-420b-9e88-a045099a37d3" }]
 }
