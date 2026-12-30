@@ -335,15 +335,15 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 #vdC .blt{flex:none;height:32px;padding:0 12px 0 9px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:14.5px}
 #vdC .blt.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
 #vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:auto;padding-top:10px;font:400 18px/1.38 ui-serif,"New York",Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-#vd{align-items:stretch;background:#26343f}
-#vd .sh{position:relative;isolation:isolate;max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:linear-gradient(180deg,#5f7f95 0,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
+#vd{align-items:stretch;background:#000}
+#vd .sh{position:relative;isolation:isolate;max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:#000 linear-gradient(180deg,#000 0 16px,#3d5261 120px,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
 /* the day's art has its own words printed across the middle: that part is shown soft, the top and bottom sharp */
 .vda{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
 .vda.in{opacity:1}
 .vda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vda img:first-child{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(30px)}
 .vda img:last-child{-webkit-mask-image:linear-gradient(#000 0 20%,transparent 33%,transparent 74%,#000 88%);mask-image:linear-gradient(#000 0 20%,transparent 33%,transparent 74%,#000 88%)}
-.vda::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.42) 45%,rgba(0,0,0,.6))}
+.vda::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0 16px,rgba(0,0,0,.6) 48px,transparent 130px),linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.42) 45%,rgba(0,0,0,.6))}
 .vdb p,.vdb h2,.vdb small{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 #vdQ{margin-top:26px;font-size:11.5px;opacity:.7}
 .vdh{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0}
@@ -689,7 +689,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.2.0';
+const BUILD='2.2.1';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
