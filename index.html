@@ -681,7 +681,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='1.9.0';
+const BUILD='1.9.1';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1711,7 +1711,7 @@ async function esvChapter(b,c,key){
   const j=await esvGet('/passage/text/?'+q,key),p=((j.passages||[])[0]||'').split(/\[(\d+)\]/),content=[],one=t=>t.replace(/\s+/g,' ').trim();if(p.length<3)throw Object.assign(new Error('empty'),{status:404});
   if(b.id==='PSA'&&one(p[0]))content.push({name:'para',attrs:{style:'d'},items:[{type:'text',text:one(p[0])}]});
   for(let i=1;i<p.length;i+=2)content.push({name:'para',attrs:{style:'p'},items:[{name:'verse',attrs:{number:p[i]},items:[]},{type:'text',text:one(p[i+1])}]});
-  const d={at:Date.now(),content,tok:'',copyright:'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.'};
+  const d={at:Date.now(),content,tok:'',copyright:'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated into any other language. Users may not copy or download more than 500 verses of the ESV Bible or more than one half of any book of the ESV Bible.'};
   if(!key){esvMem.set(id,d);while(esvMem.size>4)esvMem.delete(esvMem.keys().next().value)}return d;
 }
 async function esvFind(q,from){
