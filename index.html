@@ -478,6 +478,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div class="rd-h"><button class="bk" data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button><h2 id="rsH">Player Settings</h2><span style="flex:none;width:46px"></span></div>
  <button class="rw" id="rsA"><span>Audio<small id="rsAs"></small></span><em id="rsAv"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
  <label class="rw"><span>Background music<small>Plays the recording with music, if there is one.</small></span><input type="checkbox" data-au="music"></label>
+ <div class="rw sl" id="voR" hidden><span>NLT voice<small>Holy Sanctuary has music behind it.</small></span><em id="voV"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><select id="voS" aria-label="NLT voice"><option value="NLT">Holy Sanctuary, with music</option><option value="NLH">Women’s voices (her.BIBLE)</option></select></div>
  <button class="rw" id="rsT"><span>Set theme</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
  <div class="rw"><span>Audio speed</span><div class="sp"><button id="spD" aria-label="Slower">−</button><b id="spV" role="status"></b><button id="spU" aria-label="Faster">+</button></div></div>
  <div class="rw fz"><span>Font size</span><div class="fs"><span style="font-size:14px">A</span><input type="range" id="rdZ" min="13" max="29" step="1" aria-label="Font size"><span style="font-size:27px">A</span></div></div>
@@ -562,6 +563,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <div class="ov" id="au" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Bible audio">
  <div class="sh-h"><h2 id="auH">NLT audio</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="acts" id="afW" hidden style="margin:0 0 14px"><button data-vk="NLT">Holy Sanctuary</button><button data-vk="NLH">Women’s voices</button></div>
  <div class="afh">Recordings on this phone</div>
  <div class="afr" id="afN"><span>New Testament</span><b></b></div>
  <div class="afr" id="afO"><span>Old Testament</span><b></b></div>
@@ -687,7 +689,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.1.0';
+const BUILD='2.2.0';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1214,7 +1216,9 @@ function vers(){
   let l=[];try{l=(JSON.parse(lsGet('bible-vers','[]'))||[]).filter(x=>x&&x.id&&/^[A-Z0-9]{2,12}$/.test(x.ab)&&x.ab!=='NLT')}catch(e){}
   return vList=withOwn([{id:j.bible,ab:'NLT',name:j.name},...l]);
 }
-const cur=()=>{const l=vers(),w=lsGet('bible-ver','');return l.find(x=>x.ab===w)||l[0]||null},AB=()=>{const c=PREVIEW?null:cur();return c?c.ab:'NLT'},BBX=ab=>'ENG'+(ab||AB()).slice(0,3),pre=ab=>(ab||AB())==='NLT'?'':(ab||AB())+'~';
+const cur=()=>{const l=vers(),w=lsGet('bible-ver','');return l.find(x=>x.ab===w)||l[0]||null},AB=()=>{const c=PREVIEW?null:cur();return c?c.ab:'NLT'},VP=()=>AB()==='NLT'&&lsGet('bible-voice','')==='NLH',RK=()=>VP()?'NLH':AB(),BBX=ab=>'ENG'+(ab||RK()).slice(0,3),pre=ab=>(ab||RK())==='NLT'?'':(ab||RK())+'~';
+/* the NLT has two recordings. Where the women's voices don't have a chapter yet, the other one plays. */
+const nlhB=()=>{const j=bb0(),x=j&&(j.all||{}).NLH;return x&&x.sets&&x.sets.length?x:null},isNLH=id=>id.startsWith('NLH~'),RN=k=>k==='NLH'?'New Living Translation®, her.BIBLE (women’s voices)':'New Living Translation®, Holy Sanctuary version';
 function nlt(){if(PREVIEW)return null;const c=cur();if(!c)return null;return{key:HOST?'-':nlt0().key,bible:c.id,name:c.name,ab:c.ab,src:c.src||''}}
 const readMode=()=>!!nlt()&&lsGet('bible-mode','read')==='read';
 async function nltGet(key,path){
@@ -1493,7 +1497,7 @@ const odd=x=>/uk|anglic|british|catholic/i.test([x.name,x.nameLocal,x.abbreviati
    Audio is never stored (their rule). Links last a day, so they are kept in memory only. */
 const BB='https://4.dbt.io/api',BBID='ENGNLT',au=new Audio();au.preload='metadata';
 const bb0=()=>{if(HOST)return HOST.bb&&HOST.bb.sets?{key:'-',...HOST.bb}:null;try{const j=JSON.parse(lsGet('bible-bb','null'));return j&&j.key&&Array.isArray(j.sets)?j:null}catch(e){return null}};
-function bb(){if(PREVIEW)return null;const j=bb0();if(!j)return null;const x=AB()==='NLT'?j:(j.all||{})[AB()];return x&&x.sets&&x.sets.length?{key:j.key,sets:x.sets,mark:x.mark||''}:null}
+function bb(){if(PREVIEW)return null;const j=bb0();if(!j)return null;const x=AB()==='NLT'?VP()&&nlhB()||j:(j.all||{})[AB()];return x&&x.sets&&x.sets.length?{key:j.key,sets:x.sets,mark:x.mark||''}:null}
 async function bbGet(key,path){
   const a=new AbortController(),t=setTimeout(()=>a.abort(),15000);
   try{const r=await fetch(HOST?'api/bb'+path:BB+path+'?'+new URLSearchParams({v:'4',key}),{signal:a.signal});if(!r.ok)throw bad(r);return await r.json()}finally{clearTimeout(t)}
@@ -1502,7 +1506,7 @@ const auOpt=k=>lsGet('bible-au-'+k,k==='music'?'0':'1')==='1';
 const drama=s=>/drama/.test(s.type),covers=(s,nt)=>s.size==='C'||!s.size||s.size.includes(nt?'NT':'OT');
 /* right testament, music as chosen (the other kind only if that's all there is), plain MP3 before streams */
 const setsFor=(k,b)=>k.sets.filter(s=>covers(s,b.nt)).sort((x,y)=>(drama(x)===auOpt('music')?0:2)-(drama(y)===auOpt('music')?0:2)||/stream/.test(x.type)-/stream/.test(y.type));
-const memo=new Map(),chId=(b,c)=>pre()+b.id+'.'+c,audOn=(b,c)=>!b.ap&&(!!freeA()||!!bb()||FA.has(chId(b,c))||yvaOn()),useFile=(b,c)=>FA.has(chId(b,c))&&(!bb()||!!freeA()||auOpt('music')===(offl()[b.id]!=='n')||!setsFor(bb(),b).some(s=>drama(s)===auOpt('music')));
+const memo=new Map(),chId=(b,c)=>{const k=b.id+'.'+c;return VP()?(FA.has('NLH~'+k)||nlhB()?'NLH~':'')+k:pre()+k},audOn=(b,c)=>!b.ap&&(!!freeA()||!!bb()||FA.has(chId(b,c))||yvaOn()),useFile=(b,c)=>FA.has(chId(b,c))&&(!bb()||isNLH(chId(b,c))||!!freeA()||auOpt('music')===(offl()[b.id]!=='n')||!setsFor(bb(),b).some(s=>drama(s)===auOpt('music')));
 async function stamps(key,set,b,c){try{const l=((await bbGet(key,'/timestamps/'+encodeURIComponent(set)+'/'+b.id+'/'+c)).data||[]).map(x=>({v:parseInt(x.verse_start_alt||x.verse_start,10)||0,t:+x.timestamp})).filter(x=>isFinite(x.t)).sort((x,y)=>x.t-y.t||x.v-y.v);return l.some(x=>x.t>0)?l:[]}catch(e){return[]}}
 /* the Berean recording is in the public domain: no key, for anyone. Verse times were worked out beforehand and come with the app. */
 const FREE={BSB:{mark:'Read by Barry Hays. Dedicated to the public domain.',by:'OpenBible.com',mb:3.4}},freeA=()=>PREVIEW?null:FREE[AB()]||null,FAB='Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tts Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' '),freeUrl=(b,c)=>'https://openbible.com/audio/hays/BSB_'+p2(b.i+1)+'_'+FAB[b.i]+'_'+String(c).padStart(3,'0')+'_H.mp3';
@@ -1544,7 +1548,7 @@ function fileAudio(b,c){
   const id=chId(b,c),was=fmemo.get(id);if(was){fmemo.delete(id);fmemo.set(id,was);return was}
   const p=(async()=>{
     const buf=await fGet('a',id);if(!buf)throw Object.assign(new Error('none'),{status:404});
-    const k=bb();let tm=freeA()?await freeTm(b,c):await fGet('m','x:'+id).catch(()=>null)||[];if(!tm.length&&k){tm=await stamps(k.key,BBX()+(b.nt?'N':'O')+(offl()[b.id]==='n'?'1':'2')+'DA',b,c);if(tm.length)fPut('m','x:'+id,tm).catch(()=>{})}const exact=!!tm.length;if(!exact)tm=await fGet('m',FAV+id).catch(()=>null)||[];
+    const k=bb();let tm=freeA()?await freeTm(b,c):await fGet('m','x:'+id).catch(()=>null)||[];if(!tm.length&&k){tm=await stamps(k.key,(isNLH(id)?'ENGNLH':VP()?'ENGNLT':BBX())+(b.nt?'N':'O')+(isNLH(id)||offl()[b.id]==='n'?'1':'2')+'DA',b,c);if(tm.length)fPut('m','x:'+id,tm).catch(()=>{})}const exact=!!tm.length;if(!exact)tm=await fGet('m',FAV+id).catch(()=>null)||[];
     return{url:URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})),tm,file:id,fit:!tm.length};
   })();
   fmemo.set(id,p);p.catch(()=>fmemo.delete(id));
@@ -1636,7 +1640,7 @@ async function addFiles(files){
     let other='',legal=null;
     for(const f of files){
       let l;try{l=/\.zip$/i.test(f.name)||/zip/.test(f.type)?await zipList(f):[{name:f.name,size:f.size,read:()=>f.arrayBuffer()}]}catch(e){say('That zip couldn’t be opened. It may not have finished downloading. Try downloading it again.');return}
-      for(const x of l){const k=fileCh(x.name);if(k){const w=vers().find(v=>v.ab===AB()&&v.ab.slice(0,3)===k.ab)||vers().find(v=>v.ab.slice(0,3)===k.ab);if(w)all.push({...x,...k,ab:w.ab,id:pre(w.ab)+chId0(k.b,k.c)});else other=k.ab}else if(/(^|\/)copyright[^/]*\.(html?|txt)$/i.test(x.name)&&x.size<2e6)legal=x}
+      for(const x of l){const k=fileCh(x.name);if(k&&vers().some(v=>v.ab==='NLT')&&(k.ab==='NLH'||(!k.ab&&sheetK()==='NLH')))all.push({...x,...k,ab:'NLH',id:'NLH~'+chId0(k.b,k.c)});else if(k){const w=vers().find(v=>v.ab===AB()&&v.ab.slice(0,3)===k.ab)||vers().find(v=>v.ab.slice(0,3)===k.ab);if(w)all.push({...x,...k,ab:w.ab,id:pre(w.ab)+chId0(k.b,k.c)});else other=k.ab}else if(/(^|\/)copyright[^/]*\.(html?|txt)$/i.test(x.name)&&x.size<2e6)legal=x}
     }
     if(!all.length){say(other?'Those recordings are the '+other+', which isn’t one of your versions yet. Add it under Bible version first.':'No Bible chapters in there. Pick the zip you downloaded, with a name like ENGNLTN2DA.');return}
     all.sort((x,y)=>x.b.i-y.b.i||x.c-y.c);
@@ -1653,13 +1657,19 @@ async function addFiles(files){
       if(!FA.size)lsSet('bible-files','1');FA.add(x.id);done++;if(done%10===0)drawFiles();
     }
     say(me.stop?'Stopped. Pick the zip again to carry on.':miss?miss+(miss===1?' chapter':' chapters')+' couldn’t be read. Pick the zip again to retry.':'Done. You can delete the zip and its folder from Files now.');
-    if(!me.stop&&!miss)toast((all[0]?all[0].ab:'')+' audio is ready');
+    if(!me.stop&&!miss)toast(all[0].ab==='NLH'?'The women’s voices are ready':(all[0]?all[0].ab:'')+' audio is ready');
+    if(all[0].ab==='NLH'&&FA.has(all[0].id)&&AB()==='NLT'){AK='NLH';if(!VP()){stopAudio();lsSet('bible-voice','NLH');lsSet('bible-pos','');memo.clear();fmemo.clear()}}
   }catch(e){say('Something went wrong. Pick the zip again and it carries on where it left off.')}
   finally{adding=null;if(lock)lock.release().catch(()=>{});$('afI').value=$('afJ').value='';drawFiles();auInfo();drawAudioSet();if(R&&!A)cueAudio(R.b,R.c);else drawPlayer()}
 }
+let AK='';const sheetK=()=>AB()==='NLT'?AK||RK():AB();
+function setVoice(k){if((k==='NLH')===VP())return;stopAudio();lsSet('bible-voice',k==='NLH'?'NLH':'');lsSet('bible-pos','');memo.clear();fmemo.clear();auInfo();drawAudioSet();if(R)cueAudio(R.b,R.c);else drawPlayer();toast(k==='NLH'?'Women’s voices are on':'Holy Sanctuary is on')}
+const anyNLH=()=>!!nlhB()||[...FA].some(isNLH);
+$('voS').onchange=e=>{const k=e.target.value;if(k==='NLT'||anyNLH()){setVoice(k);return}e.target.value='NLT';$('bAu').onclick();AK='NLH';drawFiles()};
+$('afW').onclick=e=>{const b=e.target.closest('[data-vk]');if(!b||adding)return;AK=b.dataset.vk;$('afX').textContent='';drawFiles()};
 function drawFiles(){
-  let n=0,o=0;for(const k of FA){const p=k.split('~');if((p.length>1?p[0]:'NLT')===AB())byId[p[p.length-1].split('.')[0]].nt?n++:o++}
-  $('auH').textContent=AB()+' audio';$('afV').textContent=AB()==='NLT'?'NLT Holy Sanctuary version':cur().name+' ('+AB()+'), if it’s listed,';
+  let n=0,o=0;for(const k of FA){const p=k.split('~');if((p.length>1?p[0]:'NLT')===sheetK())byId[p[p.length-1].split('.')[0]].nt?n++:o++}
+  $('auH').textContent=AB()+' audio';$('afW').hidden=AB()!=='NLT';$('afW').querySelectorAll('button').forEach(b=>{const on=b.dataset.vk===sheetK();b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on)});$('afV').textContent=sheetK()==='NLH'?'two NLT “her.BIBLE (women’s voices)” zips, Old and New Testament,':AB()==='NLT'?'NLT Holy Sanctuary version':cur().name+' ('+AB()+'), if it’s listed,';
   for(const[id,k,t]of[['afN',n,260],['afO',o,929]]){$(id).classList.toggle('on',k>0);$(id).lastElementChild.textContent=k>=t?'All '+t+' chapters':k?k+' of '+t+' chapters':'Not added'}
   $('afP').hidden=$('afS').hidden=!adding;$('afZ').hidden=!!adding;$('afD').hidden=!!adding||!(n+o);$('afF').hidden=!!adding;$('afT').hidden=n+o>=TOTAL;$('afZ').textContent=n+o?'Add another zip':'Choose the zip';
 }
@@ -1667,7 +1677,7 @@ $('afZ').onclick=()=>$('afI').click();
 $('afF').onclick=()=>{const j=$('afJ');if('webkitdirectory'in j)j.webkitdirectory=true;else j.accept='.mp3,audio/mpeg';j.click()};
 $('afI').onchange=$('afJ').onchange=e=>addFiles([...e.target.files]);
 $('afS').onclick=()=>{if(adding)adding.stop=true};
-$('afD').onclick=async()=>{if(!await ask('Remove the recordings?','They are erased from this app. Your check marks and bookmark stay.','Remove'))return;stopAudio();try{const p=pre(),l=[...FA].filter(k=>p?k.startsWith(p):!k.includes('~'));await inStore('a','readwrite',o=>{l.forEach(k=>o.delete(k))});await inStore('m','readwrite',o=>{l.forEach(k=>{o.delete(FAV+k);o.delete('x:'+k)})});l.forEach(k=>FA.delete(k))}catch(e){toast('Couldn’t remove them. Please try again.');return}fmemo.clear();if(!FA.size)lsSet('bible-files','');lsSet('bible-file-c'+(AB()==='NLT'?'':'-'+AB()),'');drawFiles();auInfo();drawAudioSet();if(R)cueAudio(R.b,R.c);toast('Recordings removed')};
+$('afD').onclick=async()=>{if(!await ask('Remove the recordings?','They are erased from this app. Your check marks and bookmark stay.','Remove'))return;stopAudio();try{const p=sheetK()==='NLT'?'':sheetK()+'~',l=[...FA].filter(k=>p?k.startsWith(p):!k.includes('~'));await inStore('a','readwrite',o=>{l.forEach(k=>o.delete(k))});await inStore('m','readwrite',o=>{l.forEach(k=>{o.delete(FAV+k);o.delete('x:'+k)})});l.forEach(k=>FA.delete(k))}catch(e){toast('Couldn’t remove them. Please try again.');return}fmemo.clear();if(!FA.size)lsSet('bible-files','');lsSet('bible-file-c'+(sheetK()==='NLT'?'':'-'+sheetK()),'');if(!anyNLH())lsSet('bible-voice','');drawFiles();auInfo();drawAudioSet();if(R)cueAudio(R.b,R.c);toast('Recordings removed')};
 
 /* ---------- highlights and notes: hold a verse. Kept with your check marks, so backups carry them, and the same in every version ---------- */
 const HC=['#ffe14d','#7ee081','#6fd0ff','#ff9ecb','#ffb35c','#c9a7ff'],PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M8.5 9h7M8.5 13h4"/></svg>';
@@ -1816,7 +1826,7 @@ async function yvaAudio(b,c){
 /* Bible Brain has other versions on the same key, if they allow them */
 async function bbMore(){
   const j=!HOST&&bb0();if(!j)return;const all={};
-  for(const v of vers().slice(1))try{const d=(await bbGet(j.key,'/bibles/'+BBX(v.ab))).data,sets=Object.values((d&&d.filesets)||{}).flat().filter(s=>s&&s.id&&/^audio(_drama)?(_stream)?$/.test(s.type||'')&&!/opus/i.test(s.id+(s.codec||''))).map(s=>({id:s.id,type:s.type,size:String(s.size||'')}));if(sets.length)all[v.ab]={sets,mark:String(d.mark||'').slice(0,600)}}catch(e){if(!e.status)return}
+  for(const v of [...vers().slice(1),{ab:'NLH'}])try{const d=(await bbGet(j.key,'/bibles/'+BBX(v.ab))).data,sets=Object.values((d&&d.filesets)||{}).flat().filter(s=>s&&s.id&&/^audio(_drama)?(_stream)?$/.test(s.type||'')&&!/opus/i.test(s.id+(s.codec||''))).map(s=>({id:s.id,type:s.type,size:String(s.size||'')}));if(sets.length)all[v.ab]={sets,mark:String(d.mark||'').slice(0,600)}}catch(e){if(!e.status)return}
   const n=bb0();if(n){n.all=all;lsSet('bible-bb',JSON.stringify(n));auInfo();drawAudioSet();if(R&&!A)cueAudio(R.b,R.c)}
 }
 /* ESV: its publisher's own service. At most 500 verses may be kept, so only the last few chapters are, and only while the app is open. */
@@ -1950,7 +1960,7 @@ $('shP').onclick=async e=>{
 $('shX').onclick=async()=>{if(!await ask('Disconnect the helper?','People you invited keep working. This phone stops managing it, and connecting again needs a reset word.','Disconnect'))return;const on=remV()||remR();await unPush();lsSet('bible-helper','null');SH=null;drawShare();shInfo();ofInfo();vdInfo();toast(on?'Disconnected. Your reminders need setting up again.':'Disconnected')};
 
 /* ---------- offline: words and, where Bible Brain allows it, the recording, kept in this app a book at a time ---------- */
-const offK=(k,ab)=>k+((ab||AB())==='NLT'?'':'-'+(ab||AB())),offl=ab=>{try{return JSON.parse(lsGet(offK('bible-off',ab),'{}'))||{}}catch(e){return{}}},offSet=(id,k)=>{const o=offl();if(k)o[id]=k;else delete o[id];lsSet(offK('bible-off'),JSON.stringify(o))};
+const offK=(k,ab)=>k+((ab||RK())==='NLT'?'':'-'+(ab||RK())),offl=ab=>{try{return JSON.parse(lsGet(offK('bible-off',ab),'{}'))||{}}catch(e){return{}}},offSet=(id,k)=>{const o=offl();if(k)o[id]=k;else delete o[id];lsSet(offK('bible-off'),JSON.stringify(o))};
 let saving=null;const MBC=2.1,mbc=()=>freeA()?freeA().mb:MBC; // a chapter of this recording is about 2 MB
 const canSave=b=>{if(freeA())return hlp()?{id:'FREEBSB',type:'audio',size:'C'}:null;const H=hlp(),k=HOST?bb():null,ids=H?H.dl.filter(x=>x.startsWith(BBX())):[];if(!ids.length)return null;const l=(k?k.sets:ids.map(id=>({id,type:/2DA$/.test(id)?'audio_drama':'audio',size:/N\dDA$/.test(id)?'NT':'OT'}))).filter(s=>ids.includes(s.id));return setsFor({sets:l},b)[0]||null};
 const heldN=()=>{const p=pre();let n=0;for(const k of FA)if(p?k.startsWith(p):!k.includes('~'))n++;return n};
@@ -2103,13 +2113,14 @@ $('rsT').onclick=()=>{$('bMenu').onclick();$('mnA').scrollIntoView({block:'start
 $('bRs').onclick=()=>{$('mn').hidden=true;openReaderSet()};
 $('auZ').addEventListener('change',e=>setSleep(e.target.value));
 function drawAudioSet(){
-  const k=freeA()||bb()||heldN()||yvaOn();$('rsAv').textContent=k?'On':'Off';$('rsAs').textContent=k?AB()==='NLT'?'New Living Translation, Holy Sanctuary version':cur().name:HOST?'Coming soon. Choices below are saved for when it’s on.':'Tap to add the recordings. Audio choices below are saved for when it’s on.';const fo=!HOST&&heldN()&&!bb()&&!freeA(),mu=document.querySelector('[data-au=music]');mu.disabled=!!fo;mu.previousElementSibling.lastElementChild.textContent=fo?'The recordings on this phone always have music.':'Plays the recording with music, if there is one.';
+  const k=freeA()||bb()||heldN()||yvaOn();$('rsAv').textContent=k?'On':'Off';$('rsAs').textContent=k?AB()==='NLT'?RN(RK()).replace('®',''):cur().name:HOST?'Coming soon. Choices below are saved for when it’s on.':'Tap to add the recordings. Audio choices below are saved for when it’s on.';const fo=!HOST&&heldN()&&!bb()&&!freeA(),mu=document.querySelector('[data-au=music]');mu.disabled=!!fo||VP();mu.previousElementSibling.lastElementChild.textContent=VP()?'This recording is listed without music.':fo?'The recordings on this phone always have music.':'Plays the recording with music, if there is one.';
+  {const n=AB()==='NLT'&&!freeA()&&(!HOST||!!nlhB());$('voR').hidden=!n;$('voS').value=RK()==='NLH'?'NLH':'NLT';$('voV').textContent=RK()==='NLH'?'Women’s voices':'Holy Sanctuary'}
   $('spV').textContent=rate()+'x';$('spD').disabled=rate()===RATES[0];$('spU').disabled=rate()===2;$('auZ').value=sleep;$('auZv').textContent=$('auZ').selectedOptions[0].textContent;
-  document.querySelectorAll('[data-au]').forEach(i=>{i.checked=auOpt(i.dataset.au)||i.disabled});
+  document.querySelectorAll('[data-au]').forEach(i=>{i.checked=i.dataset.au==='music'&&VP()?false:auOpt(i.dataset.au)||i.disabled});
 }
 $('rs').addEventListener('change',e=>{const k=e.target.dataset.au;if(!k)return;lsSet('bible-au-'+k,e.target.checked?'1':'0');if(k==='music'&&R)cueAudio(R.b,R.c);if(k==='sync'&&!e.target.checked)setNow(-1)});
-function auInfo(){const F=heldN(),k=freeA()?{mark:freeA().mark,free:1}:bb()||(F?{mark:lsGet('bible-file-c'+(AB()==='NLT'?'':'-'+AB()),'')}:yvaOn()?{mark:YVA.mark||'',yv:1}:null);$('bRs').hidden=PREVIEW||!nlt();$('bAu').hidden=$('bRs').hidden||!!HOST;ofInfo();shInfo();hlInfo();vrInfo();$('bAu').innerHTML=k?AB()+' audio is on<small>'+(F?F.toLocaleString('en-US')+(F===1?' chapter':' chapters')+' on this phone.':k.free?'Read by Barry Hays.':k.yv?'Streaming from YouVersion.':'Streaming from Bible Brain.')+' Tap to add or change.</small>':'Add the '+AB()+' audio<small>'+(AB()==='NLT'?'Holy Sanctuary version, kept on this phone.':'From a download, kept on this phone.')+'</small>';$('cpA').hidden=!k;$('cpA').textContent=k?'Audio: '+(AB()==='NLT'?'New Living Translation®, Holy Sanctuary version':(cur()||{}).name)+'. '+(k.mark||'')+(k.free?' Provided by '+freeA().by+'.':k.yv?' Provided by YouVersion.':' Provided by Faith Comes By Hearing.'):'';$('cpN').hidden=AB()!=='NLT'}
-$('bAu').onclick=()=>{if(freeA()){openOff();return}const k=bb0();$('auK').value='';$('auK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('auX').textContent='';$('auOff').hidden=!k;$('mn').hidden=true;if(!adding)$('afX').textContent='';drawFiles();openOv('au');$('au').firstElementChild.scrollTop=0};
+function auInfo(){const F=heldN(),k=freeA()?{mark:freeA().mark,free:1}:bb()||(F?{mark:lsGet('bible-file-c'+(RK()==='NLT'?'':'-'+RK()),'')}:yvaOn()?{mark:YVA.mark||'',yv:1}:null);$('bRs').hidden=PREVIEW||!nlt();$('bAu').hidden=$('bRs').hidden||!!HOST;ofInfo();shInfo();hlInfo();vrInfo();$('bAu').innerHTML=k?AB()+' audio is on<small>'+(F?F.toLocaleString('en-US')+(F===1?' chapter':' chapters')+' on this phone.':k.free?'Read by Barry Hays.':k.yv?'Streaming from YouVersion.':'Streaming from Bible Brain.')+' Tap to add or change.</small>':'Add the '+AB()+' audio<small>'+(AB()==='NLT'?'Holy Sanctuary version, kept on this phone.':'From a download, kept on this phone.')+'</small>';$('cpA').hidden=!k;$('cpA').textContent=k?'Audio: '+(AB()==='NLT'?RN(RK()):(cur()||{}).name)+'. '+(k.mark||'')+(k.free?' Provided by '+freeA().by+'.':k.yv?' Provided by YouVersion.':' Provided by Faith Comes By Hearing.'):'';$('cpN').hidden=AB()!=='NLT'}
+$('bAu').onclick=()=>{if(freeA()){openOff();return}const k=bb0();$('auK').value='';$('auK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('auX').textContent='';$('auOff').hidden=!k;$('mn').hidden=true;AK='';if(!adding)$('afX').textContent='';drawFiles();openOv('au');$('au').firstElementChild.scrollTop=0};
 $('auOff').onclick=async()=>{if(await ask('Disconnect the audio?','The key is erased from this phone.','Disconnect')){lsSet('bible-bb','null');memo.clear();fmemo.clear();auInfo();drawAudioSet();closeOv('au');toast('Bible Brain disconnected')}};
 $('auOk').onclick=async()=>{
   const key=$('auK').value.replace(/[\s\u200b-\u200f\u2060\ufeff]/g,'')||(bb0()||{}).key||'',m=$('auX'),btn=$('auOk'),no='The key works, but Bible Brain hasn’t turned on the NLT Holy Sanctuary audio for it. Ask them to add ENGNLT to your key.';

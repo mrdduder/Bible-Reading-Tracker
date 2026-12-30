@@ -109,7 +109,7 @@ async function esv(e, path, q) {
   return pass(await go(up(e, 'esv') + '/' + path + '?' + q, { Authorization: 'Token ' + k.esv }));
 }
 /* asks Bible Brain which NLT recordings the key has, and which of those may be kept offline */
-async function lookAll(e, key, vers) { const o = await look(e, key, 'NLT'), all = {}; for (const v of [...(vers || []).slice(0, 6), { ab: 'KJV' }]) try { const x = await look(e, key, v.ab, 3); if (x.sets.length) all[v.ab] = x; } catch {} return { ...o, all }; }
+async function lookAll(e, key, vers) { const o = await look(e, key, 'NLT'), all = {}; for (const v of [...(vers || []).slice(0, 6), { ab: 'KJV' }, { ab: 'NLH' }]) try { const x = await look(e, key, v.ab, 3); if (x.sets.length) all[v.ab] = x; } catch {} return { ...o, all }; }
 async function look(e, key, ab, max = 8) {
   const r = await go(bbUrl(e, key, '/bibles/' + ab3(ab))); if (r.status === 404) return { sets: [], mark: '', dl: [] }; if (!r.ok) throw Object.assign(new Error('bb'), { status: r.status });
   const d = (await r.json()).data || {}, sets = Object.values(d.filesets || {}).flat().filter(s => s && s.id && /^audio(_drama)?(_stream)?$/.test(s.type || '') && !/opus/i.test(s.id + (s.codec || ''))).map(s => ({ id: s.id, type: s.type, size: String(s.size || '') }));
@@ -241,7 +241,7 @@ export default {
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.1 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.2 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));
