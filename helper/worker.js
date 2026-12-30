@@ -233,6 +233,15 @@ async function daily(e) {
   const k = await get(e, 'keys'); if (k && k.bb) try { const f = await lookAll(e, k.bb.key, k.vers); if (bbSets(f).length) await put(e, 'keys', { ...k, bb: { key: k.bb.key, ...f } }); } catch {}
 }
 
+/* temporary: where the ESV recording comes from. Addresses and sizes only; each check runs once. */
+async function probe(e, n) {
+  const was = await get(e, 'aud' + n); if (was) return json(was); const T = ['John 3', 'Psalm 23', 'Jude', 'Genesis 1']; if (!T[n]) return oops(404, 'n');
+  const k = await get(e, 'keys'); if (!k || !k.esv) return oops(503, 'setup');
+  const r = await fetch(up(e, 'esv') + '/passage/audio/?' + new URLSearchParams({ q: T[n] }), { headers: { Authorization: 'Token ' + k.esv }, redirect: 'manual' }), u = (r.headers.get('location') || '').split(k.esv).join('KEY'), o = { q: T[n], s: r.status, u };
+  if (u) { const a = await fetch(u, { headers: { Range: 'bytes=0-1', Origin: 'https://mrdduder.github.io' }, redirect: 'manual' }); o.a = [a.status, a.headers.get('content-range'), a.headers.get('content-type'), a.headers.get('access-control-allow-origin'), a.headers.get('location')]; }
+  await put(e, 'aud' + n, o); return json(o);
+}
+
 export default {
   async fetch(q, e) {
     const u = new URL(q.url), from = q.headers.get('origin'), okFrom = new URL(up(e, 'app')).origin, cors = from === okFrom ? { 'access-control-allow-origin': okFrom, 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,DELETE', 'access-control-max-age': '86400', vary: 'origin' } : {};
@@ -240,6 +249,7 @@ export default {
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
+      m = /^\/probe\/(\d{1,2})$/.exec(u.pathname); if (m) return await probe(e, +m[1]);
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
       if (!m) return u.pathname === '/' ? new Response('Bible helper 2.2 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
