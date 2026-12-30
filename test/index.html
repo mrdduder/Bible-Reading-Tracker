@@ -190,6 +190,11 @@ html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch)
 .srl .row{min-height:48px}
 .srn{padding:18px 6px;color:var(--mu);margin:0}
 .lb{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin:16px 0 8px}
+.afh{font-size:15px;font-weight:600;margin:0 0 4px}
+.afr{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--sch);font-size:16px}.afr b{font-weight:600;color:var(--mu)}.afr.on b{color:var(--ink)}
+#afT{margin-top:12px}.afb{height:8px;border-radius:8px;background:var(--sch);overflow:hidden;margin:4px 0 8px}.afb i{display:block;height:100%;width:0;background:var(--p);border-radius:8px}
+.afl{display:block;width:100%;min-height:44px;margin-top:6px;font-size:14px;color:var(--mu);text-decoration:underline;text-underline-offset:3px}
+.afk{margin-top:10px;border-top:1px solid var(--sch);padding-top:4px}.afk summary{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.afk summary::-webkit-details-marker{display:none}.afk summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg)}.afk[open] summary::after{transform:rotate(225deg)}
 .hint{font-size:13px;color:var(--mu);margin:0 0 12px;line-height:1.4}
 .mb{display:block;width:100%;text-align:left;margin-bottom:8px;font-weight:600;background:var(--sch);border-radius:16px;padding:13px 14px;font-size:16px}
 .mb small{display:block;font-weight:400;font-size:13px;color:var(--mu);margin-top:2px}
@@ -515,10 +520,20 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <div class="ov" id="au" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="NLT audio">
  <div class="sh-h"><h2>NLT audio</h2><button class="x" data-x aria-label="Close">✕</button></div>
- <p class="hint">Paste the key Bible Brain sends you. It is saved only on this phone and sent only to Bible Brain. The audio is streamed, so it needs a connection. <a href="https://www.faithcomesbyhearing.com/bible-brain/terms-conditions" target="_blank" rel="noopener" style="color:var(--ink)">Bible Brain terms</a></p>
+ <div class="afh">Recordings on this phone</div>
+ <div class="afr" id="afN"><span>New Testament</span><b></b></div>
+ <div class="afr" id="afO"><span>Old Testament</span><b></b></div>
+ <p class="hint" id="afT">Get the NLT Holy Sanctuary version from Faith Comes By Hearing’s <a href="https://www.faithcomesbyhearing.com/audio-bible-resources/mp3-downloads" target="_blank" rel="noopener" style="color:var(--ink)">MP3 Downloads page</a>, then pick the zip here. It stays on this phone and plays without a connection.</p>
+ <div id="afP" hidden><div class="afb"><i></i></div><p class="hint" id="afL" role="status"></p></div>
+ <p class="hint" id="afX" role="status"></p>
+ <div class="acts"><button id="afD">Remove</button><button id="afS" hidden>Stop</button><button class="pri" id="afZ">Choose the zip</button></div>
+ <button class="afl" id="afF">Pick the folder or MP3s instead</button>
+ <input type="file" id="afI" accept=".zip,application/zip,.mp3,audio/mpeg" multiple hidden><input type="file" id="afJ" multiple hidden>
+ <details class="afk"><summary>Bible Brain key</summary>
+ <p class="hint">Optional. Streams the audio instead, and gives the exact timing of each verse. The key is saved only on this phone and sent only to Bible Brain. <a href="https://www.faithcomesbyhearing.com/bible-brain/terms-conditions" target="_blank" rel="noopener" style="color:var(--ink)">Bible Brain terms</a></p>
  <label class="fld">Bible Brain key<input id="auK" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
  <p class="hint" id="auX" role="status"></p>
- <div class="acts"><button id="auOff">Disconnect</button><button class="pri" id="auOk">Connect</button></div>
+ <div class="acts"><button id="auOff">Disconnect</button><button class="pri" id="auOk">Connect</button></div></details>
 </div></div>
 
 <div class="ov" id="yv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse of the day">
@@ -566,7 +581,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='1.6.1';
+const BUILD='1.7.0';
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1142,14 +1157,14 @@ async function openReader(b,c,top,verse,o={}){
   try{
     const d=await getChapter(b,c);if(me!==rdTurn)return;
     $('cpT').textContent=d.copyright;
-    box.innerHTML=`${scripture(d.content,b.id+'.'+c)}<button class="pri" id="rdM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg><span></span></button><div class="rd-cr">New Living Translation (NLT)<br><button data-cp>Copyright</button> &nbsp;·&nbsp; <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a>${bb()?' &nbsp;·&nbsp; <a href="https://www.faithcomesbyhearing.com" target="_blank" rel="noopener">Audio: Faith Comes By Hearing</a>':''}</div>`;drawReader();
-    box.scrollTop=top||0;report(d.tok);mapVerses();if(verse)showVerse(verse);else if(o.at>1)toVerse(o.at);R.ready=true;keepPlace();
+    box.innerHTML=`${scripture(d.content,b.id+'.'+c)}<button class="pri" id="rdM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg><span></span></button><div class="rd-cr">New Living Translation (NLT)<br><button data-cp>Copyright</button> &nbsp;·&nbsp; <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a>${audOn(b,c)?' &nbsp;·&nbsp; <a href="https://www.faithcomesbyhearing.com" target="_blank" rel="noopener">Audio: Faith Comes By Hearing</a>':''}</div>`;drawReader();
+    box.scrollTop=top||0;report(d.tok);mapVerses();if(verse)showVerse(verse);else if(o.at>1)toVerse(o.at);R.ready=true;keepPlace();fitVerses();
   }catch(e){if(me!==rdTurn)return;box.innerHTML=`<p class="rd-n">${esc(nltWhy(e))}<button class="pri" data-again>Try again</button></p>`}
 }
 /* tap a verse: the bar moves there, and the audio reads on from it (or starts there when you press Play) */
 let pickV=-1;
 function pickVerse(v){
-  if(v<0)return;setNow(v);pickV=v;if(!A||!A.url||!len()||!A.tm.length)return;
+  if(v<0)return;setNow(v);pickV=v;if(A)A.pick=[v,Date.now()];if(!A||!A.url||!len()||!A.tm.length)return;
   const x=A.tm.find(o=>o.v===v)||[...A.tm].reverse().find(o=>o.v<v);pickV=-1;
   au.currentTime=v&&x?Math.min(x.t+.02,len()-.5):0;lastT=au.currentTime;handsOff=0;savePos();drawPlayer();
 }
@@ -1236,8 +1251,10 @@ const auOpt=k=>lsGet('bible-au-'+k,k==='music'?'0':'1')==='1';
 const drama=s=>/drama/.test(s.type),covers=(s,nt)=>s.size==='C'||!s.size||s.size.includes(nt?'NT':'OT');
 /* right testament, music as chosen (the other kind only if that's all there is), plain MP3 before streams */
 const setsFor=(k,b)=>k.sets.filter(s=>covers(s,b.nt)).sort((x,y)=>(drama(x)===auOpt('music')?0:2)-(drama(y)===auOpt('music')?0:2)||/stream/.test(x.type)-/stream/.test(y.type));
-const memo=new Map();
-function getAudio(b,c){
+const memo=new Map(),chId=(b,c)=>b.id+'.'+c,audOn=(b,c)=>!!bb()||FA.has(chId(b,c)),useFile=(b,c)=>FA.has(chId(b,c))&&(!bb()||auOpt('music'));
+async function stamps(key,set,b,c){try{const l=((await bbGet(key,'/timestamps/'+encodeURIComponent(set)+'/'+b.id+'/'+c)).data||[]).map(x=>({v:parseInt(x.verse_start_alt||x.verse_start,10)||0,t:+x.timestamp})).filter(x=>isFinite(x.t)).sort((x,y)=>x.t-y.t||x.v-y.v);return l.some(x=>x.t>0)?l:[]}catch(e){return[]}}
+function getAudio(b,c){return useFile(b,c)?fileAudio(b,c):FA.has(chId(b,c))?netAudio(b,c).catch(()=>fileAudio(b,c)):netAudio(b,c)}
+function netAudio(b,c){
   const k=bb(),id=b.id+'.'+c+'.'+auOpt('music'),m=memo.get(id);if(m&&Date.now()-m.at<6*36e5)return m.p;
   const p=(async()=>{
     let err=null;
@@ -1245,33 +1262,174 @@ function getAudio(b,c){
       try{
         const d=((await bbGet(k.key,'/bibles/filesets/'+encodeURIComponent(s.id)+'/'+b.id+'/'+c)).data||[]).filter(x=>x.path);if(!d.length)continue;
         const base=s.id.replace(/SA$/,'DA');let tm=[];
-        for(const q of base===s.id?[s.id]:[s.id,base]){try{tm=((await bbGet(k.key,'/timestamps/'+encodeURIComponent(q)+'/'+b.id+'/'+c)).data||[]).map(x=>({v:parseInt(x.verse_start_alt||x.verse_start,10)||0,t:+x.timestamp})).filter(x=>isFinite(x.t)).sort((x,y)=>x.t-y.t||x.v-y.v)}catch(e){}if(tm.length)break}
-        return{url:d[0].path,tm:tm.some(x=>x.t>0)?tm:[]};
+        for(const q of base===s.id?[s.id]:[s.id,base]){tm=await stamps(k.key,q,b,c);if(tm.length)break}
+        return{url:d[0].path,tm};
       }catch(e){err=e;if(!e.status)break}
     }
     throw err||Object.assign(new Error('none'),{status:404});
   })();
   memo.set(id,{at:Date.now(),p});p.catch(()=>memo.delete(id));return p;
 }
+/* ---------- the recording kept on this phone ----------
+   The user downloads it from Faith Comes By Hearing's own MP3 page and picks the file. It is copied into this app's storage and never leaves the phone. */
+let fdb=null,adding=null;const FA=new Set(),FAV='t1:';
+const openFiles=()=>fdb||(fdb=new Promise((y,n)=>{const r=indexedDB.open(LSP+'bible-audio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('a');r.result.createObjectStore('m')};r.onsuccess=()=>{r.result.onclose=()=>{fdb=null};y(r.result)};r.onerror=()=>n(r.error);r.onblocked=()=>n(new Error('blocked'))}).catch(e=>{fdb=null;throw e}));
+/* iPhones can drop the storage connection while the app is in the background, so every step gets a second try */
+async function inStore(name,mode,f){for(let i=0;;i++)try{const d=await openFiles();return await new Promise((y,n)=>{const t=d.transaction(name,mode),q=f(t.objectStore(name));t.oncomplete=()=>y(q&&q.result);t.onerror=t.onabort=()=>n(t.error||new Error('stopped'))})}catch(e){fdb=null;if(i||(e&&e.name==='QuotaExceededError'))throw e}}
+const fGet=(s,k)=>inStore(s,'readonly',o=>o.get(k)),fPut=(s,k,v)=>inStore(s,'readwrite',o=>o.put(v,k));
+async function loadFiles(){
+  if(PREVIEW||lsGet('bible-files','')!=='1')return;
+  try{const k=await inStore('a','readonly',o=>o.getAllKeys());FA.clear();k.forEach(x=>FA.add(x));if(!k.length)lsSet('bible-files','')}catch(e){return}
+  auInfo();if(R&&!A&&FA.has(chId(R.b,R.c)))cueAudio(R.b,R.c);else drawPlayer();
+}
+const fmemo=new Map();
+function fileAudio(b,c){
+  const id=chId(b,c),was=fmemo.get(id);if(was){fmemo.delete(id);fmemo.set(id,was);return was}
+  const p=(async()=>{
+    const buf=await fGet('a',id);if(!buf)throw Object.assign(new Error('none'),{status:404});
+    const k=bb();let tm=k?await stamps(k.key,BBID+(b.nt?'N2DA':'O2DA'),b,c):[];const exact=!!tm.length;if(!exact)tm=await fGet('m',FAV+id).catch(()=>null)||[];
+    return{url:URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})),tm,file:id,fit:!tm.length};
+  })();
+  fmemo.set(id,p);p.catch(()=>fmemo.delete(id));
+  while(fmemo.size>4){const[k,o]=fmemo.entries().next().value;fmemo.delete(k);o.then(d=>URL.revokeObjectURL(d.url)).catch(()=>{})}
+  return p;
+}
+/* The files don't say where verses start. The app listens for the pauses and matches them to the length of each verse, once per chapter. */
+/* 20 ms loudness of an 8 kHz mono recording, in dB */
+function loud(x){const N=160,n=Math.floor(x.length/N),o=new Float32Array(n);let p=0;for(let i=0;i<n;i++){let s=0;for(let k=i*N;k<i*N+N;k++){const d=x[k]-.9*p;p=x[k];s+=d*d}o[i]=10*Math.log10(s/N+1e-9)}return o}
+/* where the voice stops and starts again, measured against the music right around it */
+function pauses(db){
+  const n=db.length,W=300,S=50,lo=[],hi=[],all=Float32Array.from(db).sort(),top=all[Math.floor(n*.9)];
+  for(let c=0;c<=n+S;c+=S){const q=Float32Array.from(db.subarray(Math.max(0,c-W),Math.min(n,c+W))).sort();lo.push(q.length?q[Math.floor(q.length*.06)]:0);hi.push(q.length?q[Math.floor(q.length*.8)]:0)}
+  const sp=new Uint8Array(n);for(let i=0;i<n;i++){const f=i/S,a=Math.floor(f),u=f-a,l=lo[a]*(1-u)+lo[a+1]*u,h=hi[a]*(1-u)+hi[a+1]*u;sp[i]=db[i]>Math.max(l+.4*(h-l),top-26)?1:0}
+  const P=[];let i=0;while(i<n){if(sp[i]){i++;continue}let j=i;while(j<n&&!sp[j])j++;
+    P.push([i,j]);i=j}
+  const cum=new Float32Array(n+1);{const gap=new Uint8Array(n);for(const[a,b]of P)if(b-a>=8)gap.fill(1,a,b);for(let k=0;k<n;k++)cum[k+1]=cum[k]+(gap[k]?0:.02)}
+  return{P:P.filter(([a,b])=>b-a>=4&&b<n).map(([a,b])=>({t:b*.02,len:(b-a)*.02})),cum};
+}
+/* Lines the words up with the pauses. w = the verses in pieces, [{v,n,e}]: verse, letters, how it ends (2 sentence, 1 comma, 0 runs on).
+   Every piece should take about as long as its letters say, and start right after a pause. */
+function align(db,w,intro){
+  const{P,cum}=pauses(db),n=db.length,S=t=>cum[Math.max(0,Math.min(n,Math.round(t/.02)))],end=n*.02,tot=cum[n],V=w.length,sum=w.reduce((a,x)=>a+x.n,0);
+  if(!V||!sum||tot<2)return null;
+  const C=[{t:0,len:0,k:0}];for(const p of P)C.push(p);
+  const at=C.map(x=>x.t);for(let t=.4;t<end-.3;t+=.4)if(!at.some(x=>Math.abs(x-t)<.3))C.push({t,len:0,k:1});
+  C.sort((a,b)=>a.t-b.t);const s=C.map(x=>S(x.t)),K=C.length;
+  const r0=Math.max(.02,(tot-intro)/sum);let res=null,low=1e9;
+  for(const f of[.72,.8,.88,.94,1,1.06]){
+    const r=r0*f;let D=new Float64Array(K).fill(1e9);const B=[];
+    const gain=(j,e)=>C[j].k?-[.3,.8,1.5][e]:Math.min(1.1,C[j].len)*[.8,1.2,6][e];
+    for(let j=0;j<K;j++){const d=(s[j]-intro)/(s[j]<intro?intro*.5+.6:4);D[j]=d*d-gain(j,2)}
+    for(let i=1;i<V;i++){
+      const E=new Float64Array(K).fill(1e9),b=new Int32Array(K).fill(-1),x=r*w[i-1].n,g=.18*x+.2,mx=x*2.2+3;let a=0;
+      for(let j=1;j<K;j++){while(s[j]-s[a]>mx&&a<j)a++;let m=1e9,q=-1;for(let k=a;k<j;k++){const d=(s[j]-s[k]-x)/g,c=D[k]+d*d;if(c<m){m=c;q=k}}if(q>=0){E[j]=m-gain(j,w[i-1].e);b[j]=q}}
+      D=E;B.push(b);
+    }
+    let m=1e9,q=-1;const x=r*w[V-1].n,g=.2*x+1.2;for(let k=0;k<K;k++){const d=(tot-s[k]-x)/g,c=D[k]+d*d;if(c<m){m=c;q=k}}
+    if(q<0||m>=low)continue;low=m;
+    const I=[q];for(let i=V-2;i>=0;i--){q=B[i][q];I.unshift(q)}
+    res=I.map((k,i)=>({v:w[i].v,t:Math.max(0,Math.round((C[k].t-.06)*100)/100)})).filter((x,i)=>!i||w[i].v!==w[i-1].v);
+  }
+  return res;
+}
+/* cut a verse into the pieces a reader pauses between */
+function pieces(v,t){const o=[];for(const m of t.replace(/\s+/g,' ').trim().matchAll(/[^.?!,;:\u2014]+[.?!,;:\u2014”’"')\]]*|[.?!,;:\u2014]+/g)){const q=m[0].trim(),n=q.replace(/[^\p{L}\p{N}]/gu,'').length;if(!n){continue}const e=/[.?!][”’"')\]]*$/.test(q)?2:/[,;:\u2014][”’"')\]]*$/.test(q)?1:0,l=o[o.length-1];if(l&&(l.n<9||n<6)&&l.e<2){l.n+=n;l.e=e}else o.push({v,n,e})}return o}
+function letters(){
+  const m=new Map();$('rdC').querySelectorAll('.vb[data-v]').forEach(el=>{if(el.classList.contains('hd'))return;const x=/\.(\d+)[a-z]?(?:-.*)?$/.exec(el.dataset.v);if(!x)return;const q=el.cloneNode(true);q.querySelectorAll('sup,.fn').forEach(y=>y.remove());const v=+x[1];if(!v&&R.b.id!=='PSA')return;m.set(v,(m.get(v)||'')+' '+q.textContent.replace(/\s+/g,' ').trim())});
+  return[...m].sort((a,b)=>a[0]-b[0]).flatMap(([v,t])=>pieces(v,t));
+}
+async function fitVerses(){
+  const a=A;if(!a||!a.d||!a.d.fit||a.fitting||!R||!R.ready||R.b!==a.b||R.c!==a.c||!len())return;
+  const w=letters(),L=len();if(!w.length)return;a.fitting=true;
+  {const sum=w.reduce((x,y)=>x+y.n,0),q=Math.min(4,L*.05);let c=0;a.tm=w.map(x=>{const t=q+(L-q*1.5)*c/sum;c+=x.n;return{v:x.v,t}}).filter((x,i,l)=>!i||l[i-1].v!==x.v);if(pickV>=0)pickVerse(pickV)} // a fair guess until the listening is done
+  try{
+    const buf=await fGet('a',a.d.file),x=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,8000,8000),d=await x.decodeAudioData(buf);
+    const tm=align(loud(d.getChannelData(0)),w,2);if(!tm)return;
+    a.d.tm=tm;a.d.fit=false;fPut('m',FAV+a.d.file,tm).catch(()=>{});
+    if(A===a){a.tm=tm;if(a.pick&&a.pick[0]>=0&&(au.paused||Date.now()-a.pick[1]<4000))pickVerse(a.pick[0]);else follow(au.currentTime)}
+  }catch(e){}
+}
+/* reading a zip a piece at a time, so a big one never has to fit in memory */
+async function zipList(f){
+  const dv=async(a,b)=>new DataView(await f.slice(a,b).arrayBuffer()),n=f.size,tail=await dv(Math.max(0,n-65557),n);let e=tail.byteLength-22;
+  while(e>=0&&tail.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+  let size=tail.getUint32(e+12,true),at=tail.getUint32(e+16,true),cnt=tail.getUint16(e+10,true);const big=(d,p)=>Number(d.getBigUint64(p,true));
+  if((at===0xffffffff||size===0xffffffff||cnt===0xffff)&&e>=20&&tail.getUint32(e-20,true)===0x07064b50){const p=big(tail,e-12),d=await dv(p,p+56);size=big(d,40);at=big(d,48)}
+  const d=await dv(at,at+size),out=[],td=new TextDecoder();let p=0;
+  while(p+46<=d.byteLength&&d.getUint32(p,true)===0x02014b50){
+    const nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),name=td.decode(new Uint8Array(d.buffer,p+46,nl));
+    let cs=d.getUint32(p+20,true),us=d.getUint32(p+24,true),off=d.getUint32(p+42,true);const how=d.getUint16(p+10,true);
+    for(let x=p+46+nl,end=x+xl;x+4<=end;){const id=d.getUint16(x,true),l=d.getUint16(x+2,true);if(id===1){let y=x+4;if(us===0xffffffff){us=big(d,y);y+=8}if(cs===0xffffffff){cs=big(d,y);y+=8}if(off===0xffffffff)off=big(d,y)}x+=4+l}
+    out.push({name,size:us,read:async()=>{const h=await dv(off,off+30);if(h.getUint32(0,true)!==0x04034b50)throw new Error('zip');const s=off+30+h.getUint16(26,true)+h.getUint16(28,true),b=f.slice(s,s+cs);if(how===0)return b.arrayBuffer();if(how===8)return new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();throw new Error('zip')}});
+    p+=46+nl+xl+cl;
+  }
+  return out;
+}
+/* B27___22_Revelation_ENGNLTN2DA.mp3: B27 is the book in its testament, 22 the chapter */
+function fileCh(path){
+  const n=path.split('/').pop(),m=/^([AB])(\d\d)_+(\d{1,3})_+([^_]*)/i.exec(n);if(!m||!/\.mp3$/i.test(n))return null;
+  const plain=x=>x.toLowerCase().replace(/[^a-z0-9]/g,''),named=BOOKS.find(x=>plain(x.n)===plain(m[4])),b=named||BOOKS[(m[1].toUpperCase()==='B'?39:0)+ +m[2]-1],c=+m[3];
+  return b&&c>=1&&c<=b.c?{b,c,nlt:/ENGNLT/i.test(n)}:null;
+}
+const noRoom=e=>e&&(e.name==='QuotaExceededError'||/quota/i.test(e.message||''));
+async function addFiles(files){
+  if(adding||!files.length)return;const me=adding={stop:false},say=t=>{$('afX').textContent=t};say('');let done=0,lock=null,all=[];drawFiles();$('afL').textContent='Opening…';$('afP').querySelector('i').style.width='0';
+  try{
+    try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+    let other=0,legal=null;
+    for(const f of files){
+      let l;try{l=/\.zip$/i.test(f.name)||/zip/.test(f.type)?await zipList(f):[{name:f.name,size:f.size,read:()=>f.arrayBuffer()}]}catch(e){say('That zip couldn’t be opened. It may not have finished downloading. Try downloading it again.');return}
+      for(const x of l){const k=fileCh(x.name);if(k){if(k.nlt)all.push({...x,...k});else other++}else if(/(^|\/)copyright[^/]*\.(html?|txt)$/i.test(x.name)&&x.size<2e6)legal=x}
+    }
+    if(!all.length){say(other?'Those recordings aren’t the NLT. Pick “New Living Translation, Holy Sanctuary version” on the download page.':'No Bible chapters in there. Pick the zip whose name starts with ENGNLT.');return}
+    all.sort((x,y)=>x.b.i-y.b.i||x.c-y.c);
+    if(legal)try{const h=new TextDecoder().decode(await legal.read()),d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('style,script').forEach(x=>x.remove());const t=(d.body.textContent||'').replace(/\s+/g,' ').trim(),i=t.search(/Audio:/i);if(t)lsSet('bible-file-c',(i>=0?t.slice(i+6):t).trim().slice(0,600))}catch(e){}
+    try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+    let need=0;const todo=all.filter(x=>!FA.has(chId(x.b,x.c)));todo.forEach(x=>{need+=x.size});done=all.length-todo.length;
+    try{const q=await navigator.storage.estimate();if(q.quota&&q.quota-q.usage<need*1.05){say('Not enough free space on this phone. The recordings need about '+Math.ceil(need/1e6).toLocaleString('en-US')+' MB.');return}}catch(e){}
+    let miss=0;
+    for(const x of todo){
+      if(me.stop)break;$('afL').textContent='Adding '+x.b.n+' '+x.c+'. '+(done+1).toLocaleString('en-US')+' of '+all.length.toLocaleString('en-US')+'. Keep this open.';$('afP').querySelector('i').style.width=done/all.length*100+'%';
+      let buf=null;try{buf=await x.read()}catch(e){}
+      if(!buf||buf.byteLength<1000||(x.size&&buf.byteLength!==x.size)){miss++;continue}
+      try{await fPut('a',chId(x.b,x.c),buf)}catch(e){say(noRoom(e)?'Your phone ran out of space. The chapters already added still work.':'Saving stopped. Pick the zip again and it carries on where it left off.');return}
+      if(!FA.size)lsSet('bible-files','1');FA.add(chId(x.b,x.c));done++;if(done%10===0)drawFiles();
+    }
+    say(me.stop?'Stopped. Pick the zip again to carry on.':miss?miss+(miss===1?' chapter':' chapters')+' couldn’t be read. Pick the zip again to retry.':'Done. You can delete the zip and its folder from Files now.');
+    if(!me.stop&&!miss)toast('NLT audio is ready');
+  }catch(e){say('Something went wrong. Pick the zip again and it carries on where it left off.')}
+  finally{adding=null;if(lock)lock.release().catch(()=>{});$('afI').value=$('afJ').value='';drawFiles();auInfo();drawAudioSet();if(R&&!A)cueAudio(R.b,R.c);else drawPlayer()}
+}
+function drawFiles(){
+  let n=0,o=0;for(const k of FA)byId[k.split('.')[0]].nt?n++:o++;
+  for(const[id,k,t]of[['afN',n,260],['afO',o,929]]){$(id).classList.toggle('on',k>0);$(id).lastElementChild.textContent=k>=t?'All '+t+' chapters':k?k+' of '+t+' chapters':'Not added'}
+  $('afP').hidden=$('afS').hidden=!adding;$('afZ').hidden=!!adding;$('afD').hidden=!!adding||!FA.size;$('afF').hidden=!!adding;$('afT').hidden=n+o>=TOTAL;$('afZ').textContent=FA.size?'Add another zip':'Choose the zip';
+}
+$('afZ').onclick=()=>$('afI').click();
+$('afF').onclick=()=>{const j=$('afJ');if('webkitdirectory'in j)j.webkitdirectory=true;else j.accept='.mp3,audio/mpeg';j.click()};
+$('afI').onchange=$('afJ').onchange=e=>addFiles([...e.target.files]);
+$('afS').onclick=()=>{if(adding)adding.stop=true};
+$('afD').onclick=async()=>{if(!await ask('Remove the recordings?','They are erased from this app. Your check marks and bookmark stay.','Remove'))return;stopAudio();try{await inStore('a','readwrite',o=>o.clear());await inStore('m','readwrite',o=>o.clear())}catch(e){toast('Couldn’t remove them. Please try again.');return}FA.clear();fmemo.clear();lsSet('bible-files','');lsSet('bible-file-c','');drawFiles();auInfo();drawAudioSet();if(R)cueAudio(R.b,R.c);toast('Recordings removed')};
+
 let A=null,verses=new Map(),nowV=-1,handsOff=0,lastT=0,sleep='0',sleepAt=0,seeking=false,auTurn=0;
 const mmss=s=>{s=Math.max(0,Math.floor(s||0));return p2(Math.floor(s/60))+':'+p2(s%60)};
 const len=()=>A&&A.url&&isFinite(au.duration)&&au.duration>0?au.duration:0;
 const auWhy=e=>e&&(e.status===401||e.status===403)?'Bible Brain didn’t allow this audio with your key.':e&&e.status===404?'There’s no audio for this chapter.':e&&e.status===429?'Bible Brain is busy. Try again in a few minutes.':'Couldn’t load the audio. Check your connection.';
 function drawPlayer(){
-  const on=!!bb()&&!!R;$('pl').hidden=$('plB').hidden=$('plS').hidden=!on;$('rdL').hidden=on;document.body.classList.toggle('aud',on);if(!on)return;
+  const on=!!R&&audOn(R.b,R.c);$('pl').hidden=$('plB').hidden=$('plS').hidden=!on;$('rdL').hidden=on;document.body.classList.toggle('aud',on);if(!on)return;
   const go=!!A&&(A.want||!au.paused);$('plS').textContent=rate()+'x';$('rdC').classList.toggle('pling',!au.paused&&nowV>=0);$('plB').classList.toggle('on',go);$('plB').classList.toggle('wait',!!A&&A.want&&!A.url);$('plB').setAttribute('aria-label',go?'Pause':'Play');
   const d=len();if(!seeking)$('plR').value=d?au.currentTime/d*1000:0;$('plR').disabled=$('plL').disabled=$('plF').disabled=!d;fill($('plR'));
   $('plT').firstChild.textContent=d?mmss(seeking?$('plR').value/1000*d:au.currentTime):'';$('plT').lastChild.textContent=d?mmss(d):'';
 }
 /* called whenever a chapter opens: gets the sound ready so Play starts at once (iPhones only allow sound right after a tap) */
 async function cueAudio(b,c,play){
-  const me=++auTurn;play=play===true||!!(A&&A.want);au.pause();nowV=-1;lastT=0;A=bb()?{b,c,url:'',tm:[],want:play,got:new Set()}:null;drawPlayer();if(!A)return;
+  const me=++auTurn;play=play===true||!!(A&&A.want);au.pause();nowV=-1;lastT=0;A=audOn(b,c)?{b,c,url:'',tm:[],want:play,got:new Set()}:null;drawPlayer();if(!A)return;
   let at=0;try{const s=JSON.parse(lsGet('bible-pos','null'));if(s&&s[0]===b.id&&s[1]===c){at=+s[2]||0;for(const x of String(s[3]||'').split(','))if(x!==''&&+x>=0&&+x<100)A.got.add(+x)}}catch(e){}
   try{
     const d=await getAudio(b,c);if(me!==auTurn||!A)return;
-    A.url=d.url;A.tm=d.tm;A.at=at;au.src=d.url;au.load();
+    A.url=d.url;A.tm=d.tm;A.d=d;A.at=at;au.src=d.url;au.load();
     if(A.want)start();drawPlayer();
-    const n=chAt(b,c,1);if(n&&auOpt('auto'))getAudio(n[0],n[1]).catch(()=>{});
+    const n=chAt(b,c,1);if(n&&auOpt('auto')&&audOn(n[0],n[1]))getAudio(n[0],n[1]).catch(()=>{});
   }catch(e){if(me!==auTurn||!A)return;const w=A.want;A.want=false;A.err=e;drawPlayer();if(w)toast(auWhy(e))}
 }
 function start(){
@@ -1289,10 +1447,10 @@ $('plB').onclick=playPause;
 const skip=n=>{const d=len();if(!d)return;au.currentTime=Math.max(0,Math.min(d-.5,au.currentTime+n));lastT=au.currentTime;handsOff=0;follow(au.currentTime);drawPlayer()};
 $('plL').onclick=()=>skip(-15);$('plF').onclick=()=>skip(15);
 $('plS').onclick=()=>{const i=RATES.indexOf(rate());setRate(i===RATES.length-1?-i:1);drawPlayer();toast('Speed '+rate()+'x')};
-au.addEventListener('loadedmetadata',()=>{if(!A)return;au.playbackRate=rate();if(A.at>1&&A.at<len()-3)au.currentTime=A.at;A.at=0;if(pickV>=0&&A.tm.length)pickVerse(pickV);drawPlayer()});
+au.addEventListener('loadedmetadata',()=>{if(!A)return;au.playbackRate=rate();if(A.at>1&&A.at<len()-3)au.currentTime=A.at;A.at=0;if(pickV>=0&&A.tm.length)pickVerse(pickV);drawPlayer();fitVerses()});
 au.addEventListener('playing',drawPlayer);
 au.addEventListener('pause',()=>{if(A&&A.url&&len()&&!au.ended)savePos();if(A&&A.url&&!au.ended&&au.readyState>2)A.want=false;drawPlayer()}); // a phone call or the lock screen paused it
-au.addEventListener('error',()=>{if(!A||!A.url||!au.getAttribute('src'))return;const w=A.want;A.want=false;A.err=au.error||{};memo.clear();drawPlayer();if(w)toast(auWhy())});
+au.addEventListener('error',()=>{if(!A||!A.url||!au.getAttribute('src'))return;const w=A.want;A.want=false;A.err=au.error||{};memo.clear();fmemo.clear();drawPlayer();if(w)toast(auWhy())});
 let posT=0;
 /* Which hundredths of the chapter were really heard. It is kept with your place, so stopping halfway and finishing later still counts, and skipping ahead doesn't. */
 const savePos=()=>lsSet('bible-pos',JSON.stringify([A.b.id,A.c,Math.floor(au.currentTime),[...A.got].join(',')]));
@@ -1308,7 +1466,7 @@ au.addEventListener('timeupdate',()=>{
 au.addEventListener('ended',()=>{
   if(!A||!R)return;const{b,c}=A,fl=R.follow;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
   const n=chAt(b,c,1);
-  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n){A.want=true;openReader(n[0],n[1],0,0,{follow:fl});return}
+  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n&&audOn(n[0],n[1])){A.want=true;openReader(n[0],n[1],0,0,{follow:fl});return}
   drawPlayer();
 });
 $('plR').addEventListener('input',()=>{seeking=true;drawPlayer()});
@@ -1347,14 +1505,14 @@ $('rsT').onclick=()=>{$('bMenu').onclick();$('mnA').scrollIntoView({block:'start
 $('bRs').onclick=()=>{$('mn').hidden=true;openReaderSet()};
 $('auZ').addEventListener('change',e=>setSleep(e.target.value));
 function drawAudioSet(){
-  const k=bb();$('rsAv').textContent=k?'On':'Off';$('rsAs').textContent=k?'New Living Translation, Holy Sanctuary version':'Waiting for your Bible Brain key. Audio choices below are saved for when it’s on.';
+  const k=bb()||FA.size;$('rsAv').textContent=k?'On':'Off';$('rsAs').textContent=k?'New Living Translation, Holy Sanctuary version':'Tap to add the recordings. Audio choices below are saved for when it’s on.';const fo=FA.size&&!bb(),mu=document.querySelector('[data-au=music]');mu.disabled=!!fo;mu.previousElementSibling.lastElementChild.textContent=fo?'The recordings on this phone always have music.':'Plays the recording with music, if there is one.';
   $('spV').textContent=rate()+'x';$('spD').disabled=rate()===RATES[0];$('spU').disabled=rate()===2;$('auZ').value=sleep;$('auZv').textContent=$('auZ').selectedOptions[0].textContent;
-  document.querySelectorAll('[data-au]').forEach(i=>{i.checked=auOpt(i.dataset.au)});
+  document.querySelectorAll('[data-au]').forEach(i=>{i.checked=auOpt(i.dataset.au)||i.disabled});
 }
 $('rs').addEventListener('change',e=>{const k=e.target.dataset.au;if(!k)return;lsSet('bible-au-'+k,e.target.checked?'1':'0');if(k==='music'&&R)cueAudio(R.b,R.c);if(k==='sync'&&!e.target.checked)setNow(-1)});
-function auInfo(){const k=bb();$('bAu').hidden=$('bRs').hidden=PREVIEW||!nlt();$('bAu').innerHTML=k?'NLT audio is on<small>Tap to change the key or disconnect.</small>':'Connect the NLT audio<small>Needs the key from Bible Brain.</small>';$('cpA').hidden=!k;$('cpA').textContent=k?'Audio: New Living Translation®, Holy Sanctuary version. '+(k.mark||'')+' Provided by Faith Comes By Hearing (Bible Brain).':''}
-$('bAu').onclick=()=>{const k=bb();$('auK').value='';$('auK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('auX').textContent='';$('auOff').hidden=!k;$('mn').hidden=true;openOv('au')};
-$('auOff').onclick=async()=>{if(await ask('Disconnect the audio?','The key is erased from this phone.','Disconnect')){lsSet('bible-bb','null');memo.clear();auInfo();drawAudioSet();closeOv('au');toast('Audio disconnected')}};
+function auInfo(){const k=bb()||(FA.size?{mark:lsGet('bible-file-c','')}:null);$('bAu').hidden=$('bRs').hidden=PREVIEW||!nlt();$('bAu').innerHTML=k?'NLT audio is on<small>'+(FA.size?FA.size.toLocaleString('en-US')+(FA.size===1?' chapter':' chapters')+' on this phone.':'Streaming from Bible Brain.')+' Tap to add or change.</small>':'Add the NLT audio<small>Holy Sanctuary version, kept on this phone.</small>';$('cpA').hidden=!k;$('cpA').textContent=k?'Audio: New Living Translation®, Holy Sanctuary version. '+(k.mark||'')+' Provided by Faith Comes By Hearing.':''}
+$('bAu').onclick=()=>{const k=bb();$('auK').value='';$('auK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('auX').textContent='';$('auOff').hidden=!k;$('mn').hidden=true;if(!adding)$('afX').textContent='';drawFiles();openOv('au');$('au').firstElementChild.scrollTop=0};
+$('auOff').onclick=async()=>{if(await ask('Disconnect the audio?','The key is erased from this phone.','Disconnect')){lsSet('bible-bb','null');memo.clear();fmemo.clear();auInfo();drawAudioSet();closeOv('au');toast('Bible Brain disconnected')}};
 $('auOk').onclick=async()=>{
   const key=$('auK').value.replace(/[\s\u200b-\u200f\u2060\ufeff]/g,'')||(bb()||{}).key||'',m=$('auX'),btn=$('auOk'),no='The key works, but Bible Brain hasn’t turned on the NLT Holy Sanctuary audio for it. Ask them to add ENGNLT to your key.';
   if(!key){m.textContent='Paste your key first.';return}
@@ -1366,7 +1524,7 @@ $('auOk').onclick=async()=>{
     let ok=false,err=null; // listed is not the same as allowed: ask for one real chapter
     for(const s of sets){const b=covers(s,false)?'GEN':'MAT';try{if(((await bbGet(key,'/bibles/filesets/'+encodeURIComponent(s.id)+'/'+b+'/1')).data||[]).some(x=>x.path)){ok=true;break}}catch(e){err=e;if(!e.status)throw e}}
     if(!ok){m.textContent=err&&err.status===429?auWhy(err):no;return}
-    lsSet('bible-bb',JSON.stringify({key,sets,mark:String(d.mark||'').slice(0,600)}));memo.clear();$('auK').value='';auInfo();drawAudioSet();closeOv('au');if(R)cueAudio(R.b,R.c);toast(R?'NLT audio is on':'NLT audio is on. Open a chapter to listen');
+    lsSet('bible-bb',JSON.stringify({key,sets,mark:String(d.mark||'').slice(0,600)}));memo.clear();fmemo.clear();$('auK').value='';auInfo();drawAudioSet();closeOv('au');if(R)cueAudio(R.b,R.c);toast(R?'NLT audio is on':'NLT audio is on. Open a chapter to listen');
   }catch(e){m.textContent=e.status===401||e.status===403?'Bible Brain didn’t accept that key. Copy the whole key from their email and try again.':e.status?'Bible Brain had a problem ('+e.status+'). Try again in a minute.':'No connection. Try again when you’re online.'}
   finally{btn.disabled=false}
 };
@@ -1520,7 +1678,7 @@ async function checkUpdate(force){
     try{const r=await fetch('./',{cache:'no-cache'});if(r.ok){const m=/const BUILD='([^']+)'/.exec(await r.text());if(m&&m[1]!==BUILD)newer=m[1]}}catch(e){}
   }
   let tried='';try{tried=sessionStorage.getItem(LSP+'bible-up')||''}catch(e){}
-  if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!cBusy&&!document.body.classList.contains('sl')){try{sessionStorage.setItem(LSP+'bible-up',newer)}catch(e){return}location.reload()}
+  if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!adding&&!cBusy&&!document.body.classList.contains('sl')){try{sessionStorage.setItem(LSP+'bible-up',newer)}catch(e){return}location.reload()}
 }
 let day=dk(new Date()),artTry=0;
 function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard();drawVerse()}else if(yv()&&++artTry%4===0&&!document.hidden&&(!VD||!VD.text||!$('vdC').querySelector('img')))drawVerse();checkUpdate()}
@@ -1532,7 +1690,7 @@ addEventListener('online',()=>{if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoo
 /* ---------- start ---------- */
 if(PREVIEW||TEST)document.querySelectorAll('[data-app]').forEach(e=>e.hidden=true);
 $('ver').textContent=PREVIEW?'Preview':TEST?'Test copy of version '+BUILD:'Version '+BUILD;
-load();syncMark();applyTheme();cloudInfo();nltInfo();auInfo();vdInfo();setSize();
+load();syncMark();applyTheme();cloudInfo();nltInfo();auInfo();vdInfo();setSize();loadFiles();
 if(TEST){document.querySelector('h1').insertAdjacentHTML('beforeend','<span class="tst">TEST</span>');document.title='Test · '+document.title}
 refresh();
 const fromVotd=/[?&]votd=1/.test(location.search)&&!!yv();
