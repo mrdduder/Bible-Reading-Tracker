@@ -213,18 +213,29 @@ async function daily(e) {
   const k = await get(e, 'keys'); if (k && k.bb) try { const f = await lookAll(e, k.bb.key, k.vers); if (bbSets(f).length) await put(e, 'keys', { ...k, bb: { key: k.bb.key, ...f } }); } catch {}
 }
 
-/* temporary: checks how large a block API.Bible hands over. Shows shapes and sizes only, never keys or text; each check runs once. */
+/* temporary: compares a block cut into chapters with the same chapters fetched one by one. Reports shapes only, never keys or text; each check runs once. */
+const slim=n=>{if(typeof n.text==='string')return{text:n.text};const a=n.attrs||{},o={name:n.name};if(a.style||a.number)o.attrs={...(a.style?{style:a.style}:{}),...(a.number?{number:a.number}:{})};o.items=(n.items||[]).filter(x=>!(x.name==='note'&&/^x/.test((x.attrs||{}).style||''))).map(slim);return o};
+/* a block of chapters, cut at the chapter marks. A heading that sits just before a mark belongs to the chapter after it. */
+function cutUp(c){
+  if(typeof c==='string')c=JSON.parse(c);const out={};let l=null,up=[];
+  const lift=()=>{const u=[];while(l&&l.length){const s=((l[l.length-1].attrs||{}).style)||'';if(/^(mt|mte|is|ip|imt|cl|b)\d?$/.test(s))l.pop();else if(/^(s|ms|mr|sr|r|qa|d)\d?$/.test(s))u.unshift(l.pop());else break}return u};
+  for(const n of c){if(n.name==='chapter'){const m=/^([1-3A-Z]{3}) (\d{1,3})$/.exec((n.attrs||{}).sid||'');if(!m)throw new Error('mark');up=l?lift():up;l=out[m[1]+'.'+m[2]]=up;up=[]}else if(l)l.push(slim(n));else up.push(slim(n))}
+  return out;
+}
+
 async function probe(e, n) {
-  const T = ['GEN.1-GEN.6', 'GEN.1.1-GEN.6.22', 'GEN.1.1-GEN.8.22', 'PSA.1.1-PSA.40.17', 'GEN.1.1-GEN.17.27', 'REV.20.1-REV.22.21', 'GEN.50.1-EXO.2.25', '2JN.1.1-3JN.1.20'], was = await get(e, 'probe' + n); if (was) return json(was);
-  const k = await get(e, 'keys'); if (!k || !k.nlt) return oops(503, 'setup'); if (n === 99) return json({ nlt: k.nlt.name, vers: (k.vers || []).map(v => [v.ab, v.name, v.src || '']), rows: await e.DB.prepare('SELECT COUNT(*) c, SUM(LENGTH(body)) b FROM chapters').first(), used: await get(e, month()) });
-  if (!T[n]) return oops(404, 'n');
-  const t0 = Date.now(), r = await go(up(e, 'nlt') + '/' + encodeURIComponent(k.nlt.bible) + '/passages/' + T[n] + '?content-type=json&include-notes=true&include-titles=true&include-chapter-numbers=true&include-verse-numbers=true&include-verse-spans=false', { 'api-key': k.nlt.key }), x = await r.text();
-  let o = { id: T[n], status: r.status, bytes: x.length, ms: Date.now() - t0 };
-  try { const j = JSON.parse(x), d = j.data || {}, c = typeof d.content === 'string' ? JSON.parse(d.content) : d.content || [], sids = [], top = [], ch = [];
-    const walk = (i, a) => { if (i.name === 'verse') sids.push((i.attrs || {}).sid || '?' + (i.attrs || {}).number); if (i.name === 'chapter') ch.push(JSON.stringify(i).slice(0, 200)); for (const z of i.items || []) walk(z, a); };
-    c.forEach((i, a) => { walk(i); if (top.length < 12) top.push([i.name, i.type, (i.attrs || {}).style, Object.keys(i.attrs || {}).join(), (i.items || []).slice(0, 3).map(z => [z.name || 'text', z.type, Object.keys(z.attrs || {}).join()].join(':')).join(' ')].join('|')); });
-    o = { ...o, err: j.message || j.error, keys: Object.keys(d).join(), did: d.id, ref: d.reference, vc: d.verseCount, n: sids.length, first: sids[0], last: sids[sids.length - 1], chs: [...new Set(sids.map(z => z.split(':')[0]))].join(), ch: ch.slice(0, 3), top, tok: !!((j.meta || {}).fumsToken), cr: (d.copyright || '').length };
-  } catch (z) { o.bad = String(z).slice(0, 200); }
+  const was = await get(e, 'probe' + n); if (was) return json(was);
+  const k = await get(e, 'keys'); if (!k || !k.nlt) return oops(503, 'setup'); const B = up(e, 'nlt'), H = { 'api-key': k.nlt.key }; let o;
+  if (n === 20) { const r = await go(B + '?language=eng', H), j = await r.json(); o = { status: r.status, l: (j.data || []).map(x => [x.id, x.abbreviationLocal || x.abbreviation, x.nameLocal || x.name, String(x.description || '').slice(0, 40)]) }; }
+  else {
+    const L = (await get(e, 'probe20') || { l: [] }).l, V = [[k.nlt.bible, 'NLT'], ...L.filter(x => /new american standard|new king james/i.test(x[2]))], v = V[Math.floor((n - 30) / 4)], P = [['GEN.50-EXO.3', 'EXO.1', 'EXO.2'], ['PSA.71-PSA.74', 'PSA.72', 'PSA.73'], ['LUK.22-LUK.24', 'LUK.23', 'LUK.24'], ['2JN.1-JUD.1', '3JN.1', 'JUD.1']][(n - 30) % 4]; if (!v) return oops(404, 'n');
+    const q = c => '?content-type=json&include-notes=true&include-titles=true&include-chapter-numbers=' + c + '&include-verse-numbers=true&include-verse-spans=false';
+    const [a, ...cs] = await Promise.all([go(B + '/' + v[0] + '/passages/' + P[0] + q(true), H), ...P.slice(1).map(c => go(B + '/' + v[0] + '/chapters/' + c + q(false), H))]);
+    o = { v: v[1], name: v[2], p: P[0], st: [a.status, ...cs.map(x => x.status)] };
+    if (a.ok) { const j = await a.json(), cut = cutUp(j.data.content); o.vc = j.data.verseCount; o.got = Object.keys(cut).join(); o.cmp = [];
+      for (let i = 0; i < cs.length; i++) { if (!cs[i].ok) continue; const w = (await cs[i].json()).data.content, x = (typeof w === 'string' ? JSON.parse(w) : w).map(slim), y = cut[P[i + 1]] || [], st = z => (z.attrs || {}).style || z.name; let d = 0; while (d < x.length && d < y.length && JSON.stringify(x[d]) === JSON.stringify(y[d])) d++;
+        o.cmp.push({ c: P[i + 1], same: JSON.stringify(x) === JSON.stringify(y), n: [x.length, y.length], at: d, x: x.slice(d, d + 4).map(st), y: y.slice(d, d + 4).map(st), xs: x.slice(0, 3).map(st), xe: x.slice(-3).map(st), ye: y.slice(-3).map(st) }); } }
+  }
   await put(e, 'probe' + n, o); return json(o);
 }
 
