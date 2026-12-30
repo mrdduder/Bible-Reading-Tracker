@@ -1,0 +1,9 @@
+{
+	"name": "bible-helper",
+	"description": "Private helper for The Books of the Bible: keeps the keys, lets invited people in, sends reminders.",
+	"private": true,
+	"type": "module",
+	"cloudflare": { "bindings": { "DB": { "description": "Keeps your keys, invites, reminder times and saved chapters. Leave it as it is." } } },
+	"scripts": { "deploy": "wrangler deploy" },
+	"devDependencies": { "wrangler": "^4.177.0" }
+}
