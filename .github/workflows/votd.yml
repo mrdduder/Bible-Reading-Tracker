@@ -1,0 +1,41 @@
+name: Bible reminders
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: votd
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      VOTD: ${{ secrets.VOTD }}
+    steps:
+      - if: env.VOTD != ''
+        uses: actions/checkout@v4
+      - if: env.VOTD != ''
+        id: last
+        uses: actions/cache/restore@v4
+        with:
+          path: sent.txt
+          key: votd-none
+          restore-keys: votd-
+      - if: env.VOTD != ''
+        id: send
+        working-directory: .github/votd
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --silent web-push@3.6.7
+          SENT_DAY="$(cat ../../sent.txt 2>/dev/null || true)" SEND_NOW="${{ github.event_name == 'workflow_dispatch' }}" node send.mjs
+      - if: always() && steps.send.outputs.day != ''
+        env:
+          SENT: ${{ steps.send.outputs.day }}
+        run: echo "$SENT" > sent.txt
+      - if: always() && steps.send.outputs.day != ''
+        uses: actions/cache/save@v4
+        with:
+          path: sent.txt
+          key: votd-${{ github.run_id }}-${{ github.run_attempt }}

@@ -77,6 +77,8 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 .wkd span{display:grid;justify-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--mu)}
 .wkd i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ov)}
 .wkd .on i{background:var(--p);border-color:var(--p)}
+.wkd .on.mg i{background:repeating-linear-gradient(45deg,var(--p) 0 2px,transparent 2px 4.5px)}
+.mul{display:inline-block;margin-top:5px;padding:5px 11px;border-radius:999px;background:var(--pc);color:var(--opc);font-size:12.5px;font-weight:600}
 .wkd .td{color:var(--ink)}
 .wkd .td:not(.on) i{border-color:var(--ink)}
 .wkd .fut{opacity:.55}
@@ -85,7 +87,12 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 .trk{height:6px;border-radius:9px;background:var(--ov);overflow:hidden;margin-bottom:5px}
 .trk i{display:block;height:100%;border-radius:9px;background:var(--p);transition:width .25s}
 .pri{background:var(--p);color:var(--onp);border-radius:999px;font-weight:600}
-#bNext{flex:none;max-width:62%;height:40px;padding:0 16px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bNext{flex:none;max-width:62%;height:40px;padding:0 16px;font-size:14px;display:flex;align-items:center;gap:7px}
+#bNext.bkm{position:relative;height:52px;max-width:66%;padding:0 42px 0 14px;border-radius:11px;text-align:left}
+#bNext.bkm:active{opacity:.85}
+#bNext small{display:block;font-size:11px;font-weight:500;line-height:1.25;opacity:.72}
+.rib{position:absolute;right:13px;top:0;width:16px;height:32px;fill:#c62f36}
+#bNext span{min-width:0;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0;padding:10px 4px 6px}
 .h span{font-weight:500;letter-spacing:0;text-transform:none}
@@ -290,6 +297,44 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 .hit mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .hit:active{background:var(--sch)}
 .srm{display:block;margin:14px auto 6px;height:44px;padding:0 22px}
+#vdC{display:block;width:100%;margin-top:8px;text-align:left;background:var(--sc);border-radius:18px;padding:10px 14px 11px}
+#vdC small{display:flex;gap:6px;font-size:12px;font-weight:600;color:var(--mu)}
+#vdC small b{color:var(--ink)}
+#vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:14.5px;line-height:1.4}
+#vd{align-items:stretch;background:#26343f}
+#vd .sh{max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:linear-gradient(180deg,#5f7f95 0,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
+.vdh{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 0;background-color:#5f7f95;position:sticky;top:0}
+.vdh button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(20,30,40,.32)}
+.vdh svg{width:22px;height:22px}
+.vdh{display:flex;justify-content:space-between;align-items:center}
+.vdh .blt{width:auto;display:inline-flex;padding:0 16px 0 12px;border-radius:999px;color:#fff}
+.vdh .blt svg{width:21px;height:21px}
+.blt{display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.blt svg{width:17px;height:17px}
+#vdC .blt{margin-left:auto;color:var(--ink);font-size:13px}#vdC .blt.off{color:var(--mu)}
+#vdC small{align-items:center}
+.vsb{text-align:center;padding:6px 0 4px}
+.vsb>svg{width:44px;height:44px}
+.vsb>b{display:block;font-size:54px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.vsb p{margin:4px 0 0}
+#vsW{justify-content:center;gap:12px;margin:18px 0 20px}#vsW span{font-size:12px;gap:5px}#vsW i{width:20px;height:20px}
+.vdb{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:20px 34px 30px}
+.vdb>*{flex:none}
+.vdb small{font-size:14px;font-weight:500}
+.vdb h2{margin:4px 0 22px;font-size:20px;font-weight:700}
+.vdb p{margin:0;font:400 clamp(22px,7.2vw,31px)/1.36 ui-serif,"New York",Georgia,serif}
+.vdf{flex:none;display:flex;gap:10px;padding:10px 20px calc(18px + env(safe-area-inset-bottom))}
+.vdf button{flex:1;height:50px;border-radius:999px;font-weight:600;font-size:16px;background:rgba(255,255,255,.18)}
+.vdf button:first-child{background:#fff;color:#1b1b1f}
+.rmr{display:flex;align-items:center;gap:10px;min-height:50px;margin-bottom:6px}
+.rmr .ck{flex:1;margin:0}
+.rmr select{flex:none;font:600 16px var(--sans);color:var(--ink);background:var(--sch);border:0;border-radius:14px;padding:0 14px;height:44px;-webkit-appearance:none;appearance:none;text-align:center}
+.rmr select:disabled{opacity:.4}
+.stp{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:15.5px;line-height:1.42}
+.stp>b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:var(--opc);font-size:14px}
+.stp>div{flex:1;min-width:0}
+.stp .pri,.stp a.pri{display:inline-grid;place-items:center;height:44px;padding:0 20px;margin-top:8px;font-size:15px;text-decoration:none}
+.stp code{font:600 14px ui-monospace,Menlo,monospace;background:var(--sch);border-radius:7px;padding:2px 7px}
 #fo{padding:0 8px calc(8px + env(safe-area-inset-bottom))}
 #fo .sh{border-radius:34px;padding:0 0 30px;background:var(--sch);max-height:70dvh}
 #fo .sh-h{background:var(--sch);padding:18px 20px 16px 62px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
@@ -306,6 +351,10 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 .rd-cr button,.rd-cr a,.cp a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .rd-f{flex:none;background:var(--sf);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 .rd-f svg{fill:currentColor}
+.rd-h{gap:4px}.rd-h h2{padding:0 4px}
+#rdB svg{fill:none}#rdB.on{color:#d23b42}#rdB.on svg{fill:currentColor}
+#rdW{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:42px;margin-bottom:6px;border-radius:12px;background:var(--sc);font-size:14.5px;font-weight:600}
+#rdW svg{flex:none;width:11px;height:20px;fill:#d23b42}
 .f1{display:flex;align-items:flex-start;gap:14px}
 .f1>div{flex:1;min-width:0;padding-top:12px}
 .f1 .ib svg{width:29px;height:29px}
@@ -328,8 +377,7 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 .st b{min-width:52px;text-align:center;font-weight:600}
 .st button:disabled{opacity:.35}
 .st select{font:600 16px var(--sans);color:var(--ink);background:var(--sch);border:0;border-radius:14px;padding:0 14px;height:44px;-webkit-appearance:none;appearance:none}
-body.rdg.aud .toast{bottom:calc(142px + env(safe-area-inset-bottom))}
-body.rdg .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 .cp p{font-size:15px;line-height:1.55;margin:0 0 14px}
 .tst{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;background:var(--pc);color:var(--opc);font-size:11px;font-weight:700;letter-spacing:.06em;vertical-align:middle}
 @media print{#rd{display:none!important}}
@@ -349,9 +397,10 @@ body.rdg .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  </header>
  <main class="main" id="main">
   <section class="card" aria-label="Your reading">
-   <div class="c1"><b id="stN">0</b><p><span id="stL">days in a row</span><small id="stS"></small></p><div class="wkd" id="wkd" aria-hidden="true"></div></div>
+   <div class="c1"><b id="stN">0</b><p><span id="stL">days in a row</span><small id="stS"></small><button class="mul" id="stM" hidden></button></p><div class="wkd" id="wkd" aria-hidden="true"></div></div>
    <div class="c2"><div><div class="trk"><i id="tb"></i></div><span id="tt"></span></div><button class="pri" id="bNext"></button></div>
   </section>
+  <button id="vdC" hidden></button>
   <div id="view"></div>
  </main>
 </div>
@@ -369,9 +418,10 @@ body.rdg .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 </div></div>
 
 <div class="ov" id="rd" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="rdT">
- <div class="rd-h"><button class="ib" data-x aria-label="Close reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2><button id="rdT"></button></h2><button class="ib" id="rdQ" aria-label="Search for a book or chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg></button></div>
+ <div class="rd-h"><button class="ib" data-x aria-label="Close reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2><button id="rdT"></button></h2><button class="ib" id="rdB"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11v18l-5.5-4.6L6.5 21z"/></svg></button><button class="ib" id="rdQ" aria-label="Search for a book or chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg></button></div>
  <div class="rd-c" id="rdC" tabindex="-1"></div>
  <div class="rd-f">
+  <button id="rdW" hidden></button>
   <div class="f1" id="pl" hidden><button class="ib" id="plL" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.6L7.2 5.6 12 9.6V6.4a6.9 6.9 0 1 1-6.9 6.9H3.7A8.3 8.3 0 1 0 12 5z"/><text x="12" y="16" text-anchor="middle" font-size="7.4" font-weight="800" font-family="Inter,system-ui,sans-serif">15</text></svg></button><div><input type="range" id="plR" min="0" max="1000" value="0" aria-label="Place in the chapter"><div id="plT"><span></span><span></span></div></div><button class="ib" id="plF" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.6l4.8 4-4.8 4V6.4a6.9 6.9 0 1 0 6.9 6.9h1.4A8.3 8.3 0 1 1 12 5z"/><text x="12" y="16" text-anchor="middle" font-size="7.4" font-weight="800" font-family="Inter,system-ui,sans-serif">15</text></svg></button></div>
   <div class="f2"><button class="ib" id="rdA" aria-label="Reader settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.17 5.14L10.38 2.54L13.62 2.54L13.83 5.14L15.56 5.86L17.54 4.16L19.84 6.46L18.14 8.44L18.86 10.17L21.46 10.38L21.46 13.62L18.86 13.83L18.14 15.56L19.84 17.54L17.54 19.84L15.56 18.14L13.83 18.86L13.62 21.46L10.38 21.46L10.17 18.86L8.44 18.14L6.46 19.84L4.16 17.54L5.86 15.56L5.14 13.83L2.54 13.62L2.54 10.38L5.14 10.17L5.86 8.44L4.16 6.46L6.46 4.16L8.44 5.86zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z"/></svg></button><button class="ib" id="rdP" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.2v14H5zM19 5v14L8.6 12z"/></svg></button><button id="plB" aria-label="Play" hidden><svg class="py" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l16-10z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5h5.6v19H4zM14.4 2.5H20v19h-5.6z"/></svg></button><a class="lsn" id="rdL" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l15-9z"/></svg>Listen in Bible.is</a><button class="ib" id="rdN" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 5H19v14h-2.2zM5 5l10.4 7L5 19z"/></svg></button><button id="plS" aria-label="Audio speed" hidden></button></div>
  </div>
@@ -408,10 +458,13 @@ body.rdg .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  <button class="mb" id="bNl"></button>
  <button class="mb" id="bAu"></button>
  <button class="mb" id="bRs">Player settings<small>Font size, red letters, footnotes, speed and more.</small></button>
- <div class="lb">Daily reminder</div>
- <label class="ck"><input type="checkbox" id="cRem"> Remind me to read every day</label>
- <div id="remB"><div class="rem"><select id="rTime" aria-label="Reminder time"></select><a class="pri" id="rAdd">Add to my iPhone</a></div></div>
- <p class="hint" id="rI"></p>
+ <div class="lb">Verse of the day</div>
+ <button class="mb" id="bYv"></button>
+ <div class="lb">Reminders</div>
+ <div class="rmr"><label class="ck"><input type="checkbox" id="cVn"> Verse of the day</label><select id="vTime" aria-label="Verse of the day time"></select></div>
+ <div class="rmr"><label class="ck"><input type="checkbox" id="cRn"> Read my Bible</label><select id="rTime" aria-label="Reading reminder time"></select></div>
+ <button class="mb" id="bVn" hidden></button>
+ <p class="hint" id="vnI" hidden></p>
  <div class="lb" id="mnA">Appearance</div>
  <label class="ck"><input type="checkbox" id="cAuto"> Switch light / dark automatically (matches my iPhone)</label>
  <div class="seg" id="thm"><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
@@ -453,6 +506,36 @@ body.rdg .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  <div class="acts"><button id="auOff">Disconnect</button><button class="pri" id="auOk">Connect</button></div>
 </div></div>
 
+<div class="ov" id="yv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse of the day">
+ <div class="sh-h"><h2>Verse of the day</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <p class="hint">Uses YouVersion’s own daily verse, shown in your NLT. Copy your App Key from the <a href="https://platform.youversion.com" target="_blank" rel="noopener" style="color:var(--ink)">YouVersion Platform</a> and paste it here. It is saved only on this phone.</p>
+ <label class="fld">YouVersion App Key<input id="yvK" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+ <p class="hint" id="yvM" role="status"></p>
+ <div class="acts"><button id="yvOff">Turn off</button><button class="pri" id="yvOk">Connect</button></div>
+</div></div>
+<div class="ov" id="vn" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Reminder setup">
+ <div class="sh-h"><h2>Reminder setup</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <p class="hint">Your GitHub sends the reminders, so it needs a private code from this phone. One code covers both. You only do this again if you change them.</p>
+ <div class="stp"><b>1</b><div>Copy the code.<br><button class="pri" id="vnC">Copy code</button></div></div>
+ <div class="stp"><b>2</b><div>Open the GitHub page. In <b>Name</b> type <code>VOTD</code>. Press and hold in <b>Secret</b> and paste.<br><a class="pri" href="https://github.com/mrdduder/Bible-Reading-Tracker/settings/secrets/actions/new" target="_blank" rel="noopener">Open GitHub</a></div></div>
+ <div class="stp"><b>3</b><div>Tap the green <b>Add secret</b> button. That’s it.</div></div>
+ <p class="hint">Done this before? Skip step 2 and open the <a href="https://github.com/mrdduder/Bible-Reading-Tracker/settings/secrets/actions/VOTD" target="_blank" rel="noopener" style="color:var(--ink)">saved secret</a> instead, paste the new code and save. Don’t share the code with anyone.</p>
+</div></div>
+<div class="ov" id="vd" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse of the day">
+ <div class="vdh"><button data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="blt" data-bolt id="vdB"></button></div>
+ <div class="vdb"><small>Verse of the Day</small><h2 id="vdR"></h2><p id="vdT"></p></div>
+ <div class="vdf"><button id="vdO">Read the chapter</button><button id="vdS">Share</button></div>
+</div></div>
+
+<div class="ov" id="vs" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse streak">
+ <div class="sh-h"><h2>Verse streak</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="vsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L5.5 13.5h5l-1.5 8 9-11.5h-5.5z"/></svg><b id="vsN"></b><p id="vsL" style="font-weight:600"></p><p class="hint" id="vsB" style="margin-top:8px"></p><div class="wkd" id="vsW"></div></div>
+ <button class="mb" id="vsG" hidden></button>
+ <p class="hint" id="vsM" style="text-align:center"></p>
+ <label class="fld">Carry over a streak from another app<input id="vsQ" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Days in a row, counting today"></label>
+ <div class="acts"><button class="pri" id="vsOk">Save</button></div>
+</div></div>
+
 <div class="ov" id="cl" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud backup">
  <div class="sh-h"><h2>Cloud backup</h2><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint">A few seconds after every change, your check marks and streak are copied to a private folder on your GitHub.</p>
@@ -467,7 +550,7 @@ body.rdg .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <script>
 'use strict';
-const BUILD='1.5.0';
+const BUILD='1.6.0';
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -545,13 +628,18 @@ const TOTAL=BOOKS.reduce((a,b)=>a+b.c,0),byId=Object.fromEntries(BOOKS.map(b=>[b
 
 /* ---------- saved data: every tap is written to the phone right away ---------- */
 const KEY='bible-v1';
-const blank=()=>({v:1,read:{},days:{},last:null});
+const blank=()=>({v:1,read:{},days:{},last:null,vd:{days:{},base:null},mul:{v:[],r:[]},bm:null});
 /* accepts anything, keeps only real books, chapters and dates */
 function tidy(j){
   const o=blank();if(!j||typeof j!=='object')return o;
   for(const b of BOOKS){const r=j.read&&j.read[b.id];if(r&&typeof r==='object')for(let c=1;c<=b.c;c++)if(r[c])(o.read[b.id]=o.read[b.id]||{})[c]=+r[c]||1}
   if(j.days&&typeof j.days==='object')for(const k in j.days)if(/^\d{4}-\d\d-\d\d$/.test(k)&&+j.days[k]>0)o.days[k]=+j.days[k];
   if(Array.isArray(j.last)&&byId[j.last[0]])o.last=[j.last[0],Math.max(1,Math.min(byId[j.last[0]].c,+j.last[1]||1))];
+  const w=j.vd,isDay=x=>/^\d{4}-\d\d-\d\d$/.test(x);
+  if(w&&typeof w==='object'){if(w.days&&typeof w.days==='object')for(const k in w.days)if(isDay(k)&&w.days[k])o.vd.days[k]=1;if(w.base&&isDay(w.base.d)&&+w.base.n>0)o.vd.base={d:w.base.d,n:Math.min(99999,Math.floor(+w.base.n))}}
+  if(j.mul&&typeof j.mul==='object')for(const k of['v','r'])if(Array.isArray(j.mul[k]))o.mul[k]=j.mul[k].filter(x=>Array.isArray(x)&&isDay(x[0])&&isDay(x[1])).slice(-60).map(x=>[x[0],x[1]]);
+  const bk=x=>x&&byId[x.b]&&+x.c>=1&&+x.c<=byId[x.b].c?{b:x.b,c:+x.c,v:Math.max(0,Math.min(200,Math.floor(+x.v||0))),r:x.r?1:0}:null;
+  o.bm=bk(j.bm);if(o.bm&&j.bm.p){const p=bk(j.bm.p);if(p)o.bm.p=p}
   return o;
 }
 let S=blank();
@@ -560,6 +648,7 @@ function load(){
   try{S=tidy(JSON.parse(raw))}catch(e){lsSet('bible-damaged',raw);S=blank()}
 }
 function save(){
+  syncMark();
   if(!lsSet(KEY,JSON.stringify(S)))toast('This phone wouldn’t save that. Free up some storage and try again.');
   cloudSoon();
 }
@@ -608,7 +697,31 @@ function nextUp(){
   return null;
 }
 
+/* ---------- bookmark ----------
+   There is one, and it stays where it is. It moves only when you read on from it, check off the chapter it is in,
+   or set it yourself with the ribbon. Opening anything else (search, verse of the day, another book) is just looking. */
+function nextFrom(b,c){
+  for(let k=0;k<=BOOKS.length;k++){const x=BOOKS[(b.i+k)%BOOKS.length];for(let n=k?1:c+1;n<=x.c;n++)if(!has(x,n))return{b:x,c:n}}
+  return null;
+}
+function syncMark(){ // after check marks change
+  let m=S.bm;
+  if(!m){if(S.last){const u=nextUp();if(u)S.bm={b:u.b.id,c:u.c,v:0,r:0}}return}
+  if(m.p&&!m.p.r&&!has(byId[m.p.b],m.p.c)){S.bm={...m.p};return} // the check mark was undone: back to where it was
+  if(!has(byId[m.b],m.c)){m.r=0;return}
+  if(m.r)return; // already read when the bookmark went in: you are reading it again
+  const u=nextFrom(byId[m.b],m.c);if(u)S.bm={b:u.b.id,c:u.c,v:0,r:0,p:{b:m.b,c:m.c,v:m.v,r:0}};
+}
+function setMark(b,c,v){
+  const m=S.bm;if(m&&m.b===b.id&&m.c===c){if(m.v===v&&!m.p)return;m.v=v;if(v)delete m.p}else S.bm={b:b.id,c,v,r:has(b,c)?1:0};
+  lsSet(KEY,JSON.stringify(S));
+}
+function place(){const m=S.bm;if(total()===TOTAL&&!(m&&m.r))return null;return m?{b:byId[m.b],c:m.c,v:m.v>1?m.v:0,mark:true}:nextUp()}
+const placeName=p=>(p.b.id==='PSA'?'Psalm':p.b.n)+' '+p.c+(p.v?':'+p.v:'');
+function goPlace(){const u=place();if(!u)return;nlt()?openReader(u.b,u.c,0,0,{at:u.v||0}):openBook(u.b.i,u.c)}
+
 /* ---------- drawing ---------- */
+const RIB='<svg class="rib" viewBox="0 0 17 34" aria-hidden="true"><path d="M0 0h17v34l-8.5-8L0 34z"/></svg>';
 const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg>';
 let view=['grid','wheel','list'].includes(lsGet('bible-view',''))?lsGet('bible-view',''):'grid';
 let wheelI=Math.max(0,Math.min(65,+lsGet('bible-wheel','0')||0));
@@ -622,12 +735,13 @@ function drawCard(){
   const s=streak(),n=total(),t=new Date();
   $('stN').textContent=s.n;$('stL').textContent=s.n===1?'day in a row':'days in a row';
   $('stS').textContent=s.today?'Read today'+(s.best>s.n?' · best '+s.best:''):s.n?'Read today to keep it going':'Check off a chapter to start';
-  $('stI').textContent='A day counts when you check off at least one chapter. Longest so far: '+s.best+(s.best===1?' day.':' days.');
+  $('stI').textContent='A day counts when you check off at least one chapter. Longest so far: '+s.best+(s.best===1?' day.':' days.')+(usedMul('r')?' This month’s mulligan is used.':' You have 1 mulligan this month, in case you miss a day.');
+  const mr=mulligan('r');$('stM').hidden=!mr;$('stS').hidden=!!mr;if(mr)$('stM').textContent='Save '+mr.keep.toLocaleString('en-US')+'-day streak';
   const sun=addD(t,-t.getDay());
-  $('wkd').innerHTML='SMTWTFS'.split('').map((l,i)=>{const d=addD(sun,i);return`<span class="${S.days[dk(d)]?'on ':''}${i===t.getDay()?'td':i>t.getDay()?'fut':''}">${l}<i></i></span>`}).join('');
+  $('wkd').innerHTML='SMTWTFS'.split('').map((l,i)=>{const d=addD(sun,i);return`<span class="${S.days[dk(d)]?'on ':''}${isMul('r',dk(d))?'mg ':''}${i===t.getDay()?'td':i>t.getDay()?'fut':''}">${l}<i></i></span>`}).join('');
   $('tb').style.width=(n?Math.max(1.5,n/TOTAL*100):0)+'%';
   $('tt').textContent=n.toLocaleString('en-US')+' of '+TOTAL.toLocaleString('en-US')+' chapters';
-  const u=nextUp();$('bNext').textContent=u?(n?'Next: ':'Start: ')+u.b.n+' '+u.c:'All 66 books read';$('bNext').disabled=!u;
+  const u=place(),bn=$('bNext');bn.classList.toggle('bkm',!!(u&&u.mark));bn.innerHTML=!u?'<span>All 66 books read</span>':u.mark?'<span><small>Bookmark</small>'+esc(placeName(u))+'</span>'+RIB:'<span>Start: '+esc(placeName(u))+'</span>';bn.disabled=!u;bn.setAttribute('aria-label',u?(u.mark?'Bookmark. Continue at ':'Start at ')+placeName(u):'All 66 books read');
 }
 const tile=(b,here)=>{const f=cnt(b)===b.c,k=picked.has(b.i);return`<button class="t${f?' full':cnt(b)?' part':''}${k?' pk':''}${here===true?' here':''}" data-b="${b.i}" style="--w:${pct(b)}%" aria-label="${b.n}, ${say(b)}"${picking?` aria-pressed="${k}"`:''}><span>${b.s}</span></button>`};
 const row=b=>{ // the circle marks the whole book, the name opens its chapters
@@ -681,7 +795,7 @@ function drawBook(){
   $('bkC').innerHTML=choosing?section(false,'tiles',pick)+section(true,'tiles',pick):chapters(b);
 }
 function showBook(i){openI=i;choosing=false;drawBook();$('bk').firstElementChild.scrollTop=0}
-function refresh(){drawCard();drawView();if(!$('bk').hidden)drawBook()}
+function refresh(){drawCard();drawBolt();drawView();if(!$('bk').hidden)drawBook()}
 function flash(root,c){const el=c&&root.querySelector(`[data-ch="${c}"]`);if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('fl')}
 function openBook(i,c){
   if(view==='wheel'){wheelTo(i,false);drawWheel();if(c)flash($('whC'),c);else $('main').scrollTop=0;return}
@@ -691,7 +805,7 @@ function openBook(i,c){
 /* ---------- sheets, questions, messages ---------- */
 let dragged=false;
 function openOv(id){$(id).hidden=false}
-function closeOv(id){$(id).hidden=true;if(id==='rd')leaveReader();if(id==='bk'){openI=-1;choosing=false;lsSet('bible-open','')}const q=$(id).querySelector('.sh');if(q)q.style.animation='';const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
+function closeOv(id){if(id==='rd')leaveReader();$(id).hidden=true;if(id==='bk'){openI=-1;choosing=false;lsSet('bible-open','')}const q=$(id).querySelector('.sh');if(q)q.style.animation='';const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
 document.querySelectorAll('.ov').forEach(o=>{
   if(o.id==='ask')return;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))closeOv(o.id)});
@@ -797,7 +911,7 @@ $('sbU').onclick=()=>{const l=BOOKS.filter(b=>picked.has(b.i));picking=false;pic
 const step=n=>{const i=openI+n;if(i>=0&&i<=65)showBook(i)};
 $('bkT').onclick=()=>{if(dragged)return;choosing=!choosing;drawBook();$('bk').firstElementChild.scrollTop=0};
 $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);
-$('bNext').onclick=()=>{const u=nextUp();if(u)nlt()?openReader(u.b,u.c):openBook(u.b.i,u.c)};
+$('bNext').onclick=goPlace;
 document.querySelector('h1').onclick=()=>$('main').scrollTo({top:0,behavior:'smooth'});
 
 /* ---------- search: "gen", "1 cor", "first john", "psalm 23", and close misspellings ---------- */
@@ -859,27 +973,15 @@ $('thm').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)
 $('cAuto').addEventListener('change',e=>{lsSet('bible-theme',e.target.checked?'auto':document.documentElement.dataset.theme);applyTheme()});
 $('sty').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){lsSet('bible-style',b.dataset.s);applyTheme()}});
 $('cCol').addEventListener('input',e=>{lsSet('bible-custom',e.target.value);lsSet('bible-style','custom');applyTheme()});
-$('bMenu').onclick=()=>{drawCard();cloudInfo();drawRem();nltInfo();auInfo();openOv('mn');$('mn').firstElementChild.scrollTop=0};
+$('bMenu').onclick=()=>{drawCard();cloudInfo();nltInfo();auInfo();vdInfo();openOv('mn');$('mn').firstElementChild.scrollTop=0};
 $('bReset').onclick=async()=>{
   const n=total();if(!n){toast('Nothing is checked yet');return}
   if(!await ask('Uncheck every chapter?','All '+n.toLocaleString('en-US')+' check marks are cleared so you can start again. Your streak stays.','Uncheck all'))return;
   const snap=JSON.stringify(S);S.read={};S.last=null;save();closeOv('mn');refresh();toast('Ready for a fresh start',()=>{S=tidy(JSON.parse(snap));save();refresh()});
 };
 
-/* ---------- daily reminder: a repeating alert in the iPhone's own Calendar (a Home Screen app can't ring by itself) ---------- */
 const clock=t=>{const h=+t.slice(0,2);return(h%12||12)+':'+t.slice(2)+(h<12?' AM':' PM')};
-$('rTime').innerHTML=Array.from({length:48},(_,i)=>{const t=p2(i>>1)+(i%2?'30':'00');return`<option value="${t}">${clock(t)}</option>`}).join('');
-function drawRem(){
-  const on=lsGet('bible-rem','')==='1',t=lsGet('bible-rem-t','0700'),set=lsGet('bible-rem-set','');
-  $('cRem').checked=on;$('remB').hidden=!on;$('rTime').value=t;
-  if(!PREVIEW)$('rAdd').href=(TEST?'../':'')+'remind/'+t+'.ics';
-  $('rI').textContent=on?(PREVIEW?'The button works once the app is on your Home Screen.':set&&set!==t?'If you already added '+clock(set)+', delete that “Read the Bible” in Calendar after you add the new time.':'Pick a time, tap the button, then tap Add. Your iPhone’s Calendar alerts you at that time every day.')
-    :set?'To stop the alerts, open Calendar, tap “Read the Bible” and delete all future events.':'';
-  $('rI').hidden=!$('rI').textContent;
-}
-$('cRem').addEventListener('change',e=>{lsSet('bible-rem',e.target.checked?'1':'0');drawRem()});
-$('rTime').addEventListener('change',e=>{lsSet('bible-rem-t',e.target.value);drawRem()});
-$('rAdd').addEventListener('click',e=>{if(PREVIEW){e.preventDefault();toast('This works once the app is on your Home Screen');return}lsSet('bible-rem-set',$('rTime').value)});
+$('rTime').innerHTML=$('vTime').innerHTML=Array.from({length:48},(_,i)=>{const t=p2(i>>1)+(i%2?'30':'00');return`<option value="${t}">${clock(t)}</option>`}).join('');
 
 /* ---------- backup file ---------- */
 const pack=()=>({app:'bible-books',version:1,saved:new Date().toISOString(),data:S});
@@ -1015,17 +1117,17 @@ function drawReader(){
   $('rdT').textContent=n+' '+c;$('rdT').setAttribute('aria-label',n+' '+c+', choose another chapter');
   if(mk){mk.classList.toggle('on',on);mk.lastElementChild.textContent=on?'Read':'Mark '+n+' '+c+' read';mk.setAttribute('aria-pressed',on)}
   $('rdL').href='https://live.bible.is/bible/ENGNLT/'+b.id+'/'+c;
-  $('rdP').disabled=!chAt(b,c,-1);$('rdN').disabled=!chAt(b,c,1);
+  drawMark();$('rdP').disabled=!chAt(b,c,-1);$('rdN').disabled=!chAt(b,c,1);
 }
-async function openReader(b,c,top,verse){
+async function openReader(b,c,top,verse,o={}){
   pickV=-1;
-  const me=++rdTurn,box=$('rdC');R={b,c};$('rd').hidden=false;document.body.classList.add('rdg');drawReader();stayOn();cueAudio(b,c);
-  lsSet('bible-at',JSON.stringify([b.id,c,top||0]));box.innerHTML='<p class="rd-n">Loading…</p>';box.scrollTop=0;
+  const me=++rdTurn,box=$('rdC');{const p=place();R={b,c,look:o.look||!!verse,ready:false,end:false,follow:false};R.follow=!R.look&&(!!o.follow||!!(p&&p.b===b&&p.c===c));if(R.follow&&!(S.bm&&S.bm.b===b.id&&S.bm.c===c))setMark(b,c,0)}$('rd').hidden=false;document.body.classList.add('rdg');drawReader();stayOn();cueAudio(b,c);
+  lsSet('bible-at',JSON.stringify([b.id,c,top||0,R.look?1:0]));box.innerHTML='<p class="rd-n">Loading…</p>';box.scrollTop=0;
   try{
     const d=await getChapter(b,c);if(me!==rdTurn)return;
     $('cpT').textContent=d.copyright;
     box.innerHTML=`${scripture(d.content,b.id+'.'+c)}<button class="pri" id="rdM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg><span></span></button><div class="rd-cr">New Living Translation (NLT)<br><button data-cp>Copyright</button> &nbsp;·&nbsp; <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a>${bb()?' &nbsp;·&nbsp; <a href="https://www.faithcomesbyhearing.com" target="_blank" rel="noopener">Audio: Faith Comes By Hearing</a>':''}</div>`;drawReader();
-    box.scrollTop=top||0;report(d.tok);mapVerses();if(verse)showVerse(verse);
+    box.scrollTop=top||0;report(d.tok);mapVerses();if(verse)showVerse(verse);else if(o.at>1)toVerse(o.at);R.ready=true;keepPlace();
   }catch(e){if(me!==rdTurn)return;box.innerHTML=`<p class="rd-n">${esc(nltWhy(e))}<button class="pri" data-again>Try again</button></p>`}
 }
 /* tap a verse: the bar moves there, and the audio reads on from it (or starts there when you press Play) */
@@ -1035,8 +1137,29 @@ function pickVerse(v){
   const x=A.tm.find(o=>o.v===v)||[...A.tm].reverse().find(o=>o.v<v);pickV=-1;
   au.currentTime=v&&x?Math.min(x.t+.02,len()-.5):0;lastT=au.currentTime;handsOff=0;savePos();drawPlayer();
 }
+const toVerse=v=>{const el=(verses.get(v)||[])[0],box=$('rdC');if(el)box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-8};
+function topVerse(){const y=$('rdC').getBoundingClientRect().top+4;for(const[k,l]of verses)if(k>0&&l[l.length-1].getBoundingClientRect().bottom>y)return k;return 0}
+function keepPlace(){
+  if(!R||!R.ready)return;const box=$('rdC').getBoundingClientRect(),l=[...$('rdC').querySelectorAll('.vb')].pop();if(!box.height)return;
+  if(l&&l.getBoundingClientRect().bottom<box.bottom+24)R.end=true; // the last words came into view: you got through it
+  if(!R.follow||!(S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c))return;
+  setMark(R.b,R.c,A&&!au.paused&&nowV>0?nowV:topVerse());
+}
+function drawMark(){
+  if(!R)return;const p=place(),on=R.follow;$('rdB').classList.toggle('on',on);$('rdB').setAttribute('aria-label',on?'Your bookmark is in this chapter':'Move your bookmark here');$('rdB').setAttribute('aria-pressed',on);
+  const w=!on&&p&&p.mark&&!(p.b===R.b&&p.c===R.c&&!R.look);$('rdW').hidden=!w;if(w)$('rdW').innerHTML='<svg viewBox="0 0 17 34" aria-hidden="true"><path d="M0 0h17v34l-8.5-8L0 34z"/></svg>Back to '+esc(placeName(p));
+}
+/* checked off in the reader: if the bookmark was here, it has gone on to the next chapter */
+function finished(){if(!R)return;const m=S.bm;R.fin=has(R.b,R.c);if(!R.fin&&m&&m.b===R.b.id&&m.c===R.c&&!R.look)R.follow=true;keepPlace();drawMark()}
+$('rdB').onclick=()=>{
+  if(!R||!R.ready)return;if(R.follow&&S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c&&!(nowV>0&&au.paused)){toast('Your bookmark is here, and follows as you read');return}
+  const old=S.bm?JSON.stringify(S.bm):'null',v=nowV>0?nowV:topVerse();S.bm=null;setMark(R.b,R.c,v);R.look=false;R.follow=true;cloudSoon();drawMark();drawCard();
+  toast('Bookmark set at '+placeName({b:R.b,c:R.c,v:v>1?v:0}),()=>{S.bm=JSON.parse(old);save();if(R){R.follow=!!(S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c);drawMark()}drawCard()});
+};
+$('rdW').onclick=goPlace;
+new ResizeObserver(()=>{const h=document.querySelector('.rd-f').offsetHeight;if(h)document.documentElement.style.setProperty('--fh',h+'px')}).observe(document.querySelector('.rd-f'));
 function showVerse(v){const el=(verses.get(v)||[])[0],box=$('rdC');if(!el)return;box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight*.25;pickVerse(v)}
-function leaveReader(){stopAudio();R=null;rdTurn++;clearTimeout(rdT0);document.body.classList.remove('rdg');lsSet('bible-at','');$('rdC').innerHTML='';stayOn()}
+function leaveReader(){keepPlace();cloudSoon();stopAudio();R=null;rdTurn++;clearTimeout(rdT0);document.body.classList.remove('rdg');lsSet('bible-at','');$('rdC').innerHTML='';stayOn();drawCard()}
 async function stayOn(){
   const want=!!R&&lsGet('bible-awake','1')==='1'&&!document.hidden;
   try{if(want&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null});if(!R)stayOn()}else if(!want&&wake){const w=wake;wake=null;await w.release()}}catch(e){wake=null}
@@ -1052,16 +1175,16 @@ $('rdJ').addEventListener('change',e=>{lsSet('bible-red',e.target.checked?'1':'0
 $('rdF').addEventListener('change',e=>{lsSet('bible-nofn',e.target.checked?'1':'0');setNotes()});
 $('rdZ').addEventListener('input',e=>{lsSet('bible-fs',e.target.value);fill(e.target);setSize()});
 $('rdK').addEventListener('change',e=>{lsSet('bible-awake',e.target.checked?'1':'0');stayOn()});
-const turn=n=>{const x=R&&chAt(R.b,R.c,n);if(!x)return;if(n>0)markHeard(.9);openReader(x[0],x[1])}; // moving on during the last few words still counts
+const turn=n=>{const x=R&&chAt(R.b,R.c,n);if(!x)return;keepPlace();if(n>0)markHeard(.9);openReader(x[0],x[1],0,0,{follow:n>0&&R.follow&&(R.end||R.fin)})}; // moving on during the last few words still counts
 $('rdP').onclick=()=>turn(-1);$('rdN').onclick=()=>turn(1);
 $('rdT').onclick=()=>{const b=R.b;closeOv('rd');if(picking)setPicking(false);openBook(b.i)};
-$('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{if(R&&$('rdC').querySelector('.vb'))lsSet('bible-at',JSON.stringify([R.b.id,R.c,Math.round($('rdC').scrollTop)]))},250)},{passive:true});
+$('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{if(R&&$('rdC').querySelector('.vb')){lsSet('bible-at',JSON.stringify([R.b.id,R.c,Math.round($('rdC').scrollTop),R.look?1:0]));keepPlace()}},250)},{passive:true});
 /* swipe sideways to change chapter; not from the very edge (that is the iPhone's own back swipe) */
 (()=>{let s=null;const c=$('rdC');
   c.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true});
   c.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y,q=e.timeStamp-s.t;s=null;if(q<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)turn(dx<0?1:-1)},{passive:true});
   c.addEventListener('touchcancel',()=>{s=null})})();
-$('rdC').addEventListener('click',e=>{const f=e.target.closest('[data-fn]');if(f&&R){const k=notes[+f.dataset.fn];if(!k)return;$('foH').textContent=(R.b.id==='PSA'?'Psalm':R.b.n)+' '+R.c+':'+k.v;$('foT').innerHTML=k.h;openOv('fo')}else if(R&&!e.target.closest('button,a')&&e.target.closest('.vb')){const m=/\.(\d+)[^.]*$/.exec((e.target.closest('.vb').dataset.v||'').split('-')[0]);if(m)pickVerse(+m[1])}else if(e.target.closest('#rdM')&&R){tapCh(R.b,R.c);drawReader()}else if(e.target.closest('[data-cp]'))openOv('cp');else if(e.target.closest('[data-again]')&&R)openReader(R.b,R.c)});
+$('rdC').addEventListener('click',e=>{const f=e.target.closest('[data-fn]');if(f&&R){const k=notes[+f.dataset.fn];if(!k)return;$('foH').textContent=(R.b.id==='PSA'?'Psalm':R.b.n)+' '+R.c+':'+k.v;$('foT').innerHTML=k.h;openOv('fo')}else if(R&&!e.target.closest('button,a')&&e.target.closest('.vb')){const m=/\.(\d+)[^.]*$/.exec((e.target.closest('.vb').dataset.v||'').split('-')[0]);if(m)pickVerse(+m[1])}else if(e.target.closest('#rdM')&&R){tapCh(R.b,R.c);finished();drawReader()}else if(e.target.closest('[data-cp]'))openOv('cp');else if(e.target.closest('[data-again]')&&R)openReader(R.b,R.c)});
 function nltInfo(){const k=nlt();$('bNl').hidden=PREVIEW;$('bNl').innerHTML=k?'New Living Translation is on<small>Tap to change the key or disconnect.</small>':'Connect the New Living Translation<small>Read chapters right here with your free API.Bible key.</small>'}
 function openNlt(){const k=nlt();$('nlK').value='';$('nlK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('nlM').textContent='';$('nlOff').hidden=!k;$('mn').hidden=true;openOv('nl')}
 $('bNl').onclick=openNlt;
@@ -1077,7 +1200,7 @@ $('nlOk').onclick=async()=>{
     if(!l.length){m.textContent='The key works, but the New Living Translation isn’t on it yet. In your API.Bible dashboard, open Plan and add it.';return}
     let err=null;
     for(const x of l){try{const j=await nltGet(key,chPath(x.id,'GEN.1'));if(!j.data||!j.data.content)continue;
-      lsSet('bible-nlt',JSON.stringify({key,bible:x.id,name:x.name||'New Living Translation'}));$('nlK').value='';closeOv('nl');refresh();toast('NLT is on');return}catch(e){err=e;if(!e.status||e.status===429)break}}
+      lsSet('bible-nlt',JSON.stringify({key,bible:x.id,name:x.name||'New Living Translation'}));$('nlK').value='';closeOv('nl');refresh();drawVerse();toast('NLT is on');return}catch(e){err=e;if(!e.status||e.status===429)break}}
     throw err||new Error('empty');
   }catch(e){m.textContent=e.status===401||e.status===403?'API.Bible didn’t accept that key. Copy the whole key again with the copy button next to it. A brand new key can also take a few minutes.':e.message==='empty'?'API.Bible sent back an empty chapter. Try again in a minute.':nltWhy(e)}
   finally{btn.disabled=false}
@@ -1159,17 +1282,17 @@ let posT=0;
 const savePos=()=>lsSet('bible-pos',JSON.stringify([A.b.id,A.c,Math.floor(au.currentTime),[...A.got].join(',')]));
 const heard=()=>A?A.got.size/100:0;
 /* Only the chapter that was heard is marked. A book fills in when all of its chapters are. */
-function markHeard(min){if(!A||!R||!auOpt('mark')||has(A.b,A.c)||heard()<min)return;tapCh(A.b,A.c);drawReader()}
+function markHeard(min){if(!A||!R||!auOpt('mark')||has(A.b,A.c)||heard()<min)return;tapCh(A.b,A.c);finished();drawReader()}
 au.addEventListener('timeupdate',()=>{
   if(!A||!R)return;const t=au.currentTime,dt=t-lastT,d=len();if(d&&dt>0&&dt<3)for(let i=Math.floor(lastT/d*100);i<=Math.min(99,Math.floor(t/d*100));i++)A.got.add(i);lastT=t;
-  if(!au.paused&&Date.now()-posT>3000){posT=Date.now();savePos()}
+  if(!au.paused&&Date.now()-posT>3000){posT=Date.now();savePos();keepPlace()}
   if(sleepAt&&Date.now()>=sleepAt){setSleep('0');A.want=false;au.pause()}
   follow(t);drawPlayer();
 });
 au.addEventListener('ended',()=>{
-  if(!A||!R)return;const{b,c}=A;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
+  if(!A||!R)return;const{b,c}=A,fl=R.follow;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
   const n=chAt(b,c,1);
-  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n){A.want=true;openReader(n[0],n[1]);return}
+  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n){A.want=true;openReader(n[0],n[1],0,0,{follow:fl});return}
   drawPlayer();
 });
 $('plR').addEventListener('input',()=>{seeking=true;drawPlayer()});
@@ -1232,6 +1355,123 @@ $('auOk').onclick=async()=>{
   finally{btn.disabled=false}
 };
 
+/* ---------- verse of the day: YouVersion says which verse, API.Bible gives its NLT text ---------- */
+const YV='https://api.youversion.com/v1/verse-of-the-days';
+const yv=()=>{if(PREVIEW||!nlt())return'';return lsGet('bible-yv','')};
+const dayNo=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/DAY);
+const pass=p=>{const m=/^([1-3A-Z]{3})\.(\d+)\.(\d+)(?:-(?:[1-3A-Z]{3}\.(\d+)\.)?(\d+))?/.exec(p||'');if(!m||!byId[m[1]])return null;const b=byId[m[1]],c=+m[2],v=+m[3],w=m[5]&&(!m[4]||+m[4]===c)?Math.max(v,+m[5]):v;return c>=1&&c<=b.c?{b,c,v,w,ref:(b.id==='PSA'?'Psalm':b.n)+' '+c+':'+v+(w>v?'-'+w:'')}:null};
+async function yvGet(key){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),15000);
+  try{const r=await fetch(YV,{headers:{'X-YVP-App-Key':key,Accept:'application/json'},signal:a.signal});if(!r.ok)throw bad(r);const o={};for(const x of(await r.json()).data||[])if(x&&pass(x.passage_id))o[+x.day]=x.passage_id;return o}finally{clearTimeout(t)}
+}
+async function verseToday(){
+  const key=yv();if(!key)return null;const n=new Date(),y=n.getFullYear();let c=null;try{c=JSON.parse(lsGet('bible-votd','null'))}catch(e){}
+  if(!c||c.y!==y||Date.now()-c.at>DAY)try{const d=await yvGet(key);if(Object.keys(d).length){c={y,at:Date.now(),d};lsSet('bible-votd',JSON.stringify(c))}}catch(e){if(!c||c.y!==y)throw e}
+  return c?pass(c.d[dayNo(n)]):null;
+}
+async function verseText(p){
+  const d=await getChapter(p.b,p.c),keep=notes,box=document.createElement('div');box.innerHTML=scripture(d.content,p.b.id+'.'+p.c);notes=keep;report(d.tok);
+  let o='';box.querySelectorAll('[data-v]').forEach(el=>{const m=/\.(\d+)[a-z]?(?:-(\d+))?$/.exec(el.dataset.v);if(!m||+m[1]===0||el.classList.contains('hd')||+m[1]>p.w||+(m[2]||m[1])<p.v)return;el.querySelectorAll('sup,.fn').forEach(x=>x.remove());o+=' '+el.textContent});
+  return o.replace(/\s+/g,' ').trim();
+}
+/* the bolt: days in a row you opened the day's verse. A number carried over from elsewhere counts from the day it was entered. */
+const BOLT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L5.5 13.5h5l-1.5 8 9-11.5h-5.5z"/></svg>';
+const verseRun=d=>{let n=0;for(;;){const k=dk(d);if(!S.vd.days[k])return n;if(S.vd.base&&S.vd.base.d===k)return n+S.vd.base.n;n++;d=addD(d,-1)}};
+/* Mulligan: fills in one missed day so a streak survives. One a month for each streak, only for a single missed day in the last week. */
+const daysOf=k=>k==='v'?S.vd.days:S.days,usedMul=k=>S.mul[k].some(x=>x[1].slice(0,7)===dk(new Date()).slice(0,7));
+function mulligan(k){
+  const d=daysOf(k),t=addD(new Date(),0),has=i=>!!d[dk(addD(t,-i))];let i=1;while(i<=7&&has(i))i++;
+  if(i>7||!has(i+1)||usedMul(k))return null;let keep=0;
+  if(k==='v')keep=verseRun(addD(t,-i-1));else for(let j=i+1;has(j);j++)keep++;
+  return keep>1?{day:addD(t,-i),keep,yest:i===1}:null; // nothing worth saving after a single day
+}
+async function useMulligan(k){
+  const m=mulligan(k);if(!m)return false;const w=m.yest?'yesterday':m.day.toLocaleDateString('en-US',{weekday:'long'});
+  if(!await ask('Use your mulligan?','You missed '+w+'. This fills it in and keeps your '+m.keep.toLocaleString('en-US')+'-day '+(k==='v'?'verse':'reading')+' streak going. You get one a month.','Use mulligan'))return false;
+  daysOf(k)[dk(m.day)]=1;S.mul[k].push([dk(m.day),dk(new Date())]);save();refresh();toast('Streak saved');return true;
+}
+const isMul=(k,day)=>S.mul[k].some(x=>x[0]===day);
+function verseStreak(){
+  const run=verseRun;
+  const t=addD(new Date(),0),today=!!S.vd.days[dk(t)];let best=0;
+  for(const k in S.vd.days){const a=k.split('-').map(Number),d=new Date(a[0],a[1]-1,a[2],12);if(!S.vd.days[dk(addD(d,1))])best=Math.max(best,run(d))}
+  return{n:run(today?t:addD(t,-1)),today,best};
+}
+function countVerse(){const k=dk(new Date());if(S.vd.days[k])return;S.vd.days[k]=1;save();const s=verseStreak();toast(s.n===1?'Verse streak started: day 1':s.n.toLocaleString('en-US')+' days in a row')}
+function drawBolt(){
+  const s=verseStreak(),n=s.n.toLocaleString('en-US');document.querySelectorAll('[data-bolt]').forEach(e=>{e.innerHTML=BOLT+n;e.classList.toggle('off',!s.today);e.setAttribute('aria-label','Verse streak, '+n+(s.n===1?' day':' days')+' in a row')});
+  $('vsN').textContent=n;$('vsL').textContent=s.n===1?'day in a row':'days in a row';$('vsB').textContent=(s.today?'You’ve read today’s verse.':s.n?'Open today’s verse to keep it going.':'Open today’s verse to start.')+(s.best>s.n?' Best: '+s.best.toLocaleString('en-US')+'.':'');
+  const t=new Date(),sun=addD(t,-t.getDay());const mg=mulligan('v');$('vsG').hidden=!mg;if(mg)$('vsG').innerHTML='Use a mulligan<small>Save your '+mg.keep.toLocaleString('en-US')+'-day streak. You missed '+(mg.yest?'yesterday':mg.day.toLocaleDateString('en-US',{weekday:'long'}))+'.</small>';
+  $('vsM').textContent=usedMul('v')?'This month’s mulligan is used. You get a new one on the 1st.':'You have 1 mulligan this month, in case you miss a day.';
+  $('vsW').innerHTML='SMTWTFS'.split('').map((l,i)=>`<span class="${S.vd.days[dk(addD(sun,i))]?'on ':''}${isMul('v',dk(addD(sun,i)))?'mg ':''}${i===t.getDay()?'td':i>t.getDay()?'fut':''}">${l}<i></i></span>`).join('');
+}
+function openStreak(){drawBolt();$('vsQ').value='';openOv('vs')}
+let VD=null,vdDay='';
+async function drawVerse(){
+  const c=$('vdC');if(!yv()){c.hidden=true;VD=null;vdDay='';return}
+  const t=dk(new Date());if(vdDay===t&&VD)return;vdDay=t;
+  try{const p=await verseToday();if(!p){vdDay='';c.hidden=true;return}VD={...p,text:''};try{VD.text=await verseText(p)}catch(e){vdDay=''}
+    c.innerHTML=`<small>Verse of the day · <b>${esc(VD.ref)}</b><span class="blt" data-bolt></span></small>${VD.text?`<span class="vx">${esc(VD.text)}</span>`:''}`;c.hidden=false;drawBolt()}
+  catch(e){vdDay='';if(!VD)c.hidden=true}
+}
+async function openVerse(){vdDay=VD&&VD.text?vdDay:'';await drawVerse();if(!VD){toast('Couldn’t load the verse of the day. Check your connection.');return}$('vdR').textContent=VD.ref+' NLT';$('vdT').textContent=VD.text||'Couldn’t load the text. Check your connection.';openOv('vd');if(VD.text){if(mulligan('v')&&!S.vd.days[dk(new Date())])await useMulligan('v');countVerse()}drawBolt()}
+$('vdC').onclick=openVerse;$('vdB').onclick=openStreak;$('vsG').onclick=()=>useMulligan('v');$('stM').onclick=()=>useMulligan('r');
+$('vsOk').onclick=()=>{const n=Math.floor(+$('vsQ').value.replace(/\D/g,''));if(!n||n>99999){toast('Type the number of days');return}const k=dk(new Date());S.vd.days[k]=1;S.vd.base={d:k,n};save();drawBolt();$('vsQ').value='';$('vsQ').blur();toast(n.toLocaleString('en-US')+' days in a row')};
+$('vdO').onclick=()=>{if(!VD)return;const v=VD;closeOv('vd');openReader(v.b,v.c,0,v.v)};
+$('vdS').onclick=async()=>{if(!VD||!VD.text)return;const s='“'+VD.text.replace(/^[“"]|[”"]$/g,'')+'” '+VD.ref+' (NLT)';try{if(navigator.share)await navigator.share({text:s});else{await navigator.clipboard.writeText(s);toast('Copied')}}catch(e){if(e&&e.name!=='AbortError')toast('Couldn’t share it. Please try again.')}};
+/* the notification: a job on GitHub reads this phone's code (kept there as a secret) and sends it at the chosen time */
+const pushOk=()=>!TEST&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+/* two reminders, each with its own switch and time; one code covers both */
+const remV=()=>lsGet('bible-vn','')==='1'&&yv()?lsGet('bible-vn-t','0630'):'',remR=()=>lsGet('bible-rn','')==='1'?lsGet('bible-rn-t','0700'):'';
+const remSig=()=>remV()+'/'+remR();
+function vdInfo(){
+  const k=yv(),v=remV(),r=remR(),any=v||r,done=lsGet('bible-vn-set','')===remSig();$('bYv').hidden=PREVIEW||!nlt();
+  $('bYv').previousElementSibling.hidden=$('bYv').hidden;
+  $('bYv').innerHTML=k?'Verse of the day is on<small>Tap to change the key or turn it off.</small>':'Turn on the verse of the day<small>The same verse as the YouVersion Bible app, in your NLT.</small>';
+  $('cVn').checked=!!v;$('cRn').checked=!!r;$('vTime').value=lsGet('bible-vn-t','0630');$('rTime').value=lsGet('bible-rn-t','0700');$('vTime').disabled=!v;$('rTime').disabled=!r;
+  $('bVn').hidden=!any||done;$('bVn').innerHTML='Finish setup<small>Your last change starts working after this step.</small>';
+  const old=lsGet('bible-rem-set','')?' Your older reading alert lives in Calendar. To stop it, delete “Read the Bible” there.':'';
+  $('vnI').textContent=(any&&done?'Notifications come at about the time you picked. Tap one to open it here.':'')+old;$('vnI').hidden=!$('vnI').textContent;
+}
+$('bYv').onclick=()=>{const k=yv();$('yvK').value='';$('yvK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('yvM').textContent='';$('yvOff').hidden=!k;$('mn').hidden=true;openOv('yv')};
+$('yvOff').onclick=async()=>{if(!await ask('Turn off the verse of the day?','The key is erased from this phone, and its reminder is turned off.','Turn off'))return;lsSet('bible-vn','0');if(!remR())await unPush();['bible-yv','bible-votd'].forEach(k=>lsSet(k,''));vdInfo();drawVerse();closeOv('yv');toast('Verse of the day is off')};
+$('yvOk').onclick=async()=>{
+  const key=$('yvK').value.replace(/[\s\u200b-\u200f\u2060\ufeff]/g,'')||yv(),m=$('yvM'),b=$('yvOk');if(!key){m.textContent='Paste your key first.';return}
+  b.disabled=true;m.textContent='Checking…';
+  try{const d=await yvGet(key);if(!Object.keys(d).length)throw new Error('empty');lsSet('bible-yv',key);lsSet('bible-votd',JSON.stringify({y:new Date().getFullYear(),at:Date.now(),d}));$('yvK').value='';vdDay='';closeOv('yv');await openVerse()}
+  catch(e){m.textContent=e.status===401||e.status===403?'YouVersion didn’t accept that key. Copy the whole App Key and try again.':e.status===429?'YouVersion is busy. Try again in a minute.':e.status?'YouVersion had a problem ('+e.status+'). Try again in a minute.':e.message==='empty'?'YouVersion sent an empty list. Try again later.':'No connection. Try again when you’re online.'}
+  finally{b.disabled=false}
+};
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function unPush(){lsSet('bible-vn-set','');lsSet('bible-vn-code','');try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}}
+async function makeCode(){
+  let v=null;try{v=JSON.parse(lsGet('bible-vapid','null'))}catch(e){}
+  if(!v){const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);v={pub:b64u(await crypto.subtle.exportKey('raw',k.publicKey)),priv:(await crypto.subtle.exportKey('jwk',k.privateKey)).d};lsSet('bible-vapid',JSON.stringify(v))}
+  const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
+  if(s&&s.options&&s.options.applicationServerKey&&b64u(s.options.applicationServerKey)!==v.pub){await s.unsubscribe();s=null}
+  if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64u(v.pub)});
+  const c=btoa(JSON.stringify({v:2,sub:s.toJSON(),pub:v.pub,priv:v.priv,yv:remV()?yv():'',times:{v:remV(),r:remR()},tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Los_Angeles'}));lsSet('bible-vn-code',c);return c;
+}
+async function remind(box,key,name){
+  if(!box.checked){lsSet(key,'0');if(!remV()&&!remR()){await unPush();toast('Reminders are off')}else{try{await makeCode()}catch(x){}toast(name+' reminder: finish setup to stop it')}vdInfo();return}
+  box.checked=false;
+  if(!pushOk()){toast(TEST?'Turn this on in your real app':'Open the app from its Home Screen icon to turn this on');return}
+  if(key==='bible-vn'&&!yv()){if(nlt())$('bYv').onclick();toast(nlt()?'Turn on the verse of the day first':'Connect the New Living Translation first');return}
+  let p='denied';try{p=await Notification.requestPermission()}catch(x){}
+  if(p!=='granted'){toast('Allow it in iPhone Settings, Notifications, Bible');return}
+  lsSet(key,'1');
+  try{await makeCode()}catch(x){lsSet(key,'0');vdInfo();toast('Your iPhone couldn’t turn on notifications. Please try again.');return}
+  vdInfo();
+}
+$('cVn').addEventListener('change',e=>remind(e.target,'bible-vn','Verse'));
+$('cRn').addEventListener('change',e=>remind(e.target,'bible-rn','Reading'));
+[['vTime','bible-vn-t'],['rTime','bible-rn-t']].forEach(([id,k])=>$(id).addEventListener('change',async e=>{lsSet(k,e.target.value);vdInfo();try{await makeCode()}catch(x){}}));
+$('bVn').onclick=async()=>{try{await makeCode()}catch(x){toast('Your iPhone couldn’t turn on notifications. Please try again.');return}$('mn').hidden=true;openOv('vn')};
+/* iPhones sometimes hand out a new address for notifications: then the saved code is stale and setup is needed again */
+async function checkPush(){if(!pushOk()||!lsGet('bible-vn-set','')||!(remV()||remR()))return;try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription(),c=JSON.parse(atob(lsGet('bible-vn-code','')));if(!s||s.endpoint!==c.sub.endpoint){lsSet('bible-vn-set','');vdInfo();toast('Reminders need setting up again, in Settings')}}catch(e){}}
+$('vnC').onclick=async()=>{try{await navigator.clipboard.writeText(lsGet('bible-vn-code',''));lsSet('bible-vn-set',remSig());toast('Copied. Now open GitHub')}catch(e){toast('Couldn’t copy. Please try again.')}};
+
 /* ---------- updates load by themselves: checked when you open the app and every minute it is open ---------- */
 let upAt=0,newer='';
 async function checkUpdate(force){
@@ -1244,23 +1484,29 @@ async function checkUpdate(force){
   if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!cBusy&&!document.body.classList.contains('sl')){try{sessionStorage.setItem(LSP+'bible-up',newer)}catch(e){return}location.reload()}
 }
 let day=dk(new Date());
-function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard()}checkUpdate()}
+function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard();drawVerse()}checkUpdate()}
 setInterval(tick,15000);
-document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tick();drawCard();checkUpdate(true);if(d)cloudSoon()}});
+document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tick();drawCard();drawVerse();checkUpdate(true);if(d)cloudSoon()}});
 addEventListener('storage',e=>{if(e.key===LSP+KEY){load();refresh()}});
 addEventListener('online',()=>{if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoon()});
 
 /* ---------- start ---------- */
 if(PREVIEW||TEST)document.querySelectorAll('[data-app]').forEach(e=>e.hidden=true);
 $('ver').textContent=PREVIEW?'Preview':TEST?'Test copy of version '+BUILD:'Version '+BUILD;
-load();applyTheme();cloudInfo();nltInfo();auInfo();setSize();
+load();syncMark();applyTheme();cloudInfo();nltInfo();auInfo();vdInfo();setSize();
 if(TEST){document.querySelector('h1').insertAdjacentHTML('beforeend','<span class="tst">TEST</span>');document.title='Test · '+document.title}
 refresh();
+const fromVotd=/[?&]votd=1/.test(location.search)&&!!yv();
+if(fromVotd)try{history.replaceState(null,'',location.pathname)}catch(e){}
+const fromRead=/[?&]read=1/.test(location.search);if(fromRead)try{history.replaceState(null,'',location.pathname)}catch(e){}
+if(fromVotd)openVerse();else drawVerse();
 {const i=lsGet('bible-open','');if(/^\d+$/.test(i)&&+i<66&&view!=='wheel')openBook(+i)}
-if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)openReader(byId[a[0]],+a[1],+a[2]||0)}catch(e){}}
+if(fromVotd){/* the notification was tapped: the verse wins over where you left off */}
+else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3]});else if(fromRead)goPlace()}catch(e){}}
 else if(TEST)openNlt();
 try{if(lsGet('bible-build','')&&lsGet('bible-build','')!==BUILD&&!PREVIEW)toast('Updated to version '+BUILD);lsSet('bible-build',BUILD)}catch(e){}
 if(!PREVIEW){
+  setTimeout(checkPush,4000);
   if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoon();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
   if(!TEST&&'serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

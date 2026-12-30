@@ -10,3 +10,9 @@ self.addEventListener('fetch',e=>{
   const slow=new Promise(ok=>setTimeout(ok,3000)).then(saved).then(x=>x||net);
   e.respondWith(Promise.race([net,slow]).catch(()=>saved().then(x=>x||Response.error())));
 });
+/* reminders. Newer iPhones show them by themselves; this covers the rest. */
+const HOME=self.registration.scope,safe=u=>{try{const x=new URL(u,HOME).href;return x.startsWith(HOME)?x:HOME}catch(e){return HOME}};
+self.addEventListener('push',e=>{let n={};try{n=(e.data.json()||{}).notification||{}}catch(x){}
+  e.waitUntil(self.registration.showNotification(n.title||'Bible',{body:n.body||'Tap to open',tag:n.tag||'bible',icon:'open-bible-192.png',data:safe(n.navigate)}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=safe(e.notification.data);
+  e.waitUntil(self.clients.matchAll({type:'window'}).then(async l=>{const w=l[0];if(w){try{await w.focus();await w.navigate(u);return}catch(x){}}return self.clients.openWindow(u)}))});
