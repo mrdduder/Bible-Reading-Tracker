@@ -6,7 +6,7 @@
 <title>The Books of the Bible</title>
 <!--APP-->
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="open-bible-180.png">
+<link rel="apple-touch-icon" href="open-bible-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bible">
@@ -452,6 +452,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
    <div class="c1"><b id="stN">0</b><p><span id="stL">days in a row</span><small id="stS"></small><button class="mul" id="stM" hidden></button></p><div class="wkd" id="wkd" aria-hidden="true"></div></div>
    <div class="c2"><div><div class="trk"><i id="tb"></i></div><span id="tt"></span></div><button class="pri" id="bNext"></button></div>
   </section>
+  <button class="mb" id="mvF" style="margin:10px 0 0" hidden>Restore<small>Moving from your old icon? Tap Quick backup in its Settings first.</small></button>
   <button id="vdC" hidden></button>
   <div id="view"></div>
  </main>
@@ -563,6 +564,8 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div data-app>
   <div class="lb">Backup</div>
   <p class="hint" id="bkI"></p>
+  <button class="mb" id="bMv">Quick backup<small>For moving to a new icon. Copies your check marks, notes, bookmarks, streak and settings.</small></button>
+  <button class="mb" id="bMr">Restore<small>Puts a quick backup into this icon.</small></button>
   <button class="mb" id="bSave">Save a backup file</button>
   <button class="mb" id="bLoad">Restore from a backup file</button>
   <input type="file" id="bkF" accept=".json,application/json" hidden>
@@ -661,6 +664,23 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div id="ofB"></div></div>
 </div></div>
 
+<div class="ov" id="mv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Quick backup">
+ <div class="sh-h"><h2 id="mvH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div id="mvA">
+  <p class="hint">Everything is copied and ready to paste. Don’t copy anything else until you’ve restored it.</p>
+  <div class="stp"><b>1</b><div>Open the app in Safari. Tap Share, then Add to Home Screen, then Add. If you don’t see Share, tap ⋯ first.<br><a class="pri" id="mvS">Open in Safari</a><p class="hint" style="margin:8px 0 0">If nothing opens, go to this address in Safari:<br><span id="mvU" style="word-break:break-all"></span></p></div></div>
+  <div class="stp"><b>2</b><div>Open the new icon and tap Restore. If your iPhone shows Paste, tap that too.</div></div>
+  <div class="stp"><b>3</b><div>Check that everything is there, then delete this old icon.<p class="hint" id="mvW" style="margin:6px 0 0"></p></div></div>
+  <p class="hint">The backup can hold your private keys, so paste it only into the new icon.</p>
+  <button class="afl" id="mvC">Copy it again</button>
+ </div>
+ <div id="mvB">
+  <p class="hint" id="mvM" role="status"></p>
+  <label class="fld" id="mvT">Or hold your finger here and tap Paste<input id="mvI" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <div class="acts"><button class="pri" id="mvP">Try again</button></div>
+ </div>
+</div></div>
+
 <div class="ov" id="ins" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Add to Home Screen">
  <div class="sh-h"><h2>Put it on your Home Screen</h2></div>
  <p class="hint">Do this first. Your check marks and bookmark are kept in the app on your Home Screen.</p>
@@ -709,13 +729,13 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <p class="hint" id="clM" role="status"></p>
  <div class="acts"><button id="clOff">Turn off</button><button class="pri" id="clOk">Save &amp; back up now</button></div>
 </div></div>
-<div class="ov" id="cv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud copies"><div class="sh-h"><h2>Cloud copies</h2><button class="x" data-x aria-label="Close">✕</button></div><p class="hint">Tap a copy to put your check marks back the way they were then.</p><div id="cvL"></div></div></div>
+<div class="ov" id="cc" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud copies"><div class="sh-h"><h2>Cloud copies</h2><button class="x" data-x aria-label="Close">✕</button></div><p class="hint">Tap a copy to put your check marks back the way they were then.</p><div id="ccL"></div></div></div>
 <div class="ov" id="ask" hidden><div class="sh" role="alertdialog" aria-modal="true" aria-labelledby="akT"><h2 id="akT"></h2><p class="hint" id="akP" style="font-size:15px"></p><div class="acts"><button id="akN">Cancel</button><button class="pri" id="akY"></button></div></div></div>
 <div class="toast" id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
 
 <script>
 'use strict';
-const BUILD='2.5.3';
+const BUILD='2.5.4';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1008,7 +1028,7 @@ function drawBook(){
   $('bkC').innerHTML=choosing?section(false,'tiles',pick)+section(true,'tiles',pick)+apoSec('tiles',pick):chapters(b);
 }
 function showBook(i){openI=i;choosing=false;drawBook();$('bk').firstElementChild.scrollTop=0}
-function refresh(){drawCard();drawBolt();drawView();if(!$('bk').hidden)drawBook()}
+function refresh(){$('mvF').hidden=PREVIEW||!homeApp()||!!mvTaken();drawCard();drawBolt();drawView();if(!$('bk').hidden)drawBook()}
 function flash(root,c){const el=c&&root.querySelector(`[data-ch="${c}"]`);if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('fl')}
 function openBook(i,c){
   if(view==='wheel'&&i<100){wheelTo(i,false);drawWheel();if(c)flash($('whC'),c);else $('main').scrollTop=0;return}
@@ -1236,7 +1256,7 @@ const chN=j=>Object.values(tidy(j.data).read).reduce((a,r)=>a+Object.keys(r).len
 const when=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 async function restore(j){
   const n=chN(j);if(!await ask('Restore this copy?','It has '+n.toLocaleString('en-US')+' chapters checked'+(j.saved?', saved '+when(j.saved):'')+'. It replaces what is here now ('+total().toLocaleString('en-US')+' chapters).','Restore'))return false;
-  const snap=JSON.stringify(S);S=tidy(j.data);save();['mn','cv','cl'].forEach(i=>$(i).hidden=true);refresh();toast('Restored',()=>{S=tidy(JSON.parse(snap));save();refresh()});return true;
+  const snap=JSON.stringify(S);S=tidy(j.data);save();['mn','cc','cl'].forEach(i=>$(i).hidden=true);refresh();toast('Restored',()=>{S=tidy(JSON.parse(snap));save();refresh()});return true;
 }
 $('bSave').onclick=async()=>{
   const name='Bible-reading-backup-'+dk(new Date())+'.json',f=new File([JSON.stringify(pack())],name,{type:'application/json'});
@@ -1248,6 +1268,46 @@ $('bSave').onclick=async()=>{
 };
 $('bLoad').onclick=()=>{$('bkF').value='';$('bkF').click()};
 $('bkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;let j=null;try{j=JSON.parse(await f.text())}catch(_){}if(good(j))restore(j);else toast('That file isn’t a backup from this app')};
+
+/* ---------- moving to a new Home Screen icon: iPhones keep each icon's data apart, so it is carried over by copy and paste ---------- */
+const MVX=/^bible-(push-|vn-set$|vn-code$|vn$|rn$|rem-set$|vapid$|files$|file-c|off|text-|mend$|dev$|dirty$|build$|here$|damaged$|at$|open$|helper-at$|vers-at$|votd$|art$|yva$|moved$|cloud-st$)/,MVK=/^bible-(nlt|bb|esv|yv|cloud|helper|vers)/,MVH='BIBLE-MOVE-1:';
+const homeApp=()=>!!navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+const mvTaken=()=>Object.keys(S.read).length||Object.keys(S.days).length||Object.keys(S.hl).length||S.bm||S.bks.length||S.vd.base||Object.keys(S.vd.days).length;
+function mvPack(){
+  const ls={};for(let i=0;i<localStorage.length;i++){const f=localStorage.key(i);if(!f.startsWith(LSP))continue;const k=f.slice(LSP.length);if(!k.startsWith('bible-')||MVX.test(k)||(HOST&&MVK.test(k)))continue;ls[k]=localStorage.getItem(f)}
+  ls[KEY]=JSON.stringify(S);return MVH+b64(JSON.stringify({at:Date.now(),r:remV()||remR()?1:0,a:FA.size?1:0,ls}));
+}
+function mvRead(t){
+  const i=String(t||'').indexOf(MVH);if(i<0)return null;
+  try{const u=Uint8Array.from(atob(t.slice(i+MVH.length).replace(/\s+/g,'')),c=>c.charCodeAt(0)),j=JSON.parse(new TextDecoder().decode(u));return j&&j.ls&&typeof j.ls[KEY]==='string'&&JSON.parse(j.ls[KEY]).read?j:null}catch(e){return null}
+}
+function mvShow(back,why){$('mvH').textContent=back?'Restore':'Backed up';$('mv').firstElementChild.setAttribute('aria-label',back?'Restore':'Quick backup');$('mvA').hidden=back;$('mvB').hidden=!back;$('mvM').textContent=why||'';$('mvI').value='';$('mn').hidden=true;openOv('mv');$('mv').firstElementChild.scrollTop=0}
+async function mvCopy(){
+  try{await navigator.clipboard.writeText(mvPack())}catch(e){toast('Couldn’t make the backup. Please try again.');return}
+  const u=location.origin+location.pathname;$('mvU').textContent=u;$('mvS').href='x-safari-'+u;
+  $('mvW').textContent=[remV()||remR()?'Turn your reminders on again in the new one.':'',FA.size?'The recording is too big to copy, so add it again in the new one first.':''].filter(Boolean).join(' ');
+  mvShow(false);toast('Everything is copied')}
+$('bMv').onclick=()=>{if(!mvTaken()){toast('There’s nothing to back up here yet');return}mvCopy()};$('mvC').onclick=mvCopy;
+const mvSaf='You’re in the browser. Open the new icon on your Home Screen, then tap Restore there.';
+async function mvBack(){
+  if(!homeApp()){mvShow(true,mvSaf);return}
+  let t='';try{t=await navigator.clipboard.readText()}catch(e){mvShow(true,'Tap Restore again, and tap Paste when your iPhone shows it.');return}
+  mvTake(t)}
+$('bMr').onclick=$('mvF').onclick=$('mvP').onclick=mvBack;
+$('mvI').addEventListener('paste',e=>{e.preventDefault();const t=e.clipboardData.getData('text');homeApp()?mvTake(t):mvShow(true,mvSaf)});
+async function mvTake(t){
+  const j=mvRead(t);if(!j){mvShow(true,'No quick backup was found. In your old icon, open Settings, tap Quick backup, then come right back here.');return}
+  const n=tidy(JSON.parse(j.ls[KEY])),c=Object.values(n.read).reduce((a,r)=>a+Object.keys(r).length,0);
+  if(!await ask(mvTaken()?'Replace what’s here?':'Restore everything?','This backup has '+c.toLocaleString('en-US')+' chapters checked, from '+when(j.at)+'.'+(mvTaken()?' It replaces what is in this app now ('+total().toLocaleString('en-US')+' chapters).':''),mvTaken()?'Replace':'Restore'))return;
+  const old={};let ok=true;
+  for(const k in j.ls){if(!k.startsWith('bible-')||MVX.test(k)||(HOST&&MVK.test(k))||typeof j.ls[k]!=='string')continue;old[k]=lsGet(k,'');if(!lsSet(k,k===KEY?JSON.stringify(n):j.ls[k])){ok=false;break}}
+  if(!ok){for(const k in old)lsSet(k,old[k]);mvShow(true,'This iPhone is out of space, so nothing was changed. Free some up and try again.');return}
+  S=n;lsSet('bible-moved',JSON.stringify({c,r:j.r?1:0,a:j.a?1:0}));location.reload();
+}
+function mvDone(){
+  let j=null;try{j=JSON.parse(lsGet('bible-moved','null'))}catch(e){}if(!j)return;lsSet('bible-moved','');$('akN').hidden=true;
+  ask('Everything is here',j.c.toLocaleString('en-US')+' chapters came over, with your notes, bookmarks, streak and settings.'+(j.r?' Turn your reminders on again in Settings.':'')+(j.a?' Add your recording again in Settings.':'')+' Look it over before you delete the old icon.','Done').then(()=>{$('akN').hidden=false;try{navigator.clipboard.writeText(' ').catch(()=>{})}catch(e){}});
+}
 
 /* ---------- cloud backup: bible.json in a private GitHub repo, a few seconds after each change ---------- */
 const FILE='/contents/bible.json';
@@ -1297,10 +1357,10 @@ $('clOk').onclick=async()=>{
 $('bClR').onclick=async()=>{
   const c=cfg();if(!c)return;
   try{const r=await api(c,'/commits?path=bible.json&per_page=25');if(!r.ok)throw bad(r);const l=await r.json();if(!l.length){toast('No cloud copies yet');return}
-    $('cvL').innerHTML=l.map((x,i)=>`<button class="mb" data-sha="${esc(x.sha)}">${i?'':'Latest · '}${esc(when(x.commit.author.date))}<small>${esc((x.commit.message.split('·')[1]||'saved copy').trim())}</small></button>`).join('');openOv('cv');
+    $('ccL').innerHTML=l.map((x,i)=>`<button class="mb" data-sha="${esc(x.sha)}">${i?'':'Latest · '}${esc(when(x.commit.author.date))}<small>${esc((x.commit.message.split('·')[1]||'saved copy').trim())}</small></button>`).join('');openOv('cc');
   }catch(e){toast('Couldn’t load cloud copies: '+why(e))}
 };
-$('cvL').addEventListener('click',async e=>{const b=e.target.closest('[data-sha]'),c=cfg();if(!b||!c)return;try{const r=await api(c,FILE+'?ref='+encodeURIComponent(b.dataset.sha),{raw:true});if(!r.ok)throw bad(r);const j=JSON.parse(await r.text());if(good(j))restore(j);else toast('That copy can’t be read')}catch(err){toast('Couldn’t load that copy: '+why(err))}});
+$('ccL').addEventListener('click',async e=>{const b=e.target.closest('[data-sha]'),c=cfg();if(!b||!c)return;try{const r=await api(c,FILE+'?ref='+encodeURIComponent(b.dataset.sha),{raw:true});if(!r.ok)throw bad(r);const j=JSON.parse(await r.text());if(good(j))restore(j);else toast('That copy can’t be read')}catch(err){toast('Couldn’t load that copy: '+why(err))}});
 
 /* ---------- reading the NLT: text from API.Bible with the user's own key, which lives only in this phone's storage ---------- */
 const NLT_API='https://rest.api.bible/v1/bibles',DAY=864e5,TEXT=LSP+'nlt-text-2';try{caches.delete(LSP+'nlt-text')}catch(e){} // the first copies had no footnotes
@@ -2304,7 +2364,7 @@ function follow(t){
 /* the lock screen and headphones */
 function session(){
   const m=navigator.mediaSession;if(!m||!A)return;
-  try{m.metadata=new MediaMetadata({title:(A.b.id==='PSA'?'Psalm':A.b.n)+' '+A.c,artist:(cur()||{}).name||'',album:'The Books of the Bible',artwork:[{src:new URL((TEST?'../':'')+'open-bible-180.png',location.href).href,sizes:'180x180',type:'image/png'}]})}catch(e){}
+  try{m.metadata=new MediaMetadata({title:(A.b.id==='PSA'?'Psalm':A.b.n)+' '+A.c,artist:(cur()||{}).name||'',album:'The Books of the Bible',artwork:[{src:new URL((TEST?'../':'')+'open-bible-180.png?v=2',location.href).href,sizes:'180x180',type:'image/png'}]})}catch(e){}
   const on=(a,f)=>{try{m.setActionHandler(a,f)}catch(e){}};
   on('play',()=>{if(A&&au.paused)playPause()});on('pause',()=>{if(A&&!au.paused)playPause()});
   on('seekbackward',()=>skip(-15));on('seekforward',()=>skip(15));on('previoustrack',()=>turn(-1));on('nexttrack',()=>turn(1));
@@ -2528,6 +2588,7 @@ if(fromVotd){/* the notification was tapped: the verse wins over where you left 
 else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3]});else if(fromRead)goPlace()}catch(e){}}
 else if(TEST)openNlt();
 try{if(lsGet('bible-build','')&&lsGet('bible-build','')!==BUILD&&!PREVIEW)toast('Updated to version '+BUILD);lsSet('bible-build',BUILD)}catch(e){}
+mvDone();
 if(!PREVIEW){
   setTimeout(checkPush,4000);setTimeout(keepAll,HOST?3500:7000);setTimeout(()=>{if(own()&&lsGet('bible-helper-due','')==='1')sync(myKeys());else if(own()&&Date.now()-lsGet('bible-helper-at','0')>DAY){lsSet('bible-helper-at',String(Date.now()));hAdmin('').then(shSave).catch(()=>{})}},6000);
   if(HOST&&!navigator.standalone&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&lsGet('bible-here','')!=='1')openOv('ins');
