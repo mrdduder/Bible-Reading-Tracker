@@ -716,7 +716,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.0';
+const BUILD='2.5.1';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -2388,7 +2388,6 @@ function verseStreak(){
   for(const k in S.vd.days){const a=k.split('-').map(Number),d=new Date(a[0],a[1]-1,a[2],12);if(!S.vd.days[dk(addD(d,1))])best=Math.max(best,run(d))}
   return{n:run(today?t:addD(t,-1)),today,best};
 }
-function countVerse(){const k=dk(new Date());if(S.vd.days[k])return;S.vd.days[k]=1;save();const s=verseStreak();toast(s.n===1?'Verse streak started: day 1':s.n.toLocaleString('en-US')+' days in a row')}
 function drawBolt(){
   const s=verseStreak(),n=s.n.toLocaleString('en-US');document.querySelectorAll('[data-bolt]').forEach(e=>{e.innerHTML=BOLT+n;e.classList.toggle('off',!s.today);e.setAttribute('aria-label','Verse streak, '+n+(s.n===1?' day':' days')+' in a row')});
   $('vsN').textContent=n;$('vsL').textContent=s.n===1?'day in a row':'days in a row';$('vsB').textContent=(s.today?'You’ve read today’s verse.':s.n?'Open today’s verse to keep it going.':'Open today’s verse to start.')+(s.best>s.n?' Best: '+s.best.toLocaleString('en-US')+'.':'');
@@ -2424,15 +2423,21 @@ let VD=null,vdDay='';
 async function drawVerse(){
   const c=$('vdC');if(!yv()){c.hidden=true;c.innerHTML='';VD=null;vdDay='';return}
   const t=dk(new Date());if(vdDay===t&&VD){if(!c.querySelector('img'))drawArt();return}vdDay=t;
-  try{const p=await verseToday();if(!p){vdDay='';c.hidden=true;return}VD={...p,text:''};try{VD.text=await verseText(p)}catch(e){vdDay=''}
-    const keepImg=c.querySelector('img');c.innerHTML=`<span class="vdt"><span>Verse of the day<b>${esc(VD.ref)}</b></span><span class="blt" data-bolt></span></span>${VD.text?`<span class="vx">${esc(VD.text)}</span>`:''}`;if(keepImg)c.prepend(keepImg);c.hidden=false;drawBolt();drawArt()}
-  catch(e){vdDay='';if(!VD)c.hidden=true}
+  if(VD&&VD.day!==t)VD=null;const show=v=>{const im=v&&v.day===c.dataset.day?c.querySelector('img'):null;c.innerHTML=`<span class="vdt"><span>Verse of the day<b>${v?esc(v.ref):'Tap to load'}</b></span><span class="blt" data-bolt></span></span>${v&&v.text?`<span class="vx">${esc(v.text)}</span>`:''}`;c.dataset.day=v?v.day:'';if(im)c.prepend(im);else c.dataset.art='';c.hidden=false;drawBolt()};
+  try{const p=await verseToday();if(vdDay!==t)return;if(!p){vdDay='';VD=null;c.hidden=true;return}const v={...p,text:'',day:t};try{v.text=await verseText(p);v.ab=VDab}catch(e){}
+    if(dk(new Date())!==t){vdDay='';return drawVerse()}VD=v;if(!v.text)vdDay='';show(v);drawArt()}
+  catch(e){vdDay='';if(!VD)show(null)}
 }
-async function openVerse(){vdDay=VD&&VD.text?vdDay:'';await drawVerse();if(!VD){toast('Couldn’t load the verse of the day. Check your connection.');return}$('vdR').textContent=VD.ref+' '+(VDab||AB());$('vdT').textContent=VD.text||'Couldn’t load the text. Check your connection.';openOv('vd');if(VD.text){if(mulligan('v')&&!S.vd.days[dk(new Date())])await useMulligan('v');countVerse()}drawBolt()}
+let VO=null;
+async function openVerse(){
+  vdDay=VD&&VD.text&&VD.day===dk(new Date())?vdDay:'';await drawVerse();const v=VO=VD;if(!v){toast('Couldn’t load the verse of the day. Check your connection.');return}
+  $('vdR').textContent=v.ref+' '+(v.ab||AB());$('vdT').textContent=v.text||'Couldn’t load the text. Check your connection.';openOv('vd');
+  if(v.text&&v.day===dk(new Date())){if(mulligan('v')&&!S.vd.days[v.day])await useMulligan('v');if(!S.vd.days[v.day]){S.vd.days[v.day]=1;save();const s=verseStreak();toast(s.n===1?'Verse streak started: day 1':s.n.toLocaleString('en-US')+' days in a row')}}drawBolt();
+}
 $('vdC').onclick=openVerse;$('vdB').onclick=openStreak;$('vsG').onclick=()=>useMulligan('v');$('stM').onclick=()=>useMulligan('r');
 $('vsOk').onclick=()=>{const n=Math.floor(+$('vsQ').value.replace(/\D/g,''));if(!n||n>99999){toast('Type the number of days');return}const k=dk(new Date());S.vd.days[k]=1;S.vd.base={d:k,n};save();drawBolt();$('vsQ').value='';$('vsQ').blur();toast(n.toLocaleString('en-US')+' days in a row')};
-$('vdO').onclick=()=>{if(!VD)return;const v=VD;closeOv('vd');openReader(v.b,v.c,0,v.v)};
-$('vdS').onclick=async()=>{if(!VD||!VD.text)return;const s='“'+VD.text.replace(/^[“"]|[”"]$/g,'')+'” '+VD.ref+' ('+(VDab||AB())+')';try{if(navigator.share)await navigator.share({text:s});else{await navigator.clipboard.writeText(s);toast('Copied')}}catch(e){if(e&&e.name!=='AbortError')toast('Couldn’t share it. Please try again.')}};
+$('vdO').onclick=()=>{if(!VO)return;const v=VO;closeOv('vd');openReader(v.b,v.c,0,v.v)};
+$('vdS').onclick=async()=>{if(!VO||!VO.text)return;const s='“'+VO.text.replace(/^[“"]|[”"]$/g,'')+'” '+VO.ref+' ('+(VO.ab||AB())+')';try{if(navigator.share)await navigator.share({text:s});else{await navigator.clipboard.writeText(s);toast('Copied')}}catch(e){if(e&&e.name!=='AbortError')toast('Couldn’t share it. Please try again.')}};
 /* the notification: a job on GitHub reads this phone's code (kept there as a secret) and sends it at the chosen time */
 const pushOk=()=>!TEST&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 /* two reminders, each with its own switch and time; one code covers both */
@@ -2465,7 +2470,7 @@ async function makeCode(test){
   const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
   if(s&&s.options&&s.options.applicationServerKey&&b64u(s.options.applicationServerKey)!==v.pub){await s.unsubscribe();s=null}
   if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64u(v.pub)});
-  if(H){await hGo('/push',{method:'POST',body:JSON.stringify({sub:s.toJSON(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Los_Angeles',v:remV(),r:remR(),home:location.origin+location.pathname,test:!!test})});lsSet('bible-vn-set',remSig());lsSet('bible-push-at',s.endpoint);return''}
+  if(H){await hGo('/push',{method:'POST',body:JSON.stringify({sub:s.toJSON(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Los_Angeles',v:remV(),r:remR(),home:location.origin+location.pathname,test:!!test})});lsSet('bible-vn-set',remSig());lsSet('bible-push-at',s.endpoint);lsSet('bible-push-tz',zone());return''}
   const c=btoa(JSON.stringify({v:2,sub:s.toJSON(),pub:v.pub,priv:v.priv,yv:remV()?yv():'',times:{v:remV(),r:remR()},tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Los_Angeles'}));lsSet('bible-vn-code',c);return c;
 }
 async function remind(box,key,name){
@@ -2484,7 +2489,7 @@ $('cRn').addEventListener('change',e=>remind(e.target,'bible-rn','Reading'));
 [['vTime','bible-vn-t'],['rTime','bible-rn-t']].forEach(([id,k])=>$(id).addEventListener('change',async e=>{const was=lsGet(k,'');lsSet(k,e.target.value);vdInfo();try{await makeCode();if(hlp())toast('Saved')}catch(x){if(hlp()){lsSet(k,was);vdInfo();toast('Couldn’t save the time. Try again when you’re online.')}}}));
 $('bVn').onclick=async()=>{try{await makeCode()}catch(x){toast('Your iPhone couldn’t turn on notifications. Please try again.');return}$('mn').hidden=true;openOv('vn')};
 /* iPhones sometimes hand out a new address for notifications: then the saved code is stale and setup is needed again */
-async function checkPush(){if(hlp()){if(pushOk()&&(remV()||remR())&&Notification.permission==='granted')try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(!s||s.endpoint!==lsGet('bible-push-at','')||lsGet('bible-vn-set','')!==remSig())await makeCode()}catch(e){}return}if(!pushOk()||!lsGet('bible-vn-set','')||!(remV()||remR()))return;try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription(),c=JSON.parse(atob(lsGet('bible-vn-code','')));if(!s||s.endpoint!==c.sub.endpoint){lsSet('bible-vn-set','');vdInfo();toast('Reminders need setting up again, in Settings')}}catch(e){}}
+async function checkPush(){if(hlp()){if(pushOk()&&(remV()||remR())&&Notification.permission==='granted')try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(!s||s.endpoint!==lsGet('bible-push-at','')||lsGet('bible-vn-set','')!==remSig()||lsGet('bible-push-tz','')!==zone())await makeCode()}catch(e){}return}if(!pushOk()||!lsGet('bible-vn-set','')||!(remV()||remR()))return;try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription(),c=JSON.parse(atob(lsGet('bible-vn-code','')));if(!s||s.endpoint!==c.sub.endpoint){lsSet('bible-vn-set','');vdInfo();toast('Reminders need setting up again, in Settings')}}catch(e){}}
 $('vnC').onclick=async()=>{try{await navigator.clipboard.writeText(lsGet('bible-vn-code',''));lsSet('bible-vn-set',remSig());toast('Copied. Now open GitHub')}catch(e){toast('Couldn’t copy. Please try again.')}};
 
 /* ---------- updates load by themselves: checked when you open the app and every minute it is open ---------- */
@@ -2499,9 +2504,12 @@ async function checkUpdate(force){
   if(newer&&tried!==newer&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden)&&!picking&&!adding&&!saving&&!cBusy&&!document.body.classList.contains('sl')){try{sessionStorage.setItem(LSP+'bible-up',newer)}catch(e){return}location.reload()}
 }
 let day=dk(new Date()),artTry=0;
-function tick(){const t=dk(new Date());if(t!==day){day=t;drawCard();drawVerse()}else if(yv()&&++artTry%4===0&&!document.hidden&&(!VD||!VD.text||!$('vdC').querySelector('img')))drawVerse();checkUpdate()}
+const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}};
+let midT=0;function toMidnight(){clearTimeout(midT);const n=new Date();midT=setTimeout(()=>{tick();toMidnight()},Math.max(50,new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n+30))}
+['focus','pageshow'].forEach(e=>addEventListener(e,()=>{if(!document.hidden)tick();toMidnight()}));toMidnight();
+function tick(){const t=dk(new Date());if(t!==day){day=t;refresh();drawVerse()}else if(yv()&&++artTry%4===0&&!document.hidden&&(!VD||!VD.text||!$('vdC').querySelector('img')))drawVerse();checkUpdate()}
 setInterval(tick,15000);
-document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tick();drawCard();drawVerse();checkUpdate(true);if(d)cloudSoon()}});
+document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tick();toMidnight();drawCard();drawBolt();drawVerse();checkUpdate(true);if(d)cloudSoon();if(hlp()&&lsGet('bible-push-at','')&&lsGet('bible-push-tz','')!==zone())checkPush()}});
 addEventListener('storage',e=>{if(e.key===LSP+KEY){load();refresh()}});
 addEventListener('online',()=>{if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoon()});
 

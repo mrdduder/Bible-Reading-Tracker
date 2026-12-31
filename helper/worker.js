@@ -207,7 +207,7 @@ async function reference(e, t) {
 const note = (k, home, ref) => k === 'v' ? { title: 'Verse of the Day', body: ref ? `${ref}. Tap to read it.` : 'Tap to read today’s verse.', navigate: home + '?votd=1', tag: 'votd', lang: 'en-US' } : { title: 'Read your Bible', body: 'Tap to pick up where you left off.', navigate: home + '?read=1', tag: 'read', lang: 'en-US' };
 const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
 const hkdf = async (salt, ikm, info, n) => new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']), n * 8));
-async function send(e, row, n) {
+async function send(e, row, n, ttl = 21600) {
   const s = JSON.parse(row.sub), v = await get(e, 'vapid'), peer = unb(s.keys.p256dh);
   const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']), me = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
   const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: await crypto.subtle.importKey('raw', peer, { name: 'ECDH', namedCurve: 'P-256' }, false, []) }, kp.privateKey, 256));
@@ -216,7 +216,7 @@ async function send(e, row, n) {
   const body = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, cat(te.encode(JSON.stringify({ web_push: 8030, notification: n })), new Uint8Array([2]))));
   const jwt = b64u(te.encode('{"typ":"JWT","alg":"ES256"}')) + '.' + b64u(te.encode(JSON.stringify({ aud: new URL(s.endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: up(e, 'app') })));
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']), te.encode(jwt));
-  const r = await fetch(s.endpoint, { method: 'POST', headers: { Authorization: `vapid t=${jwt}.${b64u(sig)}, k=${v.pub}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '21600', Urgency: 'high' }, body: cat(salt, new Uint8Array([0, 0, 16, 0, 65]), me, body), signal: AbortSignal.timeout(20000) });
+  const r = await fetch(s.endpoint, { method: 'POST', headers: { Authorization: `vapid t=${jwt}.${b64u(sig)}, k=${v.pub}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: String(ttl), Urgency: 'high' }, body: cat(salt, new Uint8Array([0, 0, 16, 0, 65]), me, body), signal: AbortSignal.timeout(20000) });
   return r.status;
 }
 async function remind(e, now = new Date()) {
@@ -224,10 +224,11 @@ async function remind(e, now = new Date()) {
   for (const p of l) {
     const t = local(p.tz, now);
     for (const k of ['v', 'r']) {
-      const at = p[k] ? +p[k].slice(0, 2) * 60 + +p[k].slice(2) : -1; if (at < 0 || t.min < at || t.min - at > 120 || p['l' + k] === t.day || sent >= 12) continue;
+      // looked at every 5 minutes, so the last minutes of a day are sent at 11:55: a reminder never slips past midnight
+      const at = p[k] ? Math.min(1435, +p[k].slice(0, 2) * 60 + +p[k].slice(2)) : -1; if (at < 0 || t.min < at || t.min - at > 120 || p['l' + k] === t.day || sent >= 12) continue;
       // written down first, so a hiccup can never send the same reminder over and over
       await d.prepare(`UPDATE push SET l${k}=? WHERE code=?`).bind(t.day, p.code).run(); sent++;
-      try { const s = await send(e, p, note(k, p.home, k === 'v' ? await reference(e, t) : '')); if (s === 404 || s === 410) { await d.prepare('DELETE FROM push WHERE code=?').bind(p.code).run(); break; } if (s === 429 || s >= 500) await d.prepare(`UPDATE push SET l${k}='' WHERE code=?`).bind(p.code).run(); } catch { await d.prepare(`UPDATE push SET l${k}='' WHERE code=?`).bind(p.code).run(); }
+      try { const s = await send(e, p, note(k, p.home, k === 'v' ? await reference(e, t) : ''), Math.min(21600, (1440 - t.min) * 60)); if (s === 404 || s === 410) { await d.prepare('DELETE FROM push WHERE code=?').bind(p.code).run(); break; } if (s === 429 || s >= 500) await d.prepare(`UPDATE push SET l${k}='' WHERE code=?`).bind(p.code).run(); } catch { await d.prepare(`UPDATE push SET l${k}='' WHERE code=?`).bind(p.code).run(); }
     }
   }
   return sent;
@@ -247,7 +248,7 @@ export default {
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.3 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.4 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));
