@@ -735,7 +735,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.4';
+const BUILD='2.5.5';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -2373,18 +2373,18 @@ const RATES=[.5,.75,1,1.25,1.5,1.75,2],rate=()=>{const r=+lsGet('bible-au-rate',
 function setRate(n){lsSet('bible-au-rate',String(RATES[Math.max(0,Math.min(RATES.length-1,RATES.indexOf(rate())+n))]));au.defaultPlaybackRate=au.playbackRate=rate();drawAudioSet();drawPlayer()}
 $('spD').onclick=()=>setRate(-1);$('spU').onclick=()=>setRate(1);
 function setSleep(v){sleep=v;sleepAt=+v>0?Date.now()+v*6e4:0;$('auZ').value=v;$('auZv').textContent=$('auZ').selectedOptions[0].textContent}
-$('rsA').onclick=()=>{HOST?(bb()||freeA())&&openOff():$('bAu').onclick()};
+$('rsA').onclick=()=>{HOST&&bb()&&!heldN()?openOff():$('bAu').onclick()};
 $('rsT').onclick=()=>{$('bMenu').onclick();$('mnA').scrollIntoView({block:'start'});$('mn').firstElementChild.scrollTop-=70};
 $('bRs').onclick=()=>{$('mn').hidden=true;openReaderSet()};
 $('auZ').addEventListener('change',e=>setSleep(e.target.value));
 function drawAudioSet(){
-  const k=freeA()||bb()||heldN()||yvaOn()||esvA();$('rsAv').textContent=k?'On':'Off';$('rsAs').textContent=k?AB()==='NLT'?RN(RK()).replace('®',''):cur().name:HOST?'Coming soon. Choices below are saved for when it’s on.':'Tap to add the recordings. Audio choices below are saved for when it’s on.';const fo=!HOST&&heldN()&&!bb()&&!freeA(),mu=document.querySelector('[data-au=music]');mu.disabled=!!fo||VP()||esvOnly();mu.previousElementSibling.lastElementChild.textContent=VP()?'This recording is listed without music.':esvOnly()?'This recording is voice only.':fo?'The recordings on this phone always have music.':'Plays the recording with music, if there is one.';
-  {const n=AB()==='NLT'&&!freeA()&&(!HOST||!!nlhB());$('voR').hidden=!n;$('voS').value=RK()==='NLH'?'NLH':'NLT';$('voV').textContent=RK()==='NLH'?'Women’s voices':'Holy Sanctuary'}
+  const k=freeA()||bb()||heldN()||yvaOn()||esvA();$('rsAv').textContent=k?'On':'Off';$('rsAs').textContent=k?AB()==='NLT'?RN(RK()).replace('®',''):cur().name:'Tap to add the recordings. Audio choices below are saved for when it’s on.';const fo=heldN()&&!bb()&&!freeA(),mu=document.querySelector('[data-au=music]');mu.disabled=!!fo||VP()||esvOnly();mu.previousElementSibling.lastElementChild.textContent=VP()?'This recording is listed without music.':esvOnly()?'This recording is voice only.':fo?'The recordings on this phone always have music.':'Plays the recording with music, if there is one.';
+  {const n=AB()==='NLT'&&!freeA();$('voR').hidden=!n;$('voS').value=RK()==='NLH'?'NLH':'NLT';$('voV').textContent=RK()==='NLH'?'Women’s voices':'Holy Sanctuary'}
   $('spV').textContent=rate()+'x';$('spD').disabled=rate()===RATES[0];$('spU').disabled=rate()===2;$('auZ').value=sleep;$('auZv').textContent=$('auZ').selectedOptions[0].textContent;
   document.querySelectorAll('[data-au]').forEach(i=>{i.checked=i.dataset.au==='music'&&(VP()||esvOnly())?false:auOpt(i.dataset.au)||i.disabled});
 }
 $('rs').addEventListener('change',e=>{const k=e.target.dataset.au;if(!k)return;lsSet('bible-au-'+k,e.target.checked?'1':'0');if(k==='music'&&R)cueAudio(R.b,R.c);if(k==='sync'&&!e.target.checked)setNow(-1)});
-function auInfo(){const F=heldN(),k=freeA()?{mark:freeA().mark,free:1}:bb()||(F?{mark:lsGet('bible-file-c'+(RK()==='NLT'?'':'-'+RK()),'')}:yvaOn()?{mark:YVA.mark||'',yv:1}:esvA()?{mark:'ESV Audio Bible, read by David Cochran Heath. © Crossway.',ev:1}:null);$('bRs').hidden=PREVIEW||!nlt();$('bAu').hidden=$('bRs').hidden||!!HOST;ofInfo();shInfo();hlInfo();vrInfo();$('bAu').innerHTML=k?AB()+' audio is on<small>'+(F?F.toLocaleString('en-US')+(F===1?' chapter':' chapters')+' on this phone.':k.free?'Read by Barry Hays.':k.ev?'Streaming from ESV.org.':k.yv?'Streaming from YouVersion.':'Streaming from Bible Brain.')+' Tap to add or change.</small>':'Add the '+AB()+' audio<small>'+(AB()==='NLT'?'Holy Sanctuary version, kept on this phone.':'From a download, kept on this phone.')+'</small>';$('cpA').hidden=!k;$('cpA').textContent=k?'Audio: '+(AB()==='NLT'?RN(RK()):(cur()||{}).name)+'. '+(k.mark||'')+(k.free?' Provided by '+freeA().by+'.':k.ev?' Provided by ESV.org.':k.yv?' Provided by YouVersion.':' Provided by Faith Comes By Hearing.'):'';$('cpN').hidden=AB()!=='NLT'}
+function auInfo(){const F=heldN(),k=freeA()?{mark:freeA().mark,free:1}:bb()||(F?{mark:lsGet('bible-file-c'+(RK()==='NLT'?'':'-'+RK()),'')}:yvaOn()?{mark:YVA.mark||'',yv:1}:esvA()?{mark:'ESV Audio Bible, read by David Cochran Heath. © Crossway.',ev:1}:null);$('bRs').hidden=PREVIEW||!nlt();$('bAu').hidden=$('bRs').hidden||(!!HOST&&!!bb()&&!F);ofInfo();shInfo();hlInfo();vrInfo();$('bAu').innerHTML=k?AB()+' audio is on<small>'+(F?F.toLocaleString('en-US')+(F===1?' chapter':' chapters')+' on this phone.':k.free?'Read by Barry Hays.':k.ev?'Streaming from ESV.org.':k.yv?'Streaming from YouVersion.':'Streaming from Bible Brain.')+' Tap to add or change.</small>':'Add the '+AB()+' audio<small>'+(AB()==='NLT'?'Holy Sanctuary version, kept on this phone.':'From a download, kept on this phone.')+'</small>';$('cpA').hidden=!k;$('cpA').textContent=k?'Audio: '+(AB()==='NLT'?RN(RK()):(cur()||{}).name)+'. '+(k.mark||'')+(k.free?' Provided by '+freeA().by+'.':k.ev?' Provided by ESV.org.':k.yv?' Provided by YouVersion.':' Provided by Faith Comes By Hearing.'):'';$('cpN').hidden=AB()!=='NLT'}
 $('bAu').onclick=()=>{if(freeA()){openOff();return}const k=bb0();$('auK').value='';$('auK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('auX').textContent='';$('auOff').hidden=!k;$('mn').hidden=true;AK='';if(!adding)$('afX').textContent='';drawFiles();openOv('au');$('au').firstElementChild.scrollTop=0};
 $('auOff').onclick=async()=>{if(await ask('Disconnect the audio?','The key is erased from this phone.','Disconnect')){lsSet('bible-bb','null');memo.clear();fmemo.clear();auInfo();drawAudioSet();closeOv('au');toast('Bible Brain disconnected')}};
 $('auOk').onclick=async()=>{
@@ -2575,7 +2575,7 @@ addEventListener('online',()=>{if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoo
 /* ---------- start ---------- */
 if(PREVIEW||TEST)document.querySelectorAll('[data-app]').forEach(e=>e.hidden=true);
 $('ver').textContent=PREVIEW?'Preview':TEST?'Test copy of version '+BUILD:'Version '+BUILD;
-if(HOST)['clH','clI','bCl','bClR'].forEach(i=>$(i).remove());
+if(HOST){['clH','clI','bCl','bClR'].forEach(i=>$(i).remove());document.querySelector('.afk').style.display='none'}
 load();syncMark();applyTheme();if(!HOST)cloudInfo();nltInfo();auInfo();vdInfo();setSize();loadFiles();setTimeout(()=>{if(nlt())yvaLook(AB())},1200);
 if(TEST){document.querySelector('h1').insertAdjacentHTML('beforeend','<span class="tst">TEST</span>');document.title='Test · '+document.title}
 refresh();
