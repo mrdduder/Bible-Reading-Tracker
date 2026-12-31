@@ -338,7 +338,7 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 .srm{display:block;margin:14px auto 6px;height:44px;padding:0 22px}
 #vdC{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:136px;margin-top:8px;padding:13px 16px 14px;border-radius:22px;text-align:left;color:#fff;background:linear-gradient(165deg,#56788f 0,#8089a0 52%,#4b4450 100%)}
 #vdC:active{opacity:.9}
-#vdC img{position:absolute;z-index:-2;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .35s;pointer-events:none}
+#vdC img{position:absolute;z-index:-2;inset:-70px;width:calc(100% + 140px);height:calc(100% + 140px);object-fit:cover;filter:blur(38px) saturate(1.15);opacity:0;transition:opacity .35s;pointer-events:none}
 #vdC img.in{opacity:1}
 #vdC::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.34) 40%,rgba(0,0,0,.6) 100%)}
 .vdt{display:flex;align-items:flex-start;gap:10px;width:100%}
@@ -349,12 +349,11 @@ html:not([data-style="slate"]) .rw input[type=checkbox]:checked::before{backgrou
 #vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:auto;padding-top:10px;font:400 18px/1.38 ui-serif,"New York",Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 #vd{align-items:stretch;background:#000}
 #vd .sh{position:relative;isolation:isolate;max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:#000 linear-gradient(180deg,#000 0 16px,#3d5261 120px,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
-/* the day's art has its own words printed across the middle: that part is shown soft, the top and bottom sharp */
+/* the day's art always has words printed on it, which would run behind the verse: all of it is shown soft, for its colors */
 .vda{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
 .vda.in{opacity:1}
 .vda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vda img:first-child{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(30px)}
-.vda img:last-child{-webkit-mask-image:linear-gradient(#000 0 20%,transparent 33%,transparent 74%,#000 88%);mask-image:linear-gradient(#000 0 20%,transparent 33%,transparent 74%,#000 88%)}
+.vda img{inset:-90px;width:calc(100% + 180px);height:calc(100% + 180px);filter:blur(52px) saturate(1.15)}
 .vda::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0 16px,rgba(0,0,0,.6) 48px,transparent 130px),linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.42) 45%,rgba(0,0,0,.6))}
 .vdb p,.vdb h2,.vdb small{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 #vdQ{margin-top:26px;font-size:11.5px;opacity:.7}
@@ -716,7 +715,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.1';
+const BUILD='2.5.2';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -2414,9 +2413,8 @@ async function drawArt(){
   const card=$('vdC'),pg=$('vdA');if(!a){card.querySelectorAll('img').forEach(x=>x.remove());card.dataset.art='';pg.innerHTML='';pg.dataset.art='';pg.classList.remove('in');$('vdQ').hidden=true;return}
   const pic=(s,done)=>{const i=new Image();i.alt='';i.decoding='async';i.referrerPolicy='no-referrer';i.onload=done;i.onerror=()=>{i.remove();lsSet('bible-art','')};i.src=sized(a.url,s);return i};
   if(!card.querySelector('img')||card.dataset.art!==a.url){card.querySelectorAll('img').forEach(x=>x.remove());card.dataset.art=a.url;
-    // only the top of the picture is free of words; a tall one can start a little lower
-    const i=pic('full',()=>i.classList.add('in'));i.style.transform='translateY(-'+(a.r<.8?9:0)+'%)';card.prepend(i)}
-  if(pg.dataset.art!==a.url||!pg.firstChild){pg.dataset.art=a.url;pg.classList.remove('in');pg.innerHTML='';const one=pic('card',()=>pg.classList.add('in'));pg.append(one,pic('full',null))}
+    const i=pic('thumb',()=>i.classList.add('in'));card.prepend(i)}
+  if(pg.dataset.art!==a.url||!pg.firstChild){pg.dataset.art=a.url;pg.classList.remove('in');pg.innerHTML='';pg.append(pic('thumb',()=>pg.classList.add('in')))}
   $('vdQ').textContent=a.by?'Picture '+a.by:'';$('vdQ').hidden=!a.by;
 }
 let VD=null,vdDay='';
