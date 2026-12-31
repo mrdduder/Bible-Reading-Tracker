@@ -46,6 +46,7 @@ html[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--sf);color:var(--ink);font-family:var(--sans);font-synthesis:none;overflow:hidden}
+#bs,#be,html.hold *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}#be input{-webkit-user-select:text!important;user-select:text!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:focus-visible,input:focus-visible{outline:2px solid var(--p);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -705,7 +706,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.4.1';
+const BUILD='2.4.2';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1114,10 +1115,10 @@ $('bkP').onclick=()=>step(-1);$('bkN').onclick=()=>step(1);
 $('bNext').onclick=goPlace;
 /* hold the bookmark, on the front page or while reading, for the others */
 function onHold(el,fn){
-  let t=0,x=0,y=0,hit=0;const off=()=>{clearTimeout(t);t=0},go=()=>{t=0;hit=Date.now();fn()};
-  el.addEventListener('touchstart',e=>{off();hit=0;if(e.touches.length!==1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(go,430)},{passive:true});
+  let t=0,x=0,y=0,hit=0;const off=()=>{clearTimeout(t);t=0},hold=on=>document.documentElement.classList.toggle('hold',on),go=()=>{t=0;hit=Date.now();fn();const q=getSelection();if(q)q.removeAllRanges()};
+  el.addEventListener('touchstart',e=>{off();hit=0;hold(true);if(e.touches.length!==1)return;x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(go,430)},{passive:true});
   el.addEventListener('touchmove',e=>{if(t&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>9)off()},{passive:true});
-  ['touchend','touchcancel'].forEach(n=>el.addEventListener(n,e=>{off();if(hit){hit=Date.now();if(n==='touchend'&&e.cancelable)e.preventDefault()}}));
+  ['touchend','touchcancel'].forEach(n=>el.addEventListener(n,e=>{off();setTimeout(()=>hold(false),350);if(hit){hit=Date.now();if(n==='touchend'&&e.cancelable)e.preventDefault()}}));
   el.addEventListener('contextmenu',e=>{e.preventDefault();if(t||Date.now()-hit>900){off();go()}});
   el.addEventListener('click',e=>{if(hit&&Date.now()-hit<600){hit=0;e.stopImmediatePropagation();e.preventDefault()}},true);
 }
