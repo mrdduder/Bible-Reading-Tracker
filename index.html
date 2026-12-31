@@ -715,7 +715,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.2';
+const BUILD='2.5.3';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -946,8 +946,8 @@ function drawCard(){
   paintBk();
   const s=streak(),n=total(),t=new Date();
   $('stN').textContent=s.n;$('stL').textContent=s.n===1?'day in a row':'days in a row';
-  $('stS').textContent=s.today?'Read today'+(s.best>s.n?' · best '+s.best:''):s.n?'Read today to keep it going':'Check off a chapter to start';
-  $('stI').textContent='A day counts when you check off at least one chapter. Longest so far: '+s.best+(s.best===1?' day.':' days.')+(usedMul('r')?' This month’s mulligan is used.':' You have 1 mulligan this month, in case you miss a day.');
+  $('stS').textContent=s.today?'Read today'+(s.best>s.n?' · best '+s.best:''):s.n?'Read today to keep it going':'Read a chapter to start';
+  $('stI').textContent='A day counts when you finish at least one chapter, even one you’ve read before. Longest so far: '+s.best+(s.best===1?' day.':' days.')+(usedMul('r')?' This month’s mulligan is used.':' You have 1 mulligan this month, in case you miss a day.');
   const mr=mulligan('r');$('stM').hidden=!mr;$('stS').hidden=!!mr;if(mr)$('stM').textContent='Save '+mr.keep.toLocaleString('en-US')+'-day streak';
   const sun=addD(t,-t.getDay());
   $('wkd').innerHTML='SMTWTFS'.split('').map((l,i)=>{const d=addD(sun,i);return`<span class="${S.days[dk(d)]?'on ':''}${isMul('r',dk(d))?'mg ':''}${i===t.getDay()?'td':i>t.getDay()?'fut':''}">${l}<i></i></span>`}).join('');
@@ -2258,16 +2258,17 @@ let posT=0;
 const savePos=()=>lsSet('bible-pos',JSON.stringify([A.b.id,A.c,Math.floor(au.currentTime),[...A.got].join(',')]));
 const heard=()=>A?A.got.size/100:0;
 /* Only the chapter that was heard is marked. A book fills in when all of its chapters are. */
-function markHeard(min){if(!A||!R||!auOpt('mark')||has(A.b,A.c)||heard()<min)return;tapCh(A.b,A.c,true);finished();drawReader()}
+function again(b,c){const t=dk(new Date()),w=(S.read[b.id]||{})[c];if(!w||dk(new Date(w*1000))===t)return;S.days[t]=(S.days[t]||0)+1;save();refresh()} // checked off today: it counted then
+function markHeard(min){if(!A||!R||heard()<min)return;const old=has(A.b,A.c);if(!old&&!auOpt('mark'))return;if(R.b===A.b&&R.c===A.c){if(old&&R.done)return;R.done=true}if(old){again(A.b,A.c);return}tapCh(A.b,A.c,true);finished();drawReader()}
 /* reading without the audio: it counts once the end is on screen, you came to it from the top (or from your bookmark), and there was time to read it */
 setInterval(()=>{
-  if(!R||!R.ready||R.done||document.hidden||$('rd').hidden||!auOpt('mark')||SEL||[...document.querySelectorAll('.ov')].some(o=>!o.hidden&&o.id!=='rd'))return;if(has(R.b,R.c)){R.done=true;return}
+  if(!R||!R.ready||R.done||document.hidden||$('rd').hidden||SEL||[...document.querySelectorAll('.ov')].some(o=>!o.hidden&&o.id!=='rd'))return;const old=has(R.b,R.c);if(!old&&!auOpt('mark'))return;
   const box=$('rdC'),l=[...box.querySelectorAll('.vb')].pop();if(!l||!box.clientHeight||box.querySelector('.gap'))return;
   if(R.words==null){R.words=box.textContent.split(/\s+/).length;R.secs=0}
   const f=box.scrollTop/Math.max(1,box.scrollHeight);R.secs++;if(box.scrollTop<60)R.from=0;else if(R.from==null&&R.follow)R.from=f;
   if(R.from==null||A&&!au.paused||l.getBoundingClientRect().bottom>=box.getBoundingClientRect().bottom+24)return;
   if(R.secs<Math.max(8,R.words*(1-R.from)/8))return; // 480 words a minute: faster than that is flipping through
-  R.end=R.done=true;tapCh(R.b,R.c,true);finished();drawReader();
+  R.end=R.done=true;if(old){again(R.b,R.c);return}tapCh(R.b,R.c,true);finished();drawReader();
 },1000);
 au.addEventListener('timeupdate',()=>{
   if(!A||!R)return;const t=au.currentTime,dt=t-lastT,d=len();if(d&&dt>0&&dt<3)for(let i=Math.floor(lastT/d*100);i<=Math.min(99,Math.floor(t/d*100));i++)A.got.add(i);lastT=t;
