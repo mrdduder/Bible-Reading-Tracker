@@ -66,6 +66,8 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 .pill.on{background:var(--pc);color:var(--opc);border-color:transparent}
 #bSearch{flex:1;min-width:0}
 .pill svg{flex:none}
+#hmB svg{width:19px;height:19px}.x[data-home] svg{width:20px;height:20px;display:block;margin:auto}
+#rd .rd-h{gap:0;padding-left:8px;padding-right:8px}#rd .rd-h .ib{width:44px}#rd #rdV{min-width:46px}#rd #rdT{padding:0 8px}
 
 .main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:2px 10px max(14px,env(safe-area-inset-bottom))}
 .main.sel{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -448,7 +450,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <header class="bar">
   <div class="r1"><h1>The Books of the Bible</h1><button class="ico" id="bMenu" aria-label="Settings">⋯</button></div>
   <div class="r2">
-   <div class="vseg" id="vw" role="group" aria-label="How to pick a book"><button data-v="grid">Grid</button><button data-v="wheel">Wheel</button><button data-v="list">List</button></div>
+   <div class="vseg" id="vw" role="group" aria-label="How to pick a book"><button data-v="grid">Grid</button><button data-v="wheel">Wheel</button><button data-v="list">List</button></div><button class="pill" id="hmB" data-home hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg>Home</button>
    <button class="pill" id="bSearch" aria-label="Search the Bible"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button>
    <button class="pill" id="bSel">Select</button>
   </div>
@@ -472,12 +474,12 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="sr" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Search the Bible">
- <div class="srb"><button class="srk" data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button><label class="srf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg><input id="srQ" class="srq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search the Bible"></label></div>
+ <div class="srb"><button class="srk" data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button><label class="srf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg><input id="srQ" class="srq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search the Bible"></label><button class="srk" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button></div>
  <div class="srl" id="srL"></div>
 </div></div>
 
 <div class="ov" id="rd" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="rdT">
- <div class="rd-h"><button class="ib" data-x aria-label="Close reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2><button id="rdT"></button></h2><button id="rdV" aria-label="Bible version"></button><button class="ib" id="rdB"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11v18l-5.5-4.6L6.5 21z"/></svg></button><button class="ib" id="rdQ" aria-label="Search for a book or chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg></button></div>
+ <div class="rd-h"><button class="ib" data-x aria-label="Close reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><h2><button id="rdT"></button></h2><button id="rdV" aria-label="Bible version"></button><button class="ib" id="rdB"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11v18l-5.5-4.6L6.5 21z"/></svg></button><button class="ib" id="rdQ" aria-label="Search for a book or chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg></button></div>
  <div class="rd-c" id="rdC" tabindex="-1"></div>
  <div class="rd-f">
   <div id="hp" role="dialog" aria-label="Highlight" hidden><div class="hph"><b id="hpR"></b><button id="hpX" aria-label="Close">✕</button></div>
@@ -492,7 +494,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="rs" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="rsH">
- <div class="rd-h"><button class="bk" data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button><h2 id="rsH">Player Settings</h2><span style="flex:none;width:46px"></span></div>
+ <div class="rd-h"><button class="bk" data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button><h2 id="rsH">Player Settings</h2><button class="bk" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button></div>
  <button class="rw" id="rsA"><span>Audio<small id="rsAs"></small></span><em id="rsAv"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
  <label class="rw"><span>Background music<small>Plays the recording with music, if there is one.</small></span><input type="checkbox" data-au="music"></label>
  <div class="rw sl" id="voR" hidden><span>NLT voice<small>Holy Sanctuary has music behind it.</small></span><em id="voV"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><select id="voS" aria-label="NLT voice"><option value="NLT">Holy Sanctuary, with music</option><option value="NLH">Women’s voices (her.BIBLE)</option></select></div>
@@ -517,9 +519,9 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 <div class="ov" id="nt" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="ntH"><div class="sh-h"><h2 id="ntH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
  <textarea id="ntT" placeholder="Write your note" aria-label="Your note"></textarea>
  <div class="acts" style="margin-top:12px"><button id="ntD">Delete note</button><button class="pri" id="ntS">Save</button></div></div></div>
-<div class="ov" id="hv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Highlights and notes"><div class="sh-h"><h2>Highlights and notes</h2><button class="x" data-x aria-label="Close">✕</button></div><div id="hvL"></div></div></div>
+<div class="ov" id="hv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Highlights and notes"><div class="sh-h"><h2>Highlights and notes</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div><div id="hvL"></div></div></div>
 
-<div class="ov" id="bs" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Bookmarks"><div class="sh-h"><h2>Bookmarks</h2><button class="x" data-x aria-label="Close">✕</button></div><button id="bsA"></button><div id="bsL"></div></div></div>
+<div class="ov" id="bs" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Bookmarks"><div class="sh-h"><h2>Bookmarks</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div><button id="bsA"></button><div id="bsL"></div></div></div>
 <div class="ov" id="be" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="beH"><div class="sh-h"><h2 id="beH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
  <div class="hcs" id="beC"></div>
  <label class="fld" style="margin-top:12px">Name (optional)<input id="beN" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Study, With my wife…"></label>
@@ -529,7 +531,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <p class="hint" id="beI">This is your main bookmark. It moves along as you read.</p>
  <div class="acts"><button id="beD">Delete</button><button class="pri" id="beO">Done</button></div></div></div>
 
-<div class="ov" id="cp" hidden><div class="sh cp" role="dialog" aria-modal="true" aria-label="Copyright"><div class="sh-h"><h2>Copyright</h2><button class="x" data-x aria-label="Close">✕</button></div>
+<div class="ov" id="cp" hidden><div class="sh cp" role="dialog" aria-modal="true" aria-label="Copyright"><div class="sh-h"><h2>Copyright</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p id="cpN">Scripture quotations marked (NLT) are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Carol Stream, Illinois 60188. All rights reserved.</p>
  <p id="cpT"></p>
  <p id="cpA" hidden></p>
@@ -537,7 +539,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="mn" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Settings">
- <div class="sh-h"><h2>Settings</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Settings</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <div class="lb" style="margin-top:4px">Bible text</div>
  <button class="mb" id="bVr" hidden></button>
  <button class="mb" id="bNl"></button>
@@ -587,7 +589,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="nl" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="New Living Translation">
- <div class="sh-h"><h2>New Living Translation</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>New Living Translation</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint">Copy your key from the <a href="https://api.bible" target="_blank" rel="noopener" style="color:var(--ink)">API.Bible dashboard</a>, then paste it here. It is saved only on this phone and sent only to API.Bible.</p>
  <label class="fld">API.Bible key<input id="nlK" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
  <p class="hint" id="nlM" role="status"></p>
@@ -595,7 +597,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="au" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Bible audio">
- <div class="sh-h"><h2 id="auH">NLT audio</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2 id="auH">NLT audio</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <div class="acts" id="afW" hidden style="margin:0 0 14px"><button data-vk="NLT">Holy Sanctuary</button><button data-vk="NLH">Women’s voices</button></div>
  <div class="afh">Recordings on this phone</div>
  <div class="afr" id="afN"><span>New Testament</span><b></b></div>
@@ -614,7 +616,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="vr" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Bible version">
- <div class="sh-h"><h2>Bible version</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Bible version</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <div class="afh">On this phone</div><div id="vrL"></div>
  <button class="mb" id="vrC" style="margin-top:6px">Check every verse<small>Makes sure nothing is missing or changed in the versions on this phone.</small></button>
  <div id="vrG"><div class="afh" style="margin-top:20px">Download</div><div id="vrF"></div></div>
@@ -625,12 +627,12 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  </div>
 </div></div>
 
-<div class="ov" id="cv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Check every verse"><div class="sh-h"><h2>Check every verse</h2><button class="x" data-x aria-label="Close">✕</button></div>
+<div class="ov" id="cv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Check every verse"><div class="sh-h"><h2>Check every verse</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint" id="cvM" role="status"></p><div id="cvP"><div class="afb"><i></i></div></div><div id="cvL"></div>
  <div class="acts"><button id="cvC" hidden>Copy the result</button><button class="pri" id="cvG" hidden>Check again</button></div></div></div>
 
 <div class="ov" id="shr" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Share this app">
- <div class="sh-h"><h2>Share this app</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Share this app</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <div id="shA">
   <p class="hint">Invite people with a link. They get your Bible versions with no keys, downloads or accounts, and their own check marks, bookmark and streak.</p>
   <div class="stp"><b>1</b><div>Set up your free helper on Cloudflare. It keeps your keys private.<br><a class="pri" href="https://deploy.workers.cloudflare.com/?url=https://github.com/mrdduder/Bible-Reading-Tracker/tree/main/helper" target="_blank" rel="noopener">Set up the helper</a></div></div>
@@ -656,13 +658,13 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="inv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Invite">
- <div class="sh-h"><h2 id="inH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2 id="inH"></h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint">This link is only for them. Send it by text, and they open it in Safari and follow the steps.</p>
  <div class="acts"><button id="inC">Copy link</button><button class="pri" id="inS">Send link</button></div>
 </div></div>
 
 <div class="ov" id="of" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Offline">
- <div class="sh-h"><h2>Offline</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Offline</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint" id="ofT" role="status"></p>
  <div id="ofQ" hidden><div class="afb"><i></i></div></div>
  <div class="acts"><button class="pri" id="ofG" hidden>Try again</button></div>
@@ -674,7 +676,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="mv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Quick backup">
- <div class="sh-h"><h2 id="mvH"></h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2 id="mvH"></h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <div id="mvA">
   <p class="hint">Everything is copied and ready to paste. Don’t copy anything else until you’ve restored it.</p>
   <div class="stp"><b>1</b><div>Open the app in Safari. Tap Share, then Add to Home Screen, then Add. If you don’t see Share, tap ⋯ first.<br><a class="pri" id="mvS">Open in Safari</a><p class="hint" style="margin:8px 0 0">If nothing opens, go to this address in Safari:<br><span id="mvU" style="word-break:break-all"></span></p></div></div>
@@ -700,14 +702,14 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="yv" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse of the day">
- <div class="sh-h"><h2>Verse of the day</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Verse of the day</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint">Uses YouVersion’s own daily verse, shown in your NLT. Copy your App Key from the <a href="https://platform.youversion.com" target="_blank" rel="noopener" style="color:var(--ink)">YouVersion Platform</a> and paste it here. It is saved only on this phone.</p>
  <label class="fld">YouVersion App Key<input id="yvK" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
  <p class="hint" id="yvM" role="status"></p>
  <div class="acts"><button id="yvOff">Turn off</button><button class="pri" id="yvOk">Connect</button></div>
 </div></div>
 <div class="ov" id="vn" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Reminder setup">
- <div class="sh-h"><h2>Reminder setup</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Reminder setup</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint">Your GitHub sends the reminders, so it needs a private code from this phone. One code covers both. You only do this again if you change them.</p>
  <div class="stp"><b>1</b><div>Copy the code.<br><button class="pri" id="vnC">Copy code</button></div></div>
  <div class="stp"><b>2</b><div>Open the GitHub page. In <b>Name</b> type <code>VOTD</code>. Press and hold in <b>Secret</b> and paste.<br><a class="pri" href="https://github.com/mrdduder/Bible-Reading-Tracker/settings/secrets/actions/new" target="_blank" rel="noopener">Open GitHub</a></div></div>
@@ -722,7 +724,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="vs" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse streak">
- <div class="sh-h"><h2>Verse streak</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Verse streak</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <div class="vsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L5.5 13.5h5l-1.5 8 9-11.5h-5.5z"/></svg><b id="vsN"></b><p id="vsL" style="font-weight:600"></p><p class="hint" id="vsB" style="margin-top:8px"></p><div class="wkd" id="vsW"></div></div>
  <button class="mb" id="vsG" hidden></button>
  <p class="hint" id="vsM" style="text-align:center"></p>
@@ -731,20 +733,20 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="cl" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud backup">
- <div class="sh-h"><h2>Cloud backup</h2><button class="x" data-x aria-label="Close">✕</button></div>
+ <div class="sh-h"><h2>Cloud backup</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
  <p class="hint">A few seconds after every change, your check marks and streak are copied to a private folder on your GitHub.</p>
  <label class="fld">Backup repo (owner/name)<input id="clRepo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="owner/name"></label>
  <label class="fld">Access token<input id="clTok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
  <p class="hint" id="clM" role="status"></p>
  <div class="acts"><button id="clOff">Turn off</button><button class="pri" id="clOk">Save &amp; back up now</button></div>
 </div></div>
-<div class="ov" id="cc" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud copies"><div class="sh-h"><h2>Cloud copies</h2><button class="x" data-x aria-label="Close">✕</button></div><p class="hint">Tap a copy to put your check marks back the way they were then.</p><div id="ccL"></div></div></div>
+<div class="ov" id="cc" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud copies"><div class="sh-h"><h2>Cloud copies</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div><p class="hint">Tap a copy to put your check marks back the way they were then.</p><div id="ccL"></div></div></div>
 <div class="ov" id="ask" hidden><div class="sh" role="alertdialog" aria-modal="true" aria-labelledby="akT"><h2 id="akT"></h2><p class="hint" id="akP" style="font-size:15px"></p><div class="acts"><button id="akN">Cancel</button><button class="pri" id="akY"></button></div></div></div>
 <div class="toast" id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
 
 <script>
 'use strict';
-const BUILD='2.5.8';
+const BUILD='2.5.9';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1047,6 +1049,11 @@ function openBook(i,c){
 /* ---------- sheets, questions, messages ---------- */
 let dragged=false;
 function openOv(id){$(id).hidden=false}
+/* Home: back to the main page, in whichever view is picked there */
+function goHome(){if(picking)setPicking(false);[...document.querySelectorAll('.ov')].reverse().forEach(o=>{if(!o.hidden&&o.id!=='ask')closeOv(o.id)});$('main').scrollTop=0}
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))goHome()});
+const hmSee=()=>{const o=!$('bk').hidden;if(o)$('hmB').style.width=$('vw').offsetWidth?$('vw').offsetWidth+'px':$('hmB').style.width;$('vw').hidden=o;$('hmB').hidden=!o};
+new MutationObserver(hmSee).observe($('bk'),{attributes:true,attributeFilter:['hidden']});
 function closeOv(id){if(id==='rd')leaveReader();if(id==='nt')doneNote();$(id).hidden=true;if(id==='bk'){openI=-1;choosing=false;lsSet('bible-open','')}const q=$(id).querySelector('.sh');if(q)q.style.animation='';const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
 document.querySelectorAll('.ov').forEach(o=>{
   if(o.id==='ask')return;
@@ -1640,9 +1647,11 @@ const hostWhy=e=>e.status===410?'This invite was turned off. Ask the person who 
 const nltWhy=e=>HOST&&e.status?hostWhy(e):e.status&&(cur()||{}).src==='esv'?e.status===429?'The ESV is at its limit for now. Try again later.':'The ESV service had a problem ('+e.status+'). Try again in a minute.':e.message==='off'?'Connect the NLT in Settings first.':e.status===401||e.status===403?'API.Bible didn’t accept your key for this chapter. Check it in Settings, under Bible text.':e.status===429?'You’ve reached the limit of your free API.Bible plan for now. Try again later.':e.status?'API.Bible had a problem ('+e.status+'). Try again in a minute.':'No connection. This chapter isn’t saved on this phone yet.';
 let R=null,rdTurn=0,wake=null,rdT0=0;
 const chAt=(b,c,n)=>{c+=n;if(b.ap){const k=b.i-100;return c<1?k?[APO[k-1],APO[k-1].c]:null:c>b.c?APO[k+1]?[APO[k+1],1]:null:[b,c]}if(c<1)return b.i?[BOOKS[b.i-1],BOOKS[b.i-1].c]:null;if(c>b.c)return b.i<65?[BOOKS[b.i+1],1]:null;return[b,c]};
+/* a long name gets smaller first, and only then shorter */
+const fitT=s=>{const t=$('rdT'),big=()=>t.scrollWidth>t.clientWidth;t.style.fontSize='';for(const z of[14,13])if(big())t.style.fontSize=z+'px';if(big()){t.style.fontSize='';t.textContent=s}};
 function drawReader(){
   if(!R)return;const{b,c}=R,on=has(b,c),n=b.id==='PSA'?'Psalm':b.n,mk=$('rdM');
-  $('rdT').textContent=n+' '+c;$('rdT').setAttribute('aria-label',n+' '+c+', choose another chapter');
+  $('rdT').textContent=n+' '+c;fitT(b.s+' '+c);$('rdT').setAttribute('aria-label',n+' '+c+', choose another chapter');
   if(mk){mk.hidden=auOpt('mark');mk.classList.toggle('on',on);mk.lastElementChild.textContent=on?'Read':'Mark '+n+' '+c+' read';mk.setAttribute('aria-pressed',on)}
   $('rdL').href='https://live.bible.is/bible/'+BBX()+'/'+b.id+'/'+c;$('rdV').textContent=b.ap?'KJV':AB().replace(/^(NASB)(\d+)$/,'$1');$('rdV').hidden=PREVIEW;
   drawMark();$('rdP').disabled=!chAt(b,c,-1);$('rdN').disabled=!chAt(b,c,1);
