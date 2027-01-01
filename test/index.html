@@ -756,7 +756,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.16';
+const BUILD='2.5.17';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1685,8 +1685,14 @@ async function openReader(b,c,top,verse,o={}){
 let pickV=-1;
 function pickVerse(v){
   if(v<0)return;setNow(v);pickV=v;if(A)A.pick=[v,Date.now()];if(!A||!A.url||!len()||!A.tm.length)return;
-  const x=A.tm.find(o=>o.v===v)||[...A.tm].reverse().find(o=>o.v<v);pickV=-1;
+  const x=A.tm.find(o=>o.v===v&&!o.h)||[...A.tm].reverse().find(o=>o.v<v);pickV=-1;
   au.currentTime=v&&x?Math.min(x.t+.02,len()-.5):0;lastT=au.currentTime;handsOff=0;savePos();drawPlayer();
+}
+/* tap a title: the same, from the title */
+function pickHead(el){
+  const s=segs.findIndex(g=>g.h&&g.els.includes(el)),g=segs[s];if(!g)return false;const x=A&&A.url&&len()&&A.tm.find(o=>o.s===s);
+  if(!x){pickVerse(g.top?0:g.v);return true}
+  setNow(g.v,s);pickV=-1;A.pick=null;au.currentTime=Math.min(x.t+.02,len()-.5);lastT=au.currentTime;handsOff=0;savePos();drawPlayer();return true;
 }
 const toVerse=v=>{const el=(verses.get(v)||[])[0],box=$('rdC');if(el)box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-8};
 function topVerse(){const y=$('rdC').getBoundingClientRect().top+4;for(const[k,l]of verses)if(k>0&&l[l.length-1].getBoundingClientRect().bottom>y)return k;return 0}
@@ -1739,7 +1745,7 @@ $('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{
   c.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true});
   c.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y,q=e.timeStamp-s.t;s=null;if(q<700&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)turn(dx<0?1:-1)},{passive:true});
   c.addEventListener('touchcancel',()=>{s=null})})();
-$('rdC').addEventListener('click',e=>{if(e.target.closest('[data-fresh]')&&R){freshChapter(R.b,R.c);return}const f=e.target.closest('[data-fn]');if(f&&R){const k=notes[+f.dataset.fn];if(!k)return;$('foH').textContent=(R.b.id==='PSA'?'Psalm':R.b.n)+' '+R.c+':'+k.v;$('foT').innerHTML=k.h;openOv('fo')}else if(R&&!e.target.closest('button,a')&&e.target.closest('.vb')){const m=/\.(\d+)[^.]*$/.exec((e.target.closest('.vb').dataset.v||'').split('-')[0]);if(m)pickVerse(+m[1])}else if(e.target.closest('#rdM')&&R){tapCh(R.b,R.c);finished();drawReader()}else if(e.target.closest('[data-cp]'))openOv('cp');else if(e.target.closest('[data-again]')&&R)openReader(R.b,R.c)});
+$('rdC').addEventListener('click',e=>{if(e.target.closest('[data-fresh]')&&R){freshChapter(R.b,R.c);return}const f=e.target.closest('[data-fn]');if(f&&R){const k=notes[+f.dataset.fn];if(!k)return;$('foH').textContent=(R.b.id==='PSA'?'Psalm':R.b.n)+' '+R.c+':'+k.v;$('foT').innerHTML=k.h;openOv('fo')}else if(R&&!e.target.closest('button,a')&&e.target.closest('.vb')){if(pickHead(e.target.closest('.vb')))return;const m=/\.(\d+)[^.]*$/.exec((e.target.closest('.vb').dataset.v||'').split('-')[0]);if(m)pickVerse(+m[1])}else if(e.target.closest('#rdM')&&R){tapCh(R.b,R.c);finished();drawReader()}else if(e.target.closest('[data-cp]'))openOv('cp');else if(e.target.closest('[data-again]')&&R)openReader(R.b,R.c)});
 function nltInfo(){const k=nlt();$('bNl').hidden=PREVIEW||!!HOST;$('bNl').innerHTML=k?'New Living Translation is on<small>Tap to change the key or disconnect.</small>':'Connect the New Living Translation<small>Read chapters right here with your free API.Bible key.</small>'}
 function openNlt(){const k=nlt();$('nlK').value='';$('nlK').placeholder=k?'Saved. Leave empty to keep it':'Paste your key';$('nlM').textContent='';$('nlOff').hidden=!k;$('mn').hidden=true;openOv('nl')}
 $('bNl').onclick=openNlt;
@@ -1809,7 +1815,7 @@ function netAudio(b,c){
 }
 /* ---------- the recording kept on this phone ----------
    The user downloads it from Faith Comes By Hearing's own MP3 page and picks the file. It is copied into this app's storage and never leaves the phone. */
-let fdb=null,adding=null;const FA=new Set(),FAV='t1:',chId0=(b,c)=>b.id+'.'+c;
+let fdb=null,adding=null;const FA=new Set(),FAV='t2:',chId0=(b,c)=>b.id+'.'+c;
 const openFiles=()=>fdb||(fdb=new Promise((y,n)=>{const r=indexedDB.open(LSP+'bible-audio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('a');r.result.createObjectStore('m')};r.onsuccess=()=>{r.result.onclose=()=>{fdb=null};y(r.result)};r.onerror=()=>n(r.error);r.onblocked=()=>n(new Error('blocked'))}).catch(e=>{fdb=null;throw e}));
 /* iPhones can drop the storage connection while the app is in the background, so every step gets a second try */
 async function inStore(name,mode,f){for(let i=0;;i++)try{const d=await openFiles();return await new Promise((y,n)=>{const t=d.transaction(name,mode),q=f(t.objectStore(name));t.oncomplete=()=>y(q&&q.result);t.onerror=t.onabort=()=>n(t.error||new Error('stopped'))})}catch(e){fdb=null;if(i||(e&&e.name==='QuotaExceededError'))throw e}}
@@ -1825,7 +1831,7 @@ function fileAudio(b,c){
   const p=(async()=>{
     const buf=await fGet('a',id);if(!buf)throw Object.assign(new Error('none'),{status:404});
     const k=bb();let tm=freeA()?await freeTm(b,c):await fGet('m','x:'+id).catch(()=>null)||[];if(!tm.length&&k){tm=await stamps(k.key,(isNLH(id)?'ENGNLH':VP()?'ENGNLT':BBX())+(b.nt?'N':'O')+(isNLH(id)||offl()[b.id]==='n'?'1':'2')+'DA',b,c);if(tm.length)fPut('m','x:'+id,tm).catch(()=>{})}const exact=!!tm.length;if(!exact)tm=await fGet('m',FAV+id).catch(()=>null)||[];
-    return{url:URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})),tm,file:id,fit:!tm.length};
+    return{url:URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'})),tm,file:id,fit:!tm.length||(exact&&AB()==='NLT'&&!isNLH(id)?'x':false)};
   })();
   fmemo.set(id,p);p.catch(()=>fmemo.delete(id));
   while(fmemo.size>4){const[k,o]=fmemo.entries().next().value;fmemo.delete(k);o.then(d=>URL.revokeObjectURL(d.url)).catch(()=>{})}
@@ -1867,23 +1873,51 @@ function align(db,w,intro){
     const I=[q];for(let i=V-2;i>=0;i--){q=B[i][q];I.unshift(q)}
     res=I.map((k,i)=>({v:w[i].v,t:Math.max(0,Math.round((C[k].t-.06)*100)/100)})).filter((x,i)=>!i||w[i].v!==w[i-1].v);
   }
-  return res;
+  if(res)res.cost=low;return res;
 }
 /* cut a verse into the pieces a reader pauses between */
 function pieces(v,t){const o=[];for(const m of t.replace(/\s+/g,' ').trim().matchAll(/[^.?!,;:\u2014]+[.?!,;:\u2014”’"')\]]*|[.?!,;:\u2014]+/g)){const q=m[0].trim(),n=q.replace(/[^\p{L}\p{N}]/gu,'').length;if(!n){continue}const e=/[.?!][”’"')\]]*$/.test(q)?2:/[,;:\u2014][”’"')\]]*$/.test(q)?1:0,l=o[o.length-1];if(l&&(l.n<9||n<6)&&l.e<2){l.n+=n;l.e=e}else o.push({v,n,e})}return o}
-function letters(){
-  const m=new Map();$('rdC').querySelectorAll('.vb[data-v]').forEach(el=>{if(el.classList.contains('hd')||el.classList.contains('lv'))return;const x=/\.(\d+)[a-z]?(?:-.*)?$/.exec(el.dataset.v);if(!x)return;const q=el.cloneNode(true);q.querySelectorAll('sup,.fn,.hn').forEach(y=>y.remove());const v=+x[1];if(!v&&R.b.id!=='PSA')return;m.set(v,(m.get(v)||'')+' '+q.textContent.replace(/\s+/g,' ').trim())});
-  return[...m].sort((a,b)=>a[0]-b[0]).flatMap(([v,t])=>pieces(v,t));
+/* The chapter in the order it is read: verses, and the titles between them. A verse with a title in the middle is two parts. */
+let segs=[];
+function mapSegs(){
+  segs=[];const b=R&&R.b.id;
+  $('rdC').querySelectorAll('.vb').forEach(el=>{
+    if(el.classList.contains('lv'))return;const h=el.classList.contains('hd')||b==='SNG'&&el.classList.contains('sm'),x=/\.(\d+)[a-z]?(?:-.*)?$/.exec(el.dataset.v||'');
+    if(!h&&(!x||!+x[1]&&b!=='PSA'))return;
+    const q=el.cloneNode(true);q.querySelectorAll('sup,.fn,.hn').forEach(y=>y.remove());const t=q.textContent.replace(/\s+/g,' ').trim(),v=h?0:+x[1],l=segs[segs.length-1];if(h&&!/[\p{L}\p{N}]/u.test(t))return;
+    if(!h&&l&&!l.h&&l.v===v){l.t+=' '+t;l.els.push(el)}else segs.push({v,h,t,els:[el],top:h&&!segs.some(y=>y.v)})});
+  for(let i=segs.length-1,v=-1;i>=0;i--){if(!segs[i].h)v=segs[i].v;else segs[i].v=v<0?Math.max(0,...segs.map(y=>y.v)):v} // a title goes with the verse after it
+}
+/* v is the part's place in segs */
+function letters(heads){
+  const w=segs.flatMap((g,i)=>g.h?heads(g)?[{v:i,n:Math.max(4,g.t.replace(/[^\p{L}\p{N}]/gu,'').length),e:2,h:1}]:[]:pieces(i,g.t));w.forEach((x,i)=>{if(w[i+1]&&w[i+1].h)x.e=2});return w;
+}
+const toTm=l=>l.map(x=>{const g=segs[x.v];return{v:g.v,t:x.t,s:x.v,...(g.h?{h:1}:{})}});
+/* Are the titles read out loud? The Holy Sanctuary narrators do. For the others the chapter is matched both ways, and they count only when they clearly fit better. */
+const readsHeads=()=>AB()==='NLT'&&!VP();
+function fitAll(db){
+  const hs=readsHeads(),pick=hs?()=>true:g=>!g.top,n=segs.filter(g=>g.h&&pick(g)).length,no=align(db,letters(()=>false),2);if(!n)return no&&toTm(no);
+  const yes=align(db,letters(pick),2);if(!yes||no&&(no.cost-yes.cost)/n<(hs?-1.5:n>1?2.4:5.5))return no&&toTm(no);
+  const tm=toTm(yes);if(tm[0].h)tm[0].t=0;return tm;
+}
+/* exact verse times don't say where a title is: it goes in before its verse, or takes the front of it when the verse's time starts at the title */
+function addHeads(tm,fit){
+  const o=tm.map(x=>({...x}));
+  fit.forEach((h,i)=>{if(!h.h)return;const nx=fit.slice(i+1).find(x=>!x.h),k=o.findIndex(x=>x.v===h.v&&!x.h);if(!nx||k<0||nx.v!==h.v)return;const g=segs[h.s],e={v:h.v,t:h.t,s:h.s,h:1};
+    if(h.s&&segs[h.s-1].v===h.v&&!segs[h.s-1].h&&!g.top)return; // inside a verse: only the fitted times know where
+    if(Math.abs(nx.t-o[k].t)<=Math.abs(h.t-o[k].t)){if(k&&h.t<=o[k-1].t)return;e.t=Math.min(h.t,o[k].t)}else{e.t=o[k].t;o[k].t=Math.max(nx.t,e.t+.4)}
+    o.splice(k,0,e)});
+  if(o[0]&&o[0].h)o[0].t=0;return o;
 }
 async function fitVerses(){
   const a=A;if(!a||!a.d||!a.d.fit||a.fitting||!R||!R.ready||R.b!==a.b||R.c!==a.c||!len())return;
-  const w=letters(),L=len();if(!w.length)return;a.fitting=true;
-  {const sum=w.reduce((x,y)=>x+y.n,0),q=Math.min(4,L*.05);let c=0;a.tm=w.map(x=>{const t=q+(L-q*1.5)*c/sum;c+=x.n;return{v:x.v,t}}).filter((x,i,l)=>!i||l[i-1].v!==x.v);if(pickV>=0)pickVerse(pickV)} // a fair guess until the listening is done
+  const w=letters(readsHeads),L=len(),ex=a.d.fit==='x';if(!w.length||ex&&!w.some(x=>x.h))return;a.fitting=true;
+  if(!ex){const sum=w.reduce((x,y)=>x+y.n,0),q=Math.min(4,L*.05);let c=0;a.tm=toTm(w.map(x=>{const t=q+(L-q*1.5)*c/sum;c+=x.n;return{v:x.v,t}}).filter((x,i,l)=>!i||l[i-1].v!==x.v));if(pickV>=0)pickVerse(pickV)} // a fair guess until the listening is done
   if(a.d.bytes&&au.paused&&!a.want){a.fitting=false;return} // a stream is only listened to once you press play
   try{
     const buf=a.d.bytes?await a.d.bytes():await fGet('a',a.d.file),x=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,8000,8000),d=await x.decodeAudioData(buf);
-    const tm=align(loud(d.getChannelData(0)),w,2);if(!tm)return;
-    a.d.tm=tm;a.d.fit=false;fPut('m',FAV+a.d.file,tm).catch(()=>{});
+    if(!R||R.b!==a.b||R.c!==a.c||!segs.length)return;let tm=fitAll(loud(d.getChannelData(0)));if(!tm)return;if(ex)tm=addHeads(a.d.tm,tm);
+    a.d.tm=tm;a.d.fit=false;if(!ex){fPut('m',FAV+a.d.file,tm).catch(()=>{});inStore('m','readwrite',o=>{o.delete('t1:'+a.d.file)}).catch(()=>{})}
     if(A===a){a.tm=tm;if(a.pick&&a.pick[0]>=0&&(au.paused||Date.now()-a.pick[1]<4000))pickVerse(a.pick[0]);else follow(au.currentTime)}
   }catch(e){}
 }
@@ -2392,15 +2426,18 @@ au.addEventListener('ended',()=>{
 $('plR').addEventListener('input',()=>{seeking=true;drawPlayer()});
 $('plR').addEventListener('change',()=>{const d=len();if(d){au.currentTime=$('plR').value/1000*d;lastT=au.currentTime;handsOff=0;nowV=-1}seeking=false;drawPlayer()});
 /* follow along: with verse timings the verse is lit and kept in view; without them the page just drifts at the pace of the reading */
-function mapVerses(){verses=new Map();nowV=-1;$('rdC').querySelectorAll('[data-v]').forEach(el=>{const m=/\.(\d+)[a-z]?(?:-(?:.*\.)?(\d+)[a-z]?)?$/.exec(el.dataset.v);if(!m)return;for(let v=+m[1];v<=+(m[2]||m[1]);v++){if(!verses.has(v))verses.set(v,[]);verses.get(v).push(el)}})}
-function setNow(v){if(v===nowV)return;nowV=v;$('rdC').querySelectorAll('.now').forEach(e=>e.classList.remove('now'));(verses.get(v)||[]).forEach(e=>e.classList.add('now'))}
+function mapVerses(){mapSegs();verses=new Map();nowV=-1;$('rdC').querySelectorAll('[data-v]').forEach(el=>{const m=/\.(\d+)[a-z]?(?:-(?:.*\.)?(\d+)[a-z]?)?$/.exec(el.dataset.v);if(!m)return;for(let v=+m[1];v<=+(m[2]||m[1]);v++){if(!verses.has(v))verses.set(v,[]);verses.get(v).push(el)}})}
+/* s is the exact part being read: a title, or one half of a verse */
+let nowS=-1;
+function setNow(v,s=-1){if(v===nowV&&s===nowS)return;nowV=v;nowS=s;$('rdC').querySelectorAll('.now').forEach(e=>e.classList.remove('now'));partEls(v,s).forEach(e=>e.classList.add('now'))}
+const partEls=(v,s)=>s>=0&&segs[s]&&segs[s].v===v?segs[s].els:verses.get(v)||[];
 function follow(t){
   if(!auOpt('sync')||!verses.size){if(!au.paused)setNow(-1);return}
   if(au.paused&&pickV>=0)return;
   const box=$('rdC'),free=Date.now()>handsOff;
   if(A.tm.length){
-    let v=0;for(const x of A.tm){if(x.t<=t+.15)v=x.v;else break}
-    if(v===nowV)return;setNow(v);const el=(verses.get(v)||[])[0];
+    let v=0,s=-1;for(const x of A.tm){if(x.t<=t+.15){v=x.v;s=x.s==null?-1:x.s}else break}
+    if(v===nowV&&s===nowS)return;setNow(v,s);const el=partEls(v,s)[0];
     if(el&&free&&!au.paused){const q=box.getBoundingClientRect(),y=el.getClientRects()[0]||el.getBoundingClientRect(),to=Math.max(0,box.scrollTop+y.top-q.top-q.height*.3);if(Math.abs(to-box.scrollTop)>24)box.scrollTo({top:to,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   }else if(free&&!au.paused&&len()&&$('rdC').querySelector('.vb')){
     const end=box.querySelector('.rd-cr'),h=(end?end.offsetTop-box.offsetTop:box.scrollHeight),to=h*(t/len())-box.clientHeight*.4;
