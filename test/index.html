@@ -535,7 +535,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <label class="fld" style="margin-top:12px">Name (optional)<input id="beN" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Study, With my wife…"></label>
  <div class="fld" id="beW">Where<div><select id="beB" aria-label="Book"></select><select id="beP" aria-label="Chapter"></select></div></div>
  <label class="ck" id="beFw" style="margin:14px 2px"><input type="checkbox" id="beF"> Move it along as I read</label>
- <p class="hint" id="beI" style="margin-left:34px">Only when you open this bookmark and read on from there. Searching, or opening a chapter any other way, never moves it.</p>
+ <p class="hint" id="beI" style="margin-left:34px">Only when you open this bookmark and read on from there. Searching, or opening a chapter any other way, doesn’t move it, unless you finish the chapter it’s on.</p>
  <button class="mb" id="beM">Make this my main bookmark<small>It goes on the front page and moves along as you read. Your main one now stays where it is, in this list.</small></button>
  <button class="mb" id="beV" hidden></button>
  
@@ -756,7 +756,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.15';
+const BUILD='2.5.16';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -926,7 +926,6 @@ function syncMark(){ // after check marks change
   if(m.p&&!m.p.r&&!has(byId[m.p.b],m.p.c)){S.bm={...m.p};return} // the check mark was undone: back to where it was
   if(!has(byId[m.b],m.c)){m.r=0;return}
   if(S.bmk.s)return; // told to stay where it was put
-  if(!m.r&&R&&!R.follow&&R.b.id===m.b&&R.c===m.c){m.r=1;return} // read to the end, but not from the bookmark: it stays
   if(m.r)return; // already read when the bookmark went in: you are reading it again
   const u=nextFrom(byId[m.b],m.c);if(u)S.bm={b:u.b.id,c:u.c,v:0,r:0,p:{b:m.b,c:m.c,v:m.v,r:0}};
 }
