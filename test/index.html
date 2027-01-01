@@ -535,9 +535,10 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <label class="fld" style="margin-top:12px">Name (optional)<input id="beN" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Study, With my wife…"></label>
  <div class="fld" id="beW">Where<div><select id="beB" aria-label="Book"></select><select id="beP" aria-label="Chapter"></select></div></div>
  <label class="ck" id="beFw" style="margin:14px 2px"><input type="checkbox" id="beF"> Move it along as I read</label>
+ <p class="hint" id="beI" style="margin-left:34px">Only when you open this bookmark and read on from there. Searching, or opening a chapter any other way, never moves it.</p>
  <button class="mb" id="beM">Make this my main bookmark<small>It goes on the front page and moves along as you read. Your main one now stays where it is, in this list.</small></button>
  <button class="mb" id="beV" hidden></button>
- <p class="hint" id="beI">This is your main bookmark. It moves along as you read.</p>
+ 
  <div class="acts"><button id="beD">Delete</button><button class="pri" id="beO">Done</button></div></div></div>
 
 <div class="ov" id="cp" hidden><div class="sh cp" role="dialog" aria-modal="true" aria-label="Copyright"><div class="sh-h"><h2>Copyright</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div>
@@ -755,7 +756,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.14';
+const BUILD='2.5.15';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -851,7 +852,7 @@ function tidy(j){
   const bk=x=>x&&byId[x.b]&&+x.c>=1&&+x.c<=byId[x.b].c?{b:x.b,c:+x.c,v:Math.max(0,Math.min(200,Math.floor(+x.v||0))),r:x.r?1:0}:null;
   if(j.hl&&typeof j.hl==='object')for(const k in j.hl){const m=/^([1-3A-Z]{3})\.(\d+)$/.exec(k);if(!m||!byId[m[1]]||+m[2]<1||+m[2]>byId[m[1]].c||!Array.isArray(j.hl[k]))continue;
     const l=j.hl[k].map((x,i)=>{const v=x&&Array.isArray(x.v)?[...new Set(x.v.map(Number))].filter(n=>n>=1&&n<=200&&n%1===0).sort((a,b)=>a-b):[];return v.length&&(/^#[0-9a-f]{6}$/i.test(x.c||'')||x.n)?{i:String(x.i||k+i).slice(0,40),v,c:/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'',a:Math.max(10,Math.min(90,+x.a||40)),n:String(x.n||'').slice(0,20000)}:null}).filter(Boolean);if(l.length)o.hl[k]=l}
-  const bn=x=>({k:/^#[0-9a-f]{6}$/i.test(x&&x.k||'')?x.k.toLowerCase():'',n:String(x&&x.n||'').slice(0,40)});o.bmk=bn(j.bmk);
+  const bn=x=>({k:/^#[0-9a-f]{6}$/i.test(x&&x.k||'')?x.k.toLowerCase():'',n:String(x&&x.n||'').slice(0,40)});o.bmk=bn(j.bmk);if(j.bmk&&j.bmk.s)o.bmk.s=1;
   if(Array.isArray(j.bks))for(const x of j.bks.slice(0,50)){const y=bk(x);if(y)o.bks.push({i:'b'+o.bks.length+'-'+String(x.i||'').replace(/^b\d+-/,'').replace(/[^a-z0-9]/gi,'').slice(0,24),b:y.b,c:y.c,v:y.v,...bn(x),...(x.f?{f:1}:{})})}
   o.nobm=j.nobm?1:0;o.bm=bk(j.bm);if(o.bm&&j.bm.p){const p=bk(j.bm.p);if(p)o.bm.p=p}
   return o;
@@ -924,6 +925,8 @@ function syncMark(){ // after check marks change
   if(!m){if(S.last&&!S.nobm){const u=nextUp();if(u)S.bm={b:u.b.id,c:u.c,v:0,r:0}}return}
   if(m.p&&!m.p.r&&!has(byId[m.p.b],m.p.c)){S.bm={...m.p};return} // the check mark was undone: back to where it was
   if(!has(byId[m.b],m.c)){m.r=0;return}
+  if(S.bmk.s)return; // told to stay where it was put
+  if(!m.r&&R&&!R.follow&&R.b.id===m.b&&R.c===m.c){m.r=1;return} // read to the end, but not from the bookmark: it stays
   if(m.r)return; // already read when the bookmark went in: you are reading it again
   const u=nextFrom(byId[m.b],m.c);if(u)S.bm={b:u.b.id,c:u.c,v:0,r:0,p:{b:m.b,c:m.c,v:m.v,r:0}};
 }
@@ -934,30 +937,30 @@ function setMark(b,c,v){
 }
 function place(){const m=S.bm;if(total()===TOTAL&&!(m&&m.r))return null;return m?{b:byId[m.b],c:m.c,v:m.v>1?m.v:0,mark:true}:nextUp()}
 const placeName=p=>(p.b.id==='PSA'?'Psalm':p.b.n)+' '+p.c+(p.v?':'+p.v:'');
-function goPlace(){const u=place();if(!u)return;nlt()?openReader(u.b,u.c,0,0,{at:u.v||0}):openBook(u.b.i,u.c)}
+function goPlace(){const u=place();if(!u)return;nlt()?openReader(u.b,u.c,0,0,{at:u.v||0,follow:true}):openBook(u.b.i,u.c)}
 
 /* ---------- more bookmarks ----------
-   S.bm is the main one: it is on the front page and moves along as you read. S.bks are the others, which stay where you put them unless f is on (moves as you read). S.bmk is the main one's color and name. */
+   S.bm is the main one: it is on the front page and moves along as you read, unless S.bmk.s is on. It moves only when the reading started from it. S.bks are the others, which stay where you put them unless f is on (moves as you read). S.bmk is the main one's color and name. */
 const BC=['#c62f36','#2f7de1','#2e9e57','#e0a100','#8f5be8','#ef7a22','#e0559a'],bksOn=()=>S.bks.filter(x=>apoOn()||!byId[x.b].ap),bkAt=x=>placeName({b:byId[x.b],c:x.c,v:x.v>1?x.v:0});
 const paintBk=()=>{const e=document.documentElement;S.bmk.k?e.style.setProperty('--bkc',S.bmk.k):e.style.removeProperty('--bkc')};
 const here=()=>R&&R.ready&&!$('rd').hidden?{b:R.b.id,c:R.c,v:nowV>0?nowV:topVerse()}:null;
 let BE='',beNew='',beBack=null;
-function promote(){const x=bksOn()[0];if(!x)return null;S.bks=S.bks.filter(y=>y!==x);S.bm={b:x.b,c:x.c,v:x.v,r:has(byId[x.b],x.c)?1:0};S.bmk={k:x.k,n:x.n};S.nobm=0;return x}
+function promote(){const x=bksOn()[0];if(!x)return null;S.bks=S.bks.filter(y=>y!==x);S.bm={b:x.b,c:x.c,v:x.v,r:has(byId[x.b],x.c)?1:0};S.bmk={k:x.k,n:x.n,...(x.f?{}:{s:1})};S.nobm=0;return x}
 function drawBs(){
   const m=place(),l=bksOn(),row=(id,k,t,sub)=>`<div class="bkw"><button class="hr" data-bg="${id}" style="--bk:${k}">${RIB}<span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button><button class="ib" data-be="${id}" aria-label="Change ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button></div>`;
-  $('bsL').innerHTML=(m&&m.mark?row('main',S.bmk.k||BC[0],S.bmk.n||placeName(m),(S.bmk.n?placeName(m)+' · ':'')+(S.bmk.n?'Main':'Main bookmark')+', moves as you read'):'')+l.map(x=>row(x.i,x.k||BC[1],x.n||bkAt(x),(x.n?bkAt(x)+' · ':'')+(x.f?'Moves as you read':'Stays here'))).join('');
+  $('bsL').innerHTML=(m&&m.mark?row('main',S.bmk.k||BC[0],S.bmk.n||placeName(m),(S.bmk.n?placeName(m)+' · ':'')+(S.bmk.n?'Main':'Main bookmark')+(S.bmk.s?', stays here':', moves as you read')):'')+l.map(x=>row(x.i,x.k||BC[1],x.n||bkAt(x),(x.n?bkAt(x)+' · ':'')+(x.f?'Moves as you read':'Stays here'))).join('');
   const h=here();$('bsA').innerHTML='<b aria-hidden="true">+</b>'+(h?'Add a bookmark at '+esc(bkAt(h)):'Add a bookmark');
 }
 function openBs(){$('mn').hidden=$('toast').hidden=true;drawBs();openOv('bs');$('bs').firstElementChild.scrollTop=0}
 const bkSave=()=>{save();paintBk();drawCard();if(R){drawMark();drawHl()}if(!$('bs').hidden)drawBs();bmInfo()};
-const bkSnap=()=>{const t=JSON.stringify([S.bm,S.bmk,S.bks,S.nobm]);return()=>{[S.bm,S.bmk,S.bks,S.nobm]=JSON.parse(t);if(R)R.follow=!R.look&&!!(S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c);bkSave()}};
+const bkSnap=()=>{const r0=R,f0=R&&R.follow,l0=R&&R.look,t=JSON.stringify([S.bm,S.bmk,S.bks,S.nobm]);return()=>{[S.bm,S.bmk,S.bks,S.nobm]=JSON.parse(t);if(R&&R===r0){R.follow=f0;R.look=l0}bkSave()}};
 function goBk(id){
   const x=id!=='main'&&S.bks.find(y=>y.i===id);if(id!=='main'&&!x)return;['bs','be','mn'].forEach(o=>$(o).hidden=true);if(!x){goPlace();return}
   openReader(byId[x.b],x.c,0,0,{at:x.v||0,look:true,fb:x.f?x.i:''});
 }
 function openBe(id){
   const x=id==='main'?S.bmk:S.bks.find(y=>y.i===id),m=place();if(!x||id==='main'&&!(m&&m.mark))return;BE=id;beNew='';$('beD').textContent='Delete';$('toast').hidden=true;const h=here(),w=id==='main'?placeName(m):bkAt(x);
-  $('beH').textContent=w;$('beN').value=x.n;drawBc();$('beM').hidden=$('beFw').hidden=id==='main';$('beF').checked=!!x.f;$('beI').hidden=id!=='main';drawWh();
+  $('beH').textContent=w;$('beN').value=x.n;drawBc();$('beM').hidden=id==='main';$('beF').checked=id==='main'?!x.s:!!x.f;drawWh();
   const at=beAt(),mv=h&&!(h.b===at.b&&h.c===at.c&&(id==='main'&&R.follow||(h.v||1)===(at.v||1)));$('beV').hidden=!mv;if(mv)$('beV').textContent='Move it to '+bkAt(h);
   openOv('be');$('be').firstElementChild.scrollTop=0;
 }
@@ -1186,7 +1189,7 @@ $('beC').addEventListener('click',e=>{const b=e.target.closest('[data-bc]'),x=be
 $('beC').addEventListener('input',e=>{const x=beX();if(e.target.id!=='beU'||!x)return;x.k=e.target.value.toLowerCase();const l=e.target.parentElement;l.classList.add('on');l.style.setProperty('--own',x.k);$('beC').querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));bkSave()});
 $('beN').addEventListener('input',e=>{const x=beX();if(x){x.n=e.target.value.trim().slice(0,40);bkSave()}});
 $('beN').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-$('beF').addEventListener('change',e=>{const x=beX();if(!x||BE==='main')return;if(e.target.checked){x.f=1;if(R&&x.b===R.b.id&&x.c===R.c)R.fb=x.i}else{delete x.f;if(R&&R.fb===x.i)R.fb=''}bkSave();cloudSoon()});
+$('beF').addEventListener('change',e=>{const x=beX();if(!x)return;if(BE==='main'){if(e.target.checked){delete x.s;if(R&&S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c){R.follow=true;R.look=false}}else{x.s=1;if(R)R.follow=false}bkSave();cloudSoon();return}if(e.target.checked){x.f=1;if(R&&x.b===R.b.id&&x.c===R.c)R.fb=x.i}else{delete x.f;if(R&&R.fb===x.i)R.fb=''}bkSave();cloudSoon()});
 $('beO').onclick=()=>closeOv('be');
 $('beM').onclick=()=>{
   const i=S.bks.findIndex(y=>y.i===BE),x=S.bks[i];if(!x)return;const back=bkSnap(),m=S.bm;
@@ -1198,7 +1201,7 @@ $('beB').onchange=e=>{beGo({b:e.target.value,c:1,v:0});drawWh()};$('beP').onchan
 $('beD').onclick=()=>{const x=beX();if(!x)return;
   if(BE==='main'){
     const fresh=beNew;BE=beNew='';closeOv('be');if(fresh&&beBack){beBack();beBack=null;return}
-    const back=bkSnap();S.bm=null;S.bmk={k:'',n:''};S.nobm=1;const n=promote();if(R){R.follow=!!(!R.look&&S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c)}
+    const back=bkSnap();S.bm=null;S.bmk={k:'',n:''};S.nobm=1;const n=promote();if(R){R.follow=!!(!S.bmk.s&&!R.look&&S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c)}
     if(!n)$('bs').hidden=true;bkSave();cloudSoon();toast(n?'Bookmark deleted. '+(n.n||bkAt(n))+' is your main one now.':'Bookmark deleted',back);return;
   }
   const back=bkSnap();S.bks=S.bks.filter(y=>y!==x);BE='';const fresh=beNew;beNew='';closeOv('be');bkSave();if(!fresh)toast('Bookmark deleted',back)};
@@ -1668,10 +1671,10 @@ function drawReader(){
 }
 async function openReader(b,c,top,verse,o={}){
   pickV=-1;closeHl();
-  const me=++rdTurn,box=$('rdC');{const p=place();R={b,c,look:o.look||!!verse,ready:false,end:false,follow:false};R.follow=!R.look&&!(S.nobm&&!S.bm)&&(!!o.follow||!!(p&&p.b===b&&p.c===c));if(R.follow&&!(S.bm&&S.bm.b===b.id&&S.bm.c===c))setMark(b,c,0);
-  /* another bookmark that moves as you read: the one you came from, or one already in this chapter; never when looking something up */
-  const x=o.fb?S.bks.find(y=>y.i===o.fb&&y.f):!verse&&(!R.look||o.fbs)?S.bks.find(y=>y.f&&y.b===b.id&&y.c===c):null;R.fb=x?x.i:'';if(x&&!(x.b===b.id&&x.c===c)){Object.assign(x,{b:b.id,c,v:0});lsSet(KEY,JSON.stringify(S))}}$('rd').hidden=false;document.body.classList.add('rdg');drawReader();stayOn();cueAudio(b,c);
-  lsSet('bible-at',JSON.stringify([b.id,c,top||0,R.look?1:0,R.fb?1:0]));box.innerHTML='<p class="rd-n">Loading…</p>';box.scrollTop=0;
+  const me=++rdTurn,box=$('rdC');{const p=place();R={b,c,look:o.look||!!verse,ready:false,end:false,follow:false};R.follow=!R.look&&!S.bmk.s&&!(S.nobm&&!S.bm)&&(!!o.follow||!!(!S.bm&&p&&p.b===b&&p.c===c));if(R.follow&&!(S.bm&&S.bm.b===b.id&&S.bm.c===c))setMark(b,c,0);
+  /* another bookmark that moves as you read: only when the reading started from it */
+  const x=o.fb?S.bks.find(y=>y.i===o.fb&&y.f):o.fbs?S.bks.find(y=>y.f&&y.b===b.id&&y.c===c):null;R.fb=x?x.i:'';if(x&&!(x.b===b.id&&x.c===c)){Object.assign(x,{b:b.id,c,v:0});lsSet(KEY,JSON.stringify(S))}}$('rd').hidden=false;document.body.classList.add('rdg');drawReader();stayOn();cueAudio(b,c);
+  lsSet('bible-at',JSON.stringify([b.id,c,top||0,R.look?1:0,R.fb?1:0,R.follow?1:0]));box.innerHTML='<p class="rd-n">Loading…</p>';box.scrollTop=0;
   try{
     const d=await getChapter(b,c);if(me!==rdTurn)return;
     $('cpT').textContent=d.copyright;
@@ -1699,9 +1702,9 @@ function drawMark(){
   if(!R)return;const p=place(),on=R.follow;$('rdB').classList.toggle('on',on);$('rdB').setAttribute('aria-label',on?'You are at your main bookmark. Hold for all bookmarks':'Go to your main bookmark. Hold for all bookmarks');$('rdB').setAttribute('aria-pressed',on);
 }
 /* checked off in the reader: if the bookmark was here, it has gone on to the next chapter */
-function finished(){if(!R)return;const m=S.bm;R.fin=has(R.b,R.c);if(!R.fin&&m&&m.b===R.b.id&&m.c===R.c&&!R.look)R.follow=true;keepPlace();drawMark()}
+function finished(){if(!R)return;R.fin=has(R.b,R.c);keepPlace();drawMark()}
 /* puts the main bookmark somewhere. Never happens from a plain tap once there is one. */
-function mainTo(h){const back=bkSnap();S.bm=null;setMark(byId[h.b],h.c,h.v);if(R){R.follow=S.bm.b===R.b.id&&S.bm.c===R.c;if(R.follow)R.look=false}bkSave();cloudSoon();return back}
+function mainTo(h){const back=bkSnap();S.bm=null;setMark(byId[h.b],h.c,h.v);if(R){R.follow=!S.bmk.s&&S.bm.b===R.b.id&&S.bm.c===R.c;if(R.follow)R.look=false}bkSave();cloudSoon();return back}
 $('rdB').onclick=()=>{
   if(!R||!R.ready)return;const p=place();
   if(!(p&&p.mark)){const h=here();toast('Bookmark set at '+bkAt(h)+'. Hold the ribbon to add more.',mainTo(h));return}
@@ -1728,10 +1731,10 @@ $('rdJ').addEventListener('change',e=>{lsSet('bible-red',e.target.checked?'1':'0
 $('rdF').addEventListener('change',e=>{lsSet('bible-nofn',e.target.checked?'1':'0');setNotes()});
 $('rdZ').addEventListener('input',e=>{lsSet('bible-fs',e.target.value);fill(e.target);setSize()});
 $('rdK').addEventListener('change',e=>{lsSet('bible-awake',e.target.checked?'1':'0');stayOn()});
-const turn=n=>{const x=R&&chAt(R.b,R.c,n);if(!x)return;keepPlace();if(n>0)markHeard(.9);openReader(x[0],x[1],0,0,{follow:n>0&&R.follow&&(R.end||R.fin),fb:n>0&&(R.end||R.fin)?R.fb:''})}; // moving on during the last few words still counts
+const turn=n=>{const x=R&&chAt(R.b,R.c,n);if(!x)return;keepPlace();if(n>0)markHeard(.9);openReader(x[0],x[1],0,0,{look:R.look,follow:n>0&&(R.end||R.fin)&&(R.follow||!R.look&&!!S.bm&&S.bm.b===x[0].id&&S.bm.c===x[1]),fb:n>0&&(R.end||R.fin)?R.fb:''})}; // moving on during the last few words still counts
 $('rdP').onclick=()=>turn(-1);$('rdN').onclick=()=>turn(1);
 $('rdT').onclick=()=>{const b=R.b;closeOv('rd');if(picking)setPicking(false);openBook(b.i)};
-$('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{if(R&&$('rdC').querySelector('.vb')){lsSet('bible-at',JSON.stringify([R.b.id,R.c,Math.round($('rdC').scrollTop),R.look?1:0,R.fb?1:0]));keepPlace()}},250)},{passive:true});
+$('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{if(R&&$('rdC').querySelector('.vb')){lsSet('bible-at',JSON.stringify([R.b.id,R.c,Math.round($('rdC').scrollTop),R.look?1:0,R.fb?1:0,R.follow?1:0]));keepPlace()}},250)},{passive:true});
 /* swipe sideways to change chapter; not from the very edge (that is the iPhone's own back swipe) */
 (()=>{let s=null;const c=$('rdC');
   c.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true});
@@ -2382,9 +2385,9 @@ au.addEventListener('timeupdate',()=>{
   follow(t);drawPlayer();
 });
 au.addEventListener('ended',()=>{
-  if(!A||!R)return;const{b,c}=A,fl=R.follow,fb=R.fb;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
+  if(!A||!R)return;const{b,c}=A,fl=R.follow,fb=R.fb,look=R.look;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
   const n=chAt(b,c,1);
-  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n&&audOn(n[0],n[1])){A.want=true;openReader(n[0],n[1],0,0,{follow:fl,fb});return}
+  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n&&audOn(n[0],n[1])){A.want=true;openReader(n[0],n[1],0,0,{look,follow:fl,fb});return}
   drawPlayer();
 });
 $('plR').addEventListener('input',()=>{seeking=true;drawPlayer()});
@@ -2630,7 +2633,7 @@ const fromRead=/[?&]read=1/.test(location.search);if(fromRead)try{history.replac
 if(fromVotd)openVerse();else drawVerse();
 {const i=lsGet('bible-open','');if(/^\d+$/.test(i)&&+i<66&&view!=='wheel')openBook(+i)}
 if(fromVotd){/* the notification was tapped: the verse wins over where you left off */}
-else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3],fbs:!!a[4]});else if(fromRead)goPlace()}catch(e){}}
+else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3],fbs:!!a[4],follow:!!a[5]&&!!S.bm&&S.bm.b===a[0]&&S.bm.c===+a[1]});else if(fromRead)goPlace()}catch(e){}}
 else if(TEST)openNlt();
 try{if(lsGet('bible-build','')&&lsGet('bible-build','')!==BUILD&&!PREVIEW)toast('Updated to version '+BUILD);lsSet('bible-build',BUILD)}catch(e){}
 mvDone();
