@@ -258,6 +258,7 @@ html[data-theme="dark"] .t.part{--fill:color-mix(in srgb,var(--p) 58%,var(--sch)
 #ask .sh{border-radius:24px;max-width:400px;padding:20px;background:var(--sch)}
 html[data-theme="light"] #ask .sh{background:var(--sc)}
 html[data-theme="light"][data-style="slate"] .seg .on,html[data-theme="light"][data-style="custom"] .seg .on{background:#fff;color:var(--ink)}
+#akM{display:block;width:100%;margin:4px 0 10px;border-radius:999px;padding:15px 10px;font-weight:600;font-size:16px;background:var(--pc);color:var(--opc)}#akM[hidden]{display:none}
 #ask h2{margin:0 0 6px;font-size:20px;font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2b30;color:#fff;border-radius:999px;padding:4px 18px;min-height:44px;font-size:15px;z-index:200;width:max-content;max-width:92vw;display:flex;align-items:center;gap:14px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
 .toast button{font-weight:700;color:#cfd6ff;padding:10px 4px}
@@ -533,6 +534,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div class="hcs" id="beC"></div>
  <label class="fld" style="margin-top:12px">Name (optional)<input id="beN" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Study, With my wife…"></label>
  <div class="fld" id="beW">Where<div><select id="beB" aria-label="Book"></select><select id="beP" aria-label="Chapter"></select></div></div>
+ <label class="ck" id="beFw" style="margin:14px 2px"><input type="checkbox" id="beF"> Move it along as I read</label>
  <button class="mb" id="beM">Make this my main bookmark<small>It goes on the front page and moves along as you read. Your main one now stays where it is, in this list.</small></button>
  <button class="mb" id="beV" hidden></button>
  <p class="hint" id="beI">This is your main bookmark. It moves along as you read.</p>
@@ -748,12 +750,12 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <div class="acts"><button id="clOff">Turn off</button><button class="pri" id="clOk">Save &amp; back up now</button></div>
 </div></div>
 <div class="ov" id="cc" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Cloud copies"><div class="sh-h"><h2>Cloud copies</h2><button class="x" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="x" data-x aria-label="Close">✕</button></div><p class="hint">Tap a copy to put your check marks back the way they were then.</p><div id="ccL"></div></div></div>
-<div class="ov" id="ask" hidden><div class="sh" role="alertdialog" aria-modal="true" aria-labelledby="akT"><h2 id="akT"></h2><p class="hint" id="akP" style="font-size:15px"></p><div class="acts"><button id="akN">Cancel</button><button class="pri" id="akY"></button></div></div></div>
+<div class="ov" id="ask" hidden><div class="sh" role="alertdialog" aria-modal="true" aria-labelledby="akT"><h2 id="akT"></h2><p class="hint" id="akP" style="font-size:15px"></p><button id="akM" hidden></button><div class="acts"><button id="akN">Cancel</button><button class="pri" id="akY"></button></div></div></div>
 <div class="toast" id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
 
 <script>
 'use strict';
-const BUILD='2.5.13';
+const BUILD='2.5.14';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -850,7 +852,7 @@ function tidy(j){
   if(j.hl&&typeof j.hl==='object')for(const k in j.hl){const m=/^([1-3A-Z]{3})\.(\d+)$/.exec(k);if(!m||!byId[m[1]]||+m[2]<1||+m[2]>byId[m[1]].c||!Array.isArray(j.hl[k]))continue;
     const l=j.hl[k].map((x,i)=>{const v=x&&Array.isArray(x.v)?[...new Set(x.v.map(Number))].filter(n=>n>=1&&n<=200&&n%1===0).sort((a,b)=>a-b):[];return v.length&&(/^#[0-9a-f]{6}$/i.test(x.c||'')||x.n)?{i:String(x.i||k+i).slice(0,40),v,c:/^#[0-9a-f]{6}$/i.test(x.c||'')?x.c:'',a:Math.max(10,Math.min(90,+x.a||40)),n:String(x.n||'').slice(0,20000)}:null}).filter(Boolean);if(l.length)o.hl[k]=l}
   const bn=x=>({k:/^#[0-9a-f]{6}$/i.test(x&&x.k||'')?x.k.toLowerCase():'',n:String(x&&x.n||'').slice(0,40)});o.bmk=bn(j.bmk);
-  if(Array.isArray(j.bks))for(const x of j.bks.slice(0,50)){const y=bk(x);if(y)o.bks.push({i:'b'+o.bks.length+'-'+String(x.i||'').replace(/^b\d+-/,'').replace(/[^a-z0-9]/gi,'').slice(0,24),b:y.b,c:y.c,v:y.v,...bn(x)})}
+  if(Array.isArray(j.bks))for(const x of j.bks.slice(0,50)){const y=bk(x);if(y)o.bks.push({i:'b'+o.bks.length+'-'+String(x.i||'').replace(/^b\d+-/,'').replace(/[^a-z0-9]/gi,'').slice(0,24),b:y.b,c:y.c,v:y.v,...bn(x),...(x.f?{f:1}:{})})}
   o.nobm=j.nobm?1:0;o.bm=bk(j.bm);if(o.bm&&j.bm.p){const p=bk(j.bm.p);if(p)o.bm.p=p}
   return o;
 }
@@ -935,7 +937,7 @@ const placeName=p=>(p.b.id==='PSA'?'Psalm':p.b.n)+' '+p.c+(p.v?':'+p.v:'');
 function goPlace(){const u=place();if(!u)return;nlt()?openReader(u.b,u.c,0,0,{at:u.v||0}):openBook(u.b.i,u.c)}
 
 /* ---------- more bookmarks ----------
-   S.bm is the main one: it is on the front page and moves along as you read. S.bks are the others, which stay where you put them. S.bmk is the main one's color and name. */
+   S.bm is the main one: it is on the front page and moves along as you read. S.bks are the others, which stay where you put them unless f is on (moves as you read). S.bmk is the main one's color and name. */
 const BC=['#c62f36','#2f7de1','#2e9e57','#e0a100','#8f5be8','#ef7a22','#e0559a'],bksOn=()=>S.bks.filter(x=>apoOn()||!byId[x.b].ap),bkAt=x=>placeName({b:byId[x.b],c:x.c,v:x.v>1?x.v:0});
 const paintBk=()=>{const e=document.documentElement;S.bmk.k?e.style.setProperty('--bkc',S.bmk.k):e.style.removeProperty('--bkc')};
 const here=()=>R&&R.ready&&!$('rd').hidden?{b:R.b.id,c:R.c,v:nowV>0?nowV:topVerse()}:null;
@@ -943,7 +945,7 @@ let BE='',beNew='',beBack=null;
 function promote(){const x=bksOn()[0];if(!x)return null;S.bks=S.bks.filter(y=>y!==x);S.bm={b:x.b,c:x.c,v:x.v,r:has(byId[x.b],x.c)?1:0};S.bmk={k:x.k,n:x.n};S.nobm=0;return x}
 function drawBs(){
   const m=place(),l=bksOn(),row=(id,k,t,sub)=>`<div class="bkw"><button class="hr" data-bg="${id}" style="--bk:${k}">${RIB}<span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button><button class="ib" data-be="${id}" aria-label="Change ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button></div>`;
-  $('bsL').innerHTML=(m&&m.mark?row('main',S.bmk.k||BC[0],S.bmk.n||placeName(m),(S.bmk.n?placeName(m)+' · ':'')+(S.bmk.n?'Main':'Main bookmark')+', moves as you read'):'')+l.map(x=>row(x.i,x.k||BC[1],x.n||bkAt(x),x.n?bkAt(x):'Stays here')).join('');
+  $('bsL').innerHTML=(m&&m.mark?row('main',S.bmk.k||BC[0],S.bmk.n||placeName(m),(S.bmk.n?placeName(m)+' · ':'')+(S.bmk.n?'Main':'Main bookmark')+', moves as you read'):'')+l.map(x=>row(x.i,x.k||BC[1],x.n||bkAt(x),(x.n?bkAt(x)+' · ':'')+(x.f?'Moves as you read':'Stays here'))).join('');
   const h=here();$('bsA').innerHTML='<b aria-hidden="true">+</b>'+(h?'Add a bookmark at '+esc(bkAt(h)):'Add a bookmark');
 }
 function openBs(){$('mn').hidden=$('toast').hidden=true;drawBs();openOv('bs');$('bs').firstElementChild.scrollTop=0}
@@ -951,11 +953,11 @@ const bkSave=()=>{save();paintBk();drawCard();if(R){drawMark();drawHl()}if(!$('b
 const bkSnap=()=>{const t=JSON.stringify([S.bm,S.bmk,S.bks,S.nobm]);return()=>{[S.bm,S.bmk,S.bks,S.nobm]=JSON.parse(t);if(R)R.follow=!R.look&&!!(S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c);bkSave()}};
 function goBk(id){
   const x=id!=='main'&&S.bks.find(y=>y.i===id);if(id!=='main'&&!x)return;['bs','be','mn'].forEach(o=>$(o).hidden=true);if(!x){goPlace();return}
-  openReader(byId[x.b],x.c,0,0,{at:x.v||0,look:true});
+  openReader(byId[x.b],x.c,0,0,{at:x.v||0,look:true,fb:x.f?x.i:''});
 }
 function openBe(id){
   const x=id==='main'?S.bmk:S.bks.find(y=>y.i===id),m=place();if(!x||id==='main'&&!(m&&m.mark))return;BE=id;beNew='';$('beD').textContent='Delete';$('toast').hidden=true;const h=here(),w=id==='main'?placeName(m):bkAt(x);
-  $('beH').textContent=w;$('beN').value=x.n;drawBc();$('beM').hidden=id==='main';$('beI').hidden=id!=='main';drawWh();
+  $('beH').textContent=w;$('beN').value=x.n;drawBc();$('beM').hidden=$('beFw').hidden=id==='main';$('beF').checked=!!x.f;$('beI').hidden=id!=='main';drawWh();
   const at=beAt(),mv=h&&!(h.b===at.b&&h.c===at.c&&(id==='main'&&R.follow||(h.v||1)===(at.v||1)));$('beV').hidden=!mv;if(mv)$('beV').textContent='Move it to '+bkAt(h);
   openOv('be');$('be').firstElementChild.scrollTop=0;
 }
@@ -964,7 +966,7 @@ function drawWh(){
   const a=beAt();if(!a)return;$('beB').innerHTML=(apoOn()?ALLB:BOOKS).map(b=>`<option value="${b.id}"${b.id===a.b?' selected':''}>${b.id==='PSA'?'Psalm':b.n}</option>`).join('');
   $('beP').innerHTML=Array.from({length:byId[a.b].c},(_,i)=>`<option${i+1===a.c?' selected':''}>${i+1}</option>`).join('');$('beH').textContent=bkAt(a);
 }
-function beGo(h){if(!beAt())return()=>{};if(BE==='main')return mainTo(h);const back=bkSnap();Object.assign(beAt(),h);bkSave();return back}
+function beGo(h){if(!beAt())return()=>{};if(BE==='main')return mainTo(h);const back=bkSnap();const x=beAt();Object.assign(x,h);if(R&&x.f)R.fb=x.i;bkSave();return back}
 const beX=()=>BE==='main'?S.bmk:S.bks.find(y=>y.i===BE);
 function drawBc(){const x=beX();if(!x)return;const k=x.k||BC[BE==='main'?0:1],own=!BC.includes(k);$('beC').innerHTML=BC.map((c,i)=>`<button data-bc="${c}" class="${c===k?'on':''}" style="--c:${c}" aria-label="${['Red','Blue','Green','Gold','Purple','Orange','Pink'][i]}"><i></i></button>`).join('')+`<label class="${own?'on':''}" aria-label="Pick any color"${own?` style="--own:${k}"`:''}><i></i><input type="color" id="beU" value="${k}"></label>`}
 
@@ -1082,9 +1084,9 @@ document.querySelectorAll('.ov').forEach(o=>{
 });
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('ask').hidden){$('akN').click();return}const o=[...document.querySelectorAll('.ov')].reverse().find(x=>!x.hidden);if(o)closeOv(o.id);else if(picking)setPicking(false)});
 let askR=null;
-function ask(t,p,y){$('akT').textContent=t;$('akP').textContent=p;$('akY').textContent=y;openOv('ask');return new Promise(r=>askR=r)}
+function ask(t,p,y,m){$('akM').hidden=!m;$('akM').textContent=m||'';$('akT').textContent=t;$('akP').textContent=p;$('akY').textContent=y;openOv('ask');return new Promise(r=>askR=r)}
 const answer=v=>{$('ask').hidden=true;const r=askR;askR=null;if(r)r(v)};
-$('akY').onclick=()=>answer(true);$('akN').onclick=()=>answer(false);
+$('akY').onclick=()=>answer(true);$('akM').onclick=()=>answer('more');$('akN').onclick=()=>answer(false);
 let tT=0;
 function toast(m,undo){const el=$('toast'),b=el.lastElementChild;el.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{el.hidden=true;undo&&undo()};el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},undo?7000:2600)}
 
@@ -1184,6 +1186,7 @@ $('beC').addEventListener('click',e=>{const b=e.target.closest('[data-bc]'),x=be
 $('beC').addEventListener('input',e=>{const x=beX();if(e.target.id!=='beU'||!x)return;x.k=e.target.value.toLowerCase();const l=e.target.parentElement;l.classList.add('on');l.style.setProperty('--own',x.k);$('beC').querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));bkSave()});
 $('beN').addEventListener('input',e=>{const x=beX();if(x){x.n=e.target.value.trim().slice(0,40);bkSave()}});
 $('beN').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('beF').addEventListener('change',e=>{const x=beX();if(!x||BE==='main')return;if(e.target.checked){x.f=1;if(R&&x.b===R.b.id&&x.c===R.c)R.fb=x.i}else{delete x.f;if(R&&R.fb===x.i)R.fb=''}bkSave();cloudSoon()});
 $('beO').onclick=()=>closeOv('be');
 $('beM').onclick=()=>{
   const i=S.bks.findIndex(y=>y.i===BE),x=S.bks[i];if(!x)return;const back=bkSnap(),m=S.bm;
@@ -1587,7 +1590,7 @@ async function freshChapter(b,c){
     const q=await lic(chPath(k.bible,id)),x=q.r.data.content,l=(typeof x==='string'?JSON.parse(x):x).map(slim),r=await tGet('c',k.ab+'/'+id);if(r){await tTx(['c'],'readwrite',o=>o.put({...r,at:Math.min(q.at,r.at),content:JSON.stringify(l)},k.ab+'/'+id));
       const n=CHS.indexOf(id),i=PK.findIndex((x,y)=>n>=x&&n<PK[y+1]),t=[];for(const y of CHS.slice(PK[i],PK[i+1])){const z=await tGet('c',k.ab+'/'+y);if(z)t.push(...plain(JSON.parse(z.content),y))}await tTx(['s'],'readwrite',o=>o.put(t.join('\n'),k.ab+'/'+String(i).padStart(3,'0')));FT=null}
     try{await(await caches.open(TEXT)).delete(chUrl(k.bible,id))}catch(e){}}}catch(e){toast(nltWhy(e));return}
-  if(R&&R.b===b&&R.c===c)openReader(b,c,0,0,{follow:R.follow,look:R.look});
+  if(R&&R.b===b&&R.c===c)openReader(b,c,0,0,{follow:R.follow,look:R.look,fb:R.fb});
 }
 /* API.Bible asks every app to report each chapter view (random ids, nothing personal). */
 const rid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -1665,8 +1668,10 @@ function drawReader(){
 }
 async function openReader(b,c,top,verse,o={}){
   pickV=-1;closeHl();
-  const me=++rdTurn,box=$('rdC');{const p=place();R={b,c,look:o.look||!!verse,ready:false,end:false,follow:false};R.follow=!R.look&&!(S.nobm&&!S.bm)&&(!!o.follow||!!(p&&p.b===b&&p.c===c));if(R.follow&&!(S.bm&&S.bm.b===b.id&&S.bm.c===c))setMark(b,c,0)}$('rd').hidden=false;document.body.classList.add('rdg');drawReader();stayOn();cueAudio(b,c);
-  lsSet('bible-at',JSON.stringify([b.id,c,top||0,R.look?1:0]));box.innerHTML='<p class="rd-n">Loading…</p>';box.scrollTop=0;
+  const me=++rdTurn,box=$('rdC');{const p=place();R={b,c,look:o.look||!!verse,ready:false,end:false,follow:false};R.follow=!R.look&&!(S.nobm&&!S.bm)&&(!!o.follow||!!(p&&p.b===b&&p.c===c));if(R.follow&&!(S.bm&&S.bm.b===b.id&&S.bm.c===c))setMark(b,c,0);
+  /* another bookmark that moves as you read: the one you came from, or one already in this chapter; never when looking something up */
+  const x=o.fb?S.bks.find(y=>y.i===o.fb&&y.f):!verse&&(!R.look||o.fbs)?S.bks.find(y=>y.f&&y.b===b.id&&y.c===c):null;R.fb=x?x.i:'';if(x&&!(x.b===b.id&&x.c===c)){Object.assign(x,{b:b.id,c,v:0});lsSet(KEY,JSON.stringify(S))}}$('rd').hidden=false;document.body.classList.add('rdg');drawReader();stayOn();cueAudio(b,c);
+  lsSet('bible-at',JSON.stringify([b.id,c,top||0,R.look?1:0,R.fb?1:0]));box.innerHTML='<p class="rd-n">Loading…</p>';box.scrollTop=0;
   try{
     const d=await getChapter(b,c);if(me!==rdTurn)return;
     $('cpT').textContent=d.copyright;
@@ -1686,6 +1691,7 @@ function topVerse(){const y=$('rdC').getBoundingClientRect().top+4;for(const[k,l
 function keepPlace(){
   if(!R||!R.ready)return;const box=$('rdC').getBoundingClientRect(),l=[...$('rdC').querySelectorAll('.vb')].pop();if(!box.height)return;
   if(l&&l.getBoundingClientRect().bottom<box.bottom+24)R.end=true; // the last words came into view: you got through it
+  const x=R.fb&&S.bks.find(y=>y.i===R.fb&&y.f);if(x&&x.b===R.b.id&&x.c===R.c){const v=A&&!au.paused&&nowV>0?nowV:topVerse();if(v!==x.v){x.v=v;lsSet(KEY,JSON.stringify(S))}}
   if(!R.follow||!(S.bm&&S.bm.b===R.b.id&&S.bm.c===R.c))return;
   setMark(R.b,R.c,A&&!au.paused&&nowV>0?nowV:topVerse());
 }
@@ -1703,7 +1709,7 @@ $('rdB').onclick=()=>{
   backAsk();
 };
 /* while reading, going to the bookmark asks first, so a stray tap never loses your page */
-async function backAsk(){const p=place(),h=here();if(!p)return;$('toast').hidden=true;if(await ask('Go to your bookmark?',(h?'You are at '+bkAt(h)+'. ':'')+'Your '+(p.mark?'bookmark':'next chapter')+' is '+placeName(p)+'.','Go')&&R)goPlace()}
+async function backAsk(){const p=place(),h=here();if(!p)return;$('toast').hidden=true;const r=await ask('Your bookmark',(h?'You are at '+bkAt(h)+'. ':'')+'Your '+(p.mark?'bookmark':'next chapter')+' is '+placeName(p)+'.','Go to it',h&&p.mark?'Move it here':'');if(!r||!R)return;if(r==='more'){toast('Bookmark moved to '+bkAt(h),mainTo(h));return}goPlace()}
 new ResizeObserver(()=>{const h=document.querySelector('.rd-f').offsetHeight;if(h)document.documentElement.style.setProperty('--fh',h+'px')}).observe(document.querySelector('.rd-f'));
 function showVerse(v){const el=(verses.get(v)||[])[0],box=$('rdC');if(!el)return;box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight*.25;pickVerse(v)}
 function leaveReader(){closeHl();keepPlace();cloudSoon();stopAudio();R=null;rdTurn++;clearTimeout(rdT0);document.body.classList.remove('rdg');lsSet('bible-at','');$('rdC').innerHTML='';stayOn();drawCard()}
@@ -1722,10 +1728,10 @@ $('rdJ').addEventListener('change',e=>{lsSet('bible-red',e.target.checked?'1':'0
 $('rdF').addEventListener('change',e=>{lsSet('bible-nofn',e.target.checked?'1':'0');setNotes()});
 $('rdZ').addEventListener('input',e=>{lsSet('bible-fs',e.target.value);fill(e.target);setSize()});
 $('rdK').addEventListener('change',e=>{lsSet('bible-awake',e.target.checked?'1':'0');stayOn()});
-const turn=n=>{const x=R&&chAt(R.b,R.c,n);if(!x)return;keepPlace();if(n>0)markHeard(.9);openReader(x[0],x[1],0,0,{follow:n>0&&R.follow&&(R.end||R.fin)})}; // moving on during the last few words still counts
+const turn=n=>{const x=R&&chAt(R.b,R.c,n);if(!x)return;keepPlace();if(n>0)markHeard(.9);openReader(x[0],x[1],0,0,{follow:n>0&&R.follow&&(R.end||R.fin),fb:n>0&&(R.end||R.fin)?R.fb:''})}; // moving on during the last few words still counts
 $('rdP').onclick=()=>turn(-1);$('rdN').onclick=()=>turn(1);
 $('rdT').onclick=()=>{const b=R.b;closeOv('rd');if(picking)setPicking(false);openBook(b.i)};
-$('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{if(R&&$('rdC').querySelector('.vb')){lsSet('bible-at',JSON.stringify([R.b.id,R.c,Math.round($('rdC').scrollTop),R.look?1:0]));keepPlace()}},250)},{passive:true});
+$('rdC').addEventListener('scroll',()=>{clearTimeout(rdT0);rdT0=setTimeout(()=>{if(R&&$('rdC').querySelector('.vb')){lsSet('bible-at',JSON.stringify([R.b.id,R.c,Math.round($('rdC').scrollTop),R.look?1:0,R.fb?1:0]));keepPlace()}},250)},{passive:true});
 /* swipe sideways to change chapter; not from the very edge (that is the iPhone's own back swipe) */
 (()=>{let s=null;const c=$('rdC');
   c.addEventListener('touchstart',e=>{const t=e.touches[0];s=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true});
@@ -1966,7 +1972,7 @@ function drawHl(){
     for(const v of m.v)for(const el of verses.get(v)||[]){last=el;if(!m.c||el.querySelector('.hls'))continue;const w=document.createElement('span'),n=parseInt(m.c.slice(1),16),a=m.a/100,k=inkOn(m.c,a);w.className='hls';w.style.background=`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;w.style.setProperty('--vt',k[0]);w.style.setProperty('--red',k[1]);const kids=[...el.childNodes].filter(x=>x.nodeName!=='SMALL');el.prepend(w);w.append(...kids)}
     if(last&&m.n){const b=document.createElement('button');b.className='hn';b.dataset.hn=m.i;b.style.setProperty('--hc',m.c||'#c5c6d0');b.setAttribute('aria-label','Read your note on '+hRef(R.b.id+'.'+R.c,m.v));b.innerHTML='<i>'+PEN+'</i>';const sm=last.querySelector('small');sm?sm.before(b):last.append(b)}
   }
-  for(const x of bksOn()){if(x.b!==R.b.id||x.c!==R.c)continue;let k=0;for(const v of verses.keys())if(v>0&&v<=(x.v||1)&&v>k)k=v;if(!k)k=[...verses.keys()].filter(v=>v>0).sort((a,b)=>a-b)[0];const el=(verses.get(k)||[])[0];if(!el)continue;
+  for(const x of bksOn()){if(x.b!==R.b.id||x.c!==R.c||x.i===R.fb&&x.f)continue;let k=0;for(const v of verses.keys())if(v>0&&v<=(x.v||1)&&v>k)k=v;if(!k)k=[...verses.keys()].filter(v=>v>0).sort((a,b)=>a-b)[0];const el=(verses.get(k)||[])[0];if(!el)continue;
     const b=document.createElement('button');b.className='hn bkr';b.dataset.bk=x.i;b.style.setProperty('--bk',x.k||BC[1]);b.setAttribute('aria-label','Bookmark'+(x.n?': '+x.n:''));b.innerHTML=RIB;el.prepend(b)}
   box.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(SEL)for(const v of SEL.v)(verses.get(v)||[]).forEach(e=>e.classList.add('sel'));
 }
@@ -2129,7 +2135,7 @@ async function esvFind(q,from){
 function setVer(ab){
   if(saving||adding){toast('Wait for the download to finish first');return}
   const v=R&&topVerse(),r=R;lsSet('bible-ver',ab);lsSet('bible-pos','');memo.clear();fmemo.clear();YVA={};vdDay='';VD=null;nltInfo();auInfo();drawAudioSet();drawVr();drawVerse();yvaLook(ab);
-  if(r)openReader(r.b,r.c,0,0,{at:v,look:r.look,follow:r.follow});
+  if(r)openReader(r.b,r.c,0,0,{at:v,look:r.look,follow:r.follow,fb:r.fb});
 }
 const auSay=ab=>{if(FREE[ab])return'Audio included';const b=bb0(),n=[...FA].filter(k=>ab==='NLT'?!k.includes('~'):k.startsWith(ab+'~')).length,x=b&&(ab==='NLT'?b:(b.all||{})[ab]);return n?n>=TOTAL?'Audio on this phone':'Audio: '+n.toLocaleString('en-US')+' chapters on this phone':x&&x.sets&&x.sets.length||yv()&&yvaMem()[ab]||ab==='ESV'&&hlp()?'Audio streams':'Text only for now'};
 const keptPc=v=>{const n=keptN(v);return v.src==='own'?'Downloading…':'Downloading, '+Math.min(99,Math.floor(n/NP*100))+'%'};
@@ -2376,9 +2382,9 @@ au.addEventListener('timeupdate',()=>{
   follow(t);drawPlayer();
 });
 au.addEventListener('ended',()=>{
-  if(!A||!R)return;const{b,c}=A,fl=R.follow;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
+  if(!A||!R)return;const{b,c}=A,fl=R.follow,fb=R.fb;markHeard(.6);lsSet('bible-pos','');setNow(-1);A.want=false;
   const n=chAt(b,c,1);
-  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n&&audOn(n[0],n[1])){A.want=true;openReader(n[0],n[1],0,0,{follow:fl});return}
+  if(sleep==='end')setSleep('0');else if(auOpt('auto')&&n&&audOn(n[0],n[1])){A.want=true;openReader(n[0],n[1],0,0,{follow:fl,fb});return}
   drawPlayer();
 });
 $('plR').addEventListener('input',()=>{seeking=true;drawPlayer()});
@@ -2624,7 +2630,7 @@ const fromRead=/[?&]read=1/.test(location.search);if(fromRead)try{history.replac
 if(fromVotd)openVerse();else drawVerse();
 {const i=lsGet('bible-open','');if(/^\d+$/.test(i)&&+i<66&&view!=='wheel')openBook(+i)}
 if(fromVotd){/* the notification was tapped: the verse wins over where you left off */}
-else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3]});else if(fromRead)goPlace()}catch(e){}}
+else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3],fbs:!!a[4]});else if(fromRead)goPlace()}catch(e){}}
 else if(TEST)openNlt();
 try{if(lsGet('bible-build','')&&lsGet('bible-build','')!==BUILD&&!PREVIEW)toast('Updated to version '+BUILD);lsSet('bible-build',BUILD)}catch(e){}
 mvDone();
