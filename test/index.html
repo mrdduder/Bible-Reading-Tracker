@@ -358,7 +358,7 @@ button.rw:active{background:var(--sc)}
 #vdC .blt{flex:none;height:32px;padding:0 12px 0 9px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:14.5px}
 #vdC .blt.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
 #vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:auto;padding-top:10px;font:400 18px/1.38 ui-serif,"New York",Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.bar.inb{flex-wrap:wrap}.bar.inb #vdC{order:3;flex:0 0 100%;min-height:0;padding:9px 12px 10px 14px;border-radius:18px}
+.bar.inb{flex-wrap:wrap}.bar.inb #vdC{order:-1;flex:0 0 100%;min-height:0;padding:9px 12px 10px 14px;border-radius:18px}
 .inb #vdC .vdt{align-items:center}.inb #vdC .vdt>span:first-child{display:flex;align-items:baseline;gap:7px;font-size:12px;white-space:nowrap}.inb #vdC .vdt b{font-size:14px;overflow:hidden;text-overflow:ellipsis}.inb #vdC .blt{height:26px;padding:0 9px 0 6px;font-size:13px}
 .inb #vdC .vx{-webkit-line-clamp:2;margin:0;padding-top:4px;font-size:15px;line-height:1.35}
 @media(max-height:640px){.bar.inb #vdC{display:none}}
@@ -753,7 +753,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.12';
+const BUILD='2.5.13';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
