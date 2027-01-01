@@ -358,6 +358,10 @@ button.rw:active{background:var(--sc)}
 #vdC .blt{flex:none;height:32px;padding:0 12px 0 9px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:14.5px}
 #vdC .blt.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
 #vdC .vx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:auto;padding-top:10px;font:400 18px/1.38 ui-serif,"New York",Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.bar.inb{flex-wrap:wrap}.bar.inb #vdC{order:3;flex:0 0 100%;min-height:0;padding:9px 12px 10px 14px;border-radius:18px}
+.inb #vdC .vdt{align-items:center}.inb #vdC .vdt>span:first-child{display:flex;align-items:baseline;gap:7px;font-size:12px;white-space:nowrap}.inb #vdC .vdt b{font-size:14px;overflow:hidden;text-overflow:ellipsis}.inb #vdC .blt{height:26px;padding:0 9px 0 6px;font-size:13px}
+.inb #vdC .vx{-webkit-line-clamp:2;margin:0;padding-top:4px;font-size:15px;line-height:1.35}
+@media(max-height:640px){.bar.inb #vdC{display:none}}
 #vd{align-items:stretch;background:#000}
 #vd .sh{position:relative;isolation:isolate;max-width:760px;max-height:none;height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;animation:none;color:#fff;background:#000 linear-gradient(180deg,#000 0 16px,#3d5261 120px,#7f93a5 34%,#8b8fa3 58%,#5d5560 80%,#1c1917 100%)}
 /* the day's art always has words printed on it, which would run behind the verse: all of it is shown soft, for its colors */
@@ -721,7 +725,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 <div class="ov" id="vd" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Verse of the day">
  <div class="vda" id="vdA" aria-hidden="true"></div>
- <div class="vdh"><button data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="blt" data-bolt id="vdB"></button></div>
+ <div class="vdh"><button data-x aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button data-home aria-label="Home" style="margin:0 auto 0 10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><button class="blt" data-bolt id="vdB"></button></div>
  <div class="vdb"><small>Verse of the Day</small><h2 id="vdR"></h2><p id="vdT"></p><small id="vdQ" hidden></small></div>
  <div class="vdf"><button id="vdO">Read the chapter</button><button id="vdS">Share</button></div>
 </div></div>
@@ -749,7 +753,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.11';
+const BUILD='2.5.12';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1053,9 +1057,9 @@ function openBook(i,c){
 let dragged=false;
 function openOv(id){$(id).hidden=false}
 /* Home: back to the main page, in whichever view is picked there */
-function goHome(){if(picking)setPicking(false);[...document.querySelectorAll('.ov')].reverse().forEach(o=>{if(!o.hidden&&o.id!=='ask')closeOv(o.id)});$('main').scrollTop=0}
+function goHome(){if(picking)setPicking(false);[...document.querySelectorAll('.ov')].reverse().forEach(o=>{if(!o.hidden&&o.id!=='ask')closeOv(o.id)});mainY=$('main').scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))goHome()});
-const hmSee=()=>{const o=!$('bk').hidden;$('vw').hidden=o;$('hmB').hidden=!o;document.querySelector('.bar').classList.toggle('inb',o)};
+let mainY=0;const hmSee=()=>{const o=!$('bk').hidden;$('vw').hidden=o;$('hmB').hidden=!o;const B=document.querySelector('.bar'),m=$('main');if(o===B.classList.contains('inb'))return;if(o)mainY=m.scrollTop;B.classList.toggle('inb',o);/* the verse of the day comes along, smaller */if(o)B.append($('vdC'));else{$('view').before($('vdC'));m.scrollTop=mainY}};
 new MutationObserver(hmSee).observe($('bk'),{attributes:true,attributeFilter:['hidden']});
 function closeOv(id){if(id==='rd')leaveReader();if(id==='nt')doneNote();$(id).hidden=true;if(id==='bk'){openI=-1;choosing=false;lsSet('bible-open','')}const q=$(id).querySelector('.sh');if(q)q.style.animation='';const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
 document.querySelectorAll('.ov').forEach(o=>{
