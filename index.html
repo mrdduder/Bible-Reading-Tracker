@@ -66,6 +66,9 @@ h1{flex:1;min-width:0;margin:0;font:700 clamp(18px,5.6vw,24px)/1.2 var(--sans);l
 .pill.on{background:var(--pc);color:var(--opc);border-color:transparent}
 #bSearch{flex:1;min-width:0}
 .pill svg{flex:none}
+/* the title is only on the main page; inside a book the top is one line */
+.bar.inb{display:flex;align-items:center;gap:8px}.bar.inb .r1{order:2;flex:none;margin:0;padding:0}.bar.inb .r1 h1{display:none}.bar.inb>:not(.r1){flex:1;min-width:0;margin:0}.bar.inb #hmB{flex:1}
+body:has(.ov:not([hidden]):not(#ask)) .bar h1{visibility:hidden}
 #hmB svg{width:19px;height:19px}.x[data-home] svg{width:20px;height:20px;display:block;margin:auto}
 #rd .rd-h{gap:0;padding-left:8px;padding-right:8px}#rd .rd-h .ib{width:44px}#rd #rdV{min-width:46px}#rd #rdT{padding:0 8px}
 
@@ -746,7 +749,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.10';
+const BUILD='2.5.11';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1052,7 +1055,7 @@ function openOv(id){$(id).hidden=false}
 /* Home: back to the main page, in whichever view is picked there */
 function goHome(){if(picking)setPicking(false);[...document.querySelectorAll('.ov')].reverse().forEach(o=>{if(!o.hidden&&o.id!=='ask')closeOv(o.id)});$('main').scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))goHome()});
-const hmSee=()=>{const o=!$('bk').hidden;if(o)$('hmB').style.width=$('vw').offsetWidth?$('vw').offsetWidth+'px':$('hmB').style.width;$('vw').hidden=o;$('hmB').hidden=!o};
+const hmSee=()=>{const o=!$('bk').hidden;$('vw').hidden=o;$('hmB').hidden=!o;document.querySelector('.bar').classList.toggle('inb',o)};
 new MutationObserver(hmSee).observe($('bk'),{attributes:true,attributeFilter:['hidden']});
 function closeOv(id){if(id==='rd')leaveReader();if(id==='nt')doneNote();$(id).hidden=true;if(id==='bk'){openI=-1;choosing=false;lsSet('bible-open','')}const q=$(id).querySelector('.sh');if(q)q.style.animation='';const a=document.activeElement;if(a&&a.blur)a.blur();checkUpdate()}
 document.querySelectorAll('.ov').forEach(o=>{
