@@ -479,7 +479,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 </div></div>
 
 <div class="ov" id="rd" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="rdT">
- <div class="rd-h"><button class="ib" data-x aria-label="Close reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ib" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><h2><button id="rdT"></button></h2><button id="rdV" aria-label="Bible version"></button><button class="ib" id="rdB"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11v18l-5.5-4.6L6.5 21z"/></svg></button><button class="ib" id="rdQ" aria-label="Search for a book or chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg></button></div>
+ <div class="rd-h"><button class="ib" data-x aria-label="Back to the book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button><button class="ib" data-home aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg></button><h2><button id="rdT"></button></h2><button id="rdV" aria-label="Bible version"></button><button class="ib" id="rdB"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11v18l-5.5-4.6L6.5 21z"/></svg></button><button class="ib" id="rdQ" aria-label="Search for a book or chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.3"/><path d="M15 15l6 6"/></svg></button></div>
  <div class="rd-c" id="rdC" tabindex="-1"></div>
  <div class="rd-f">
   <div id="hp" role="dialog" aria-label="Highlight" hidden><div class="hph"><b id="hpR"></b><button id="hpX" aria-label="Close">✕</button></div>
@@ -746,7 +746,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.9';
+const BUILD='2.5.10';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
