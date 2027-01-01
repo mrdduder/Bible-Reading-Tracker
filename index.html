@@ -261,6 +261,11 @@ html[data-theme="light"][data-style="slate"] .seg .on,html[data-theme="light"][d
 #rd{background:var(--sf);align-items:stretch;--ac:var(--p)}
 #rs{--ac:var(--p)}
 html[data-style="slate"] #rd,html[data-style="slate"] #rs{--ac:#2b55f0}
+html[data-ac] #rd,html[data-ac] #rs{--ac:var(--acx)} /* his own slider and switch color */
+html[data-ac] .rw input[type=checkbox]:checked::before{background:var(--acn)}
+html[data-ac="lo"] .rw input[type=checkbox]:checked{box-shadow:inset 0 0 0 1.5px var(--mu)}
+html[data-ac="lo"] #plR::-webkit-slider-thumb,html[data-ac="lo"] #rdZ::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--mu)}
+#acC{margin:10px -4px 0}#acC button,#acC label{width:40px}#acC .on i{box-shadow:0 0 0 2.5px var(--sf),0 0 0 5px var(--ink)}
 #sr{z-index:110}
 #rd .sh{max-width:760px;max-height:none;height:100%;background:var(--sf);border-radius:0;padding:0;display:flex;flex-direction:column;overflow:hidden;animation:none}
 #rd button,#rd a{-webkit-user-select:none;user-select:none}
@@ -494,6 +499,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
  <label class="rw"><span>Background music<small>Plays the recording with music, if there is one.</small></span><input type="checkbox" data-au="music"></label>
  <div class="rw sl" id="voR" hidden><span>NLT voice<small>Holy Sanctuary has music behind it.</small></span><em id="voV"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><select id="voS" aria-label="NLT voice"><option value="NLT">Holy Sanctuary, with music</option><option value="NLH">Women’s voices (her.BIBLE)</option></select></div>
  <button class="rw" id="rsT"><span>Set theme</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></button>
+ <div class="rw fz"><span>Slider and switch color</span><div class="hcs" id="acC" role="group" aria-label="Slider and switch color"></div></div>
  <div class="rw"><span>Audio speed</span><div class="sp"><button id="spD" aria-label="Slower">−</button><b id="spV" role="status"></b><button id="spU" aria-label="Faster">+</button></div></div>
  <div class="rw fz"><span>Font size</span><div class="fs"><span style="font-size:14px">A</span><input type="range" id="rdZ" min="13" max="29" step="1" aria-label="Font size"><span style="font-size:27px">A</span></div></div>
  <div class="rw sl"><span>Sleep timer</span><em id="auZv">Off</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><select id="auZ" aria-label="Sleep timer"><option value="0">Off</option><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="end">End of chapter</option></select></div>
@@ -738,7 +744,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.6';
+const BUILD='2.5.7';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1231,12 +1237,26 @@ $('srL').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if
 
 /* ---------- settings ---------- */
 function applyTheme(){
-  window.paintTheme();if(R)drawHl();const t=lsGet('bible-theme','auto'),st=document.documentElement.dataset.style,cu=lsGet('bible-custom','#4355b9');
+  window.paintTheme();applyAc();if(R)drawHl();const t=lsGet('bible-theme','auto'),st=document.documentElement.dataset.style,cu=lsGet('bible-custom','#4355b9');
   document.querySelectorAll('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('cAuto').checked=t==='auto';$('thm').hidden=t==='auto';
   document.querySelectorAll('#sty [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===st));
   $('cCol').value=cu;document.querySelector('#sty .cu i').style.background=st==='custom'?cu:'';
 }
+/* slider and switch color: '' follows the app's color */
+const ACS=['#e5484d','#f2762e','#e0a100','#2e9e5b','#8e4ec6','#e0529c'],acNow=()=>{const x=lsGet('bible-accent','');return/^#[0-9a-f]{6}$/.test(x)?x:''};
+const lumi=h=>{const c=[1,3,5].map(i=>{const x=parseInt(h.slice(i,i+2),16)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function applyAc(){
+  const D=document.documentElement,x=acNow();if(!x){delete D.dataset.ac;return}
+  const l=lumi(x),b=D.dataset.theme==='dark'?0:.95,cr=(Math.max(l,b)+.05)/(Math.min(l,b)+.05);
+  D.style.setProperty('--acx',x);D.style.setProperty('--acn',l>.5?'#1b1b1f':'#fff');D.dataset.ac=cr<1.9?'lo':'hi';
+}
+function drawAc(){
+  const x=acNow(),own=!!x&&!ACS.includes(x),st=document.documentElement.dataset.style,def=st==='slate'?'#2b55f0':'var(--p)';
+  $('acC').innerHTML=['',...ACS].map((c,i)=>`<button data-ac="${c}" class="${c===x?'on':''}" aria-pressed="${c===x}" style="--c:${c||def}" aria-label="${['Same as the app','Red','Orange','Gold','Green','Purple','Pink'][i]}"><i></i></button>`).join('')+`<label class="${own?'on':''}" style="--own:${x||'#2b55f0'}"><i></i><input type="color" id="acU" value="${x||'#2b55f0'}" aria-label="Pick any color"></label>`;
+}
+$('acC').addEventListener('click',e=>{const b=e.target.closest('button[data-ac]');if(b){lsSet('bible-accent',b.dataset.ac);applyAc();drawAc()}});
+$('acC').addEventListener('input',e=>{if(e.target.id!=='acU')return;const x=e.target.value.toLowerCase(),l=e.target.parentElement;lsSet('bible-accent',x);applyAc();l.classList.add('on');l.style.setProperty('--own',x);$('acC').querySelectorAll('button.on').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')})});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 $('thm').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){lsSet('bible-theme',b.dataset.t);applyTheme()}});
 $('cAuto').addEventListener('change',e=>{lsSet('bible-theme',e.target.checked?'auto':document.documentElement.dataset.theme);applyTheme()});
@@ -1677,7 +1697,7 @@ async function stayOn(){
 }
 document.addEventListener('visibilitychange',stayOn);
 const fill=el=>el.style.setProperty('--v',(el.value-el.min)/(el.max-el.min)*100+'%');
-function openReaderSet(){drawAudioSet();$('rdZ').value=lsGet('bible-fs','17');fill($('rdZ'));$('rdK').checked=lsGet('bible-awake','1')==='1';$('rdF').checked=lsGet('bible-nofn','')==='1';$('rdJ').checked=lsGet('bible-red','1')==='1';openOv('rs');$('rs').firstElementChild.scrollTop=0}
+function openReaderSet(){drawAudioSet();drawAc();$('rdZ').value=lsGet('bible-fs','17');fill($('rdZ'));$('rdK').checked=lsGet('bible-awake','1')==='1';$('rdF').checked=lsGet('bible-nofn','')==='1';$('rdJ').checked=lsGet('bible-red','1')==='1';openOv('rs');$('rs').firstElementChild.scrollTop=0}
 const setSize=()=>document.documentElement.style.setProperty('--fs',Math.max(13,Math.min(30,+lsGet('bible-fs','17')||17))+'px');
 $('rdA').onclick=openReaderSet;
 $('rdQ').onclick=()=>$('bSearch').onclick();
