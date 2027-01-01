@@ -756,7 +756,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.18';
+const BUILD='2.5.19';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -936,7 +936,7 @@ function setMark(b,c,v){
 }
 function place(){const m=S.bm;if(total()===TOTAL&&!(m&&m.r))return null;return m?{b:byId[m.b],c:m.c,v:m.v>1?m.v:0,mark:true}:nextUp()}
 const placeName=p=>(p.b.id==='PSA'?'Psalm':p.b.n)+' '+p.c+(p.v?':'+p.v:'');
-function goPlace(){const u=place();if(!u)return;tapDone('r');nlt()?openReader(u.b,u.c,0,0,{at:u.v||0,follow:true}):openBook(u.b.i,u.c)}
+function goPlace(){const u=place();if(!u)return;nlt()?openReader(u.b,u.c,0,0,{at:u.v||0,follow:true}):openBook(u.b.i,u.c)}
 
 /* ---------- more bookmarks ----------
    S.bm is the main one: it is on the front page and moves along as you read, unless S.bmk.s is on. It moves only when the reading started from it. S.bks are the others, which stay where you put them unless f is on (moves as you read). S.bmk is the main one's color and name. */
@@ -1312,7 +1312,7 @@ $('bLoad').onclick=()=>{$('bkF').value='';$('bkF').click()};
 $('bkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;let j=null;try{j=JSON.parse(await f.text())}catch(_){}if(good(j))restore(j);else toast('That file isn’t a backup from this app')};
 
 /* ---------- moving to a new Home Screen icon: iPhones keep each icon's data apart, so it is carried over by copy and paste ---------- */
-const MVX=/^bible-(push-|vn-set$|vn-code$|vn$|rn$|rem-set$|vapid$|files$|file-c|off|text-|mend$|dev$|dirty$|build$|here$|damaged$|at$|open$|helper-at$|vers-at$|votd$|art$|yva$|moved$|tapr?$|cloud-st$)/,MVK=/^bible-(nlt|bb|esv|yv|cloud|helper|vers)/,MVH='BIBLE-MOVE-1:';
+const MVX=/^bible-(push-|vn-set$|vn-code$|vn$|rn$|rem-set$|vapid$|files$|file-c|off|text-|mend$|dev$|dirty$|build$|here$|damaged$|at$|open$|helper-at$|vers-at$|votd$|art$|yva$|moved$|cloud-st$)/,MVK=/^bible-(nlt|bb|esv|yv|cloud|helper|vers)/,MVH='BIBLE-MOVE-1:';
 const homeApp=()=>!!navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 const mvTaken=()=>Object.keys(S.read).length||Object.keys(S.days).length||Object.keys(S.hl).length||S.bm||S.bks.length||S.vd.base||Object.keys(S.vd.days).length;
 function mvPack(){
@@ -2574,7 +2574,7 @@ async function drawVerse(){
 let VO=null;
 async function openVerse(){
   vdDay=VD&&VD.text&&VD.day===dk(new Date())?vdDay:'';await drawVerse();const v=VO=VD;if(!v){toast('Couldn’t load the verse of the day. Check your connection.');return}
-  $('vdR').textContent=v.ref+' '+(v.ab||AB());$('vdT').textContent=v.text||'Couldn’t load the text. Check your connection.';openOv('vd');tapDone('v');
+  $('vdR').textContent=v.ref+' '+(v.ab||AB());$('vdT').textContent=v.text||'Couldn’t load the text. Check your connection.';openOv('vd');
   if(v.text&&v.day===dk(new Date())){if(mulligan('v')&&!S.vd.days[v.day])await useMulligan('v');if(!S.vd.days[v.day]){S.vd.days[v.day]=1;save();const s=verseStreak();toast(s.n===1?'Verse streak started: day 1':s.n.toLocaleString('en-US')+' days in a row')}}drawBolt();
 }
 $('vdC').onclick=openVerse;$('vdB').onclick=openStreak;$('vsG').onclick=()=>useMulligan('v');$('stM').onclick=()=>useMulligan('r');
@@ -2635,38 +2635,6 @@ $('bVn').onclick=async()=>{try{await makeCode()}catch(x){toast('Your iPhone coul
 async function checkPush(){if(hlp()){if(pushOk()&&(remV()||remR())&&Notification.permission==='granted')try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(!s||s.endpoint!==lsGet('bible-push-at','')||lsGet('bible-vn-set','')!==remSig()||lsGet('bible-push-tz','')!==zone())await makeCode()}catch(e){}return}if(!pushOk()||!lsGet('bible-vn-set','')||!(remV()||remR()))return;try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription(),c=JSON.parse(atob(lsGet('bible-vn-code','')));if(!s||s.endpoint!==c.sub.endpoint){lsSet('bible-vn-set','');vdInfo();toast('Reminders need setting up again, in Settings')}}catch(e){}}
 $('vnC').onclick=async()=>{try{await navigator.clipboard.writeText(lsGet('bible-vn-code',''));lsSet('bible-vn-set',remSig());toast('Copied. Now open GitHub')}catch(e){toast('Couldn’t copy. Please try again.')}};
 
-/* An iPhone only follows a tapped notification if the app was fully closed. If it was waiting in the background, it just comes back on its last page and is told nothing.
-   So the app works it out: today's reminder was sent, and is no longer waiting on the phone. Each one counts once a day.
-   v is the verse of the day (opens its page), r is "Read your Bible" (opens the main bookmark). If both are gone, the newer one was it. */
-const TAPK={v:'bible-tap',r:'bible-tapr'},TAPT={v:'votd',r:'read'},tapSeen={},tapAt=k=>k==='v'?remV():remR();let tapAsk=0,tapBusy=false;
-const tapMin=k=>{const v=tapAt(k),n=new Date();return v?n.getHours()*60+n.getMinutes()-(+v.slice(0,2)*60+ +v.slice(2)):-1};
-async function tapList(){const r=await navigator.serviceWorker.getRegistration();return r?await r.getNotifications():null}
-async function tapDone(k,force){
-  if(!pushOk()||!tapAt(k))return;const t=dk(new Date());if(force)lsSet(TAPK[k],t);
-  try{const l=(await tapList()||[]).filter(n=>n.tag===TAPT[k]);if(l.length||tapMin(k)>=10)lsSet(TAPK[k],t);l.forEach(n=>n.close())}catch(e){}
-}
-const tapClear=()=>[...document.querySelectorAll('.ov')].reverse().forEach(o=>{if(!o.hidden&&!['rd','bk','ask'].includes(o.id))closeOv(o.id)});
-async function tapCheck(back){
-  if(back)tapAsk=3;const t=dk(new Date());
-  if(tapBusy||document.hidden||!pushOk()||Notification.permission!=='granted')return;
-  const on=['v','r'].filter(tapAt),due=on.filter(k=>tapMin(k)>=0&&lsGet(TAPK[k],'')!==t);if(!due.length&&!(back&&on.length))return;
-  tapBusy=true;
-  try{
-    const l=await tapList();if(!l)return;const cv=s=>(/\d+:\d+/.exec(s||'')||[''])[0],ref=VD&&VD.day===t?cv(VD.ref):'';
-    on.filter(k=>tapMin(k)<0).forEach(k=>l.filter(n=>n.tag===TAPT[k]).forEach(n=>n.close())); // left from yesterday
-    const gone=due.filter(k=>{const w=l.some(n=>n.tag===TAPT[k]&&(k==='r'||!ref||!cv(n.body)||cv(n.body)===ref));if(w)tapSeen[k]=t;return!w});
-    let hit=gone.filter(k=>tapSeen[k]===t);
-    if(gone.length>hit.length&&tapAsk>0){tapAsk--;
-      if(hlp()){const s=await hGo('/push');hit=gone.filter(k=>tapSeen[k]===t||s[k]===t)}else hit=gone.filter(k=>tapSeen[k]===t||k==='v'&&!S.vd.days[t]);
-      tapAsk=0}
-    if(!hit.length||document.hidden||!$('ask').hidden)return;
-    hit=hit.filter(k=>lsGet(TAPK[k],'')!==t).sort((a,b)=>tapMin(a)-tapMin(b));if(!hit.length)return;
-    if(hit[0]==='v'){if($('vd').hidden){tapClear();await openVerse()}if($('vd').hidden)return}
-    else{tapClear();const p=place();if(p&&!(R&&R.follow&&R.b===p.b&&R.c===p.c)){keepPlace();goPlace()}}
-    for(const k of hit)await tapDone(k,true);
-  }catch(e){}finally{tapBusy=false}
-}
-
 /* ---------- updates load by themselves: checked when you open the app and every minute it is open ---------- */
 let upAt=0,newer='';
 async function checkUpdate(force){
@@ -2683,8 +2651,8 @@ const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 let midT=0;function toMidnight(){clearTimeout(midT);const n=new Date();midT=setTimeout(()=>{tick();toMidnight()},Math.max(50,new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n+30))}
 ['focus','pageshow'].forEach(e=>addEventListener(e,()=>{if(!document.hidden)tick();toMidnight()}));toMidnight();
 function tick(){const t=dk(new Date());if(t!==day){day=t;refresh();drawVerse()}else if(yv()&&++artTry%4===0&&!document.hidden&&(!VD||!VD.text||!$('vdC').querySelector('img')))drawVerse();checkUpdate()}
-setInterval(tick,15000);setInterval(()=>tapCheck(),2000);
-document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tapCheck(true);tick();toMidnight();drawCard();drawBolt();drawVerse();checkUpdate(true);if(d)cloudSoon();if(hlp()&&lsGet('bible-push-at','')&&lsGet('bible-push-tz','')!==zone())checkPush()}});
+setInterval(tick,15000);
+document.addEventListener('visibilitychange',()=>{const d=lsGet('bible-dirty','0')==='1'&&cfg();if(document.hidden){if(d){clearTimeout(cT);push()}}else{tick();toMidnight();drawCard();drawBolt();drawVerse();checkUpdate(true);if(d)cloudSoon();if(hlp()&&lsGet('bible-push-at','')&&lsGet('bible-push-tz','')!==zone())checkPush()}});
 addEventListener('storage',e=>{if(e.key===LSP+KEY){load();refresh()}});
 addEventListener('online',()=>{if(cfg()&&lsGet('bible-dirty','0')==='1')cloudSoon()});
 
@@ -2698,7 +2666,7 @@ refresh();
 const fromVotd=/[?&]votd=1/.test(location.search)&&!!yv();
 if(fromVotd)try{history.replaceState(null,'',location.pathname)}catch(e){}
 const fromRead=/[?&]read=1/.test(location.search);if(fromRead)try{history.replaceState(null,'',location.pathname)}catch(e){}
-if(fromVotd){openVerse();tapDone('v',true)}else{drawVerse();if(fromRead)tapDone('r',true);else setTimeout(()=>tapCheck(true),300)}
+if(fromVotd)openVerse();else drawVerse();
 {const i=lsGet('bible-open','');if(/^\d+$/.test(i)&&+i<66&&view!=='wheel')openBook(+i)}
 if(fromVotd){/* the notification was tapped: the verse wins over where you left off */}
 else if(nlt()){try{const a=JSON.parse(lsGet('bible-at','null'));if(a&&byId[a[0]]&&a[1]>=1&&a[1]<=byId[a[0]].c)fromRead?goPlace():openReader(byId[a[0]],+a[1],+a[2]||0,0,{look:!!a[3],fbs:!!a[4],follow:!!a[5]&&!!S.bm&&S.bm.b===a[0]&&S.bm.c===+a[1]});else if(fromRead)goPlace()}catch(e){}}

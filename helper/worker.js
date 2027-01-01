@@ -143,7 +143,6 @@ async function app(e, name) {
 const PUSH = /(^|\.)(push\.apple\.com|googleapis\.com|mozilla\.com|windows\.com)$/, hm = x => /^([01]\d|2[0-3])[0-5]\d$/.test(x || '') ? x : '';
 async function pushSet(e, p, q, origin) {
   const d = await db(e);
-  if (q.method === 'GET') { const s = await d.prepare('SELECT lv, lr FROM push WHERE code=?').bind(p.code).first(); return json({ v: s && s.lv || '', r: s && s.lr || '' }); } // the day each reminder was last sent
   if (q.method === 'DELETE') { await d.prepare('DELETE FROM push WHERE code=?').bind(p.code).run(); return json({ ok: true }); }
   let j; try { j = await q.json(); const s = j.sub, u = new URL(s.endpoint); if (!(PUSH.test(u.hostname) || e.TEST_PUSH) || unb(s.keys.p256dh).length !== 65 || unb(s.keys.auth).length !== 16) throw 0; new Intl.DateTimeFormat('en-US', { timeZone: j.tz }); } catch { return oops(400, 'sub'); }
   const home = String(j.home || '').startsWith(up(e, 'app')) ? up(e, 'app') : origin + '/p/' + p.code + '/', sub = JSON.stringify({ endpoint: j.sub.endpoint, keys: { p256dh: j.sub.keys.p256dh, auth: j.sub.keys.auth } });
@@ -249,12 +248,12 @@ export default {
     try {
       let m = /^\/admin(?:\/(.*))?$/.exec(u.pathname); if (m) return out(await admin(e, q, m[1] || ''));
       m = /^\/p\/([\w-]{20,30})(\/.*)?$/.exec(u.pathname);
-      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.5 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
+      if (!m) return u.pathname === '/' ? new Response('Bible helper 2.4 is running. Copy this address into the app: Settings, Share this app.', { headers: { 'content-type': 'text/plain; charset=utf-8' } }) : new Response('Not found', { status: 404 });
       const p = await person(e, m[1]), path = m[2] || '';
       if (!path.startsWith('/api/')) { if (!p) return gone(); if (!path) return Response.redirect(u.origin + '/p/' + p.code + '/' + u.search, 302); return await app(e, path.slice(1)); }
       if (!p) return out(oops(410, 'invite'));
       const a = path.slice(5);
-      if (a === 'push' && ['GET', 'POST', 'DELETE'].includes(q.method)) return out(await pushSet(e, p, q, u.origin));
+      if (a === 'push' && (q.method === 'POST' || q.method === 'DELETE')) return out(await pushSet(e, p, q, u.origin));
       if (q.method !== 'GET') return out(oops(405, 'method'));
       if (a === 'me') return out(json(await host(e)));
       if (a.startsWith('nlt/')) return out(await nlt(e, p, a.slice(4), u.searchParams));
