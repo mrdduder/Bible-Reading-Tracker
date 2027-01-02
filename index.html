@@ -756,7 +756,7 @@ body.rdg .toast{bottom:calc(var(--fh,84px) + 8px)}
 
 <script>
 'use strict';
-const BUILD='2.5.19';
+const BUILD='2.5.20';
 const HOST=window.BIBLE_HOST||null; // set when the owner's helper serves the app to someone they invited
 const PREVIEW=!!window.BIBLE_PREVIEW,LSP=window.LSP||'',TEST=!!LSP;
 const $=id=>document.getElementById(id);
@@ -1721,10 +1721,18 @@ async function backAsk(){const p=place(),h=here();if(!p)return;$('toast').hidden
 new ResizeObserver(()=>{const h=document.querySelector('.rd-f').offsetHeight;if(h)document.documentElement.style.setProperty('--fh',h+'px')}).observe(document.querySelector('.rd-f'));
 function showVerse(v){const el=(verses.get(v)||[])[0],box=$('rdC');if(!el)return;box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight*.25;pickVerse(v)}
 function leaveReader(){closeHl();keepPlace();cloudSoon();stopAudio();R=null;rdTurn++;clearTimeout(rdT0);document.body.classList.remove('rdg');lsSet('bible-at','');$('rdC').innerHTML='';stayOn();drawCard()}
+/* iPhones refuse to stay awake unless asked right after a tap, and can take it back at any time, so every tap asks again when it isn't on */
+let waking=false;
 async function stayOn(){
-  const want=!!R&&lsGet('bible-awake','1')==='1'&&!document.hidden;
-  try{if(want&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null});if(!R)stayOn()}else if(!want&&wake){const w=wake;wake=null;await w.release()}}catch(e){wake=null}
+  const want=()=>!!R&&lsGet('bible-awake','1')==='1'&&!document.hidden;
+  if(!navigator.wakeLock||waking)return;
+  if(!want()){if(wake){const w=wake;wake=null;try{await w.release()}catch(e){}}return}
+  if(wake&&!wake.released)return;
+  waking=true;
+  try{const w=await navigator.wakeLock.request('screen');wake=w;w.addEventListener('release',()=>{if(wake===w){wake=null;setTimeout(stayOn,3000)}})}catch(e){wake=null}
+  waking=false;if(wake&&!want())stayOn();
 }
+['touchend','click'].forEach(n=>document.addEventListener(n,()=>{if(R)stayOn()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',stayOn);
 const fill=el=>el.style.setProperty('--v',(el.value-el.min)/(el.max-el.min)*100+'%');
 function openReaderSet(){drawAudioSet();drawAc();$('rdZ').value=lsGet('bible-fs','17');fill($('rdZ'));$('rdK').checked=lsGet('bible-awake','1')==='1';$('rdF').checked=lsGet('bible-nofn','')==='1';$('rdJ').checked=lsGet('bible-red','1')==='1';openOv('rs');$('rs').firstElementChild.scrollTop=0}
@@ -2391,7 +2399,7 @@ $('plL').onclick=()=>skip(-15);$('plF').onclick=()=>skip(15);
 $('plS').onclick=()=>{const i=RATES.indexOf(rate());setRate(i===RATES.length-1?-i:1);drawPlayer();toast('Speed '+rate()+'x')};
 au.addEventListener('playing',()=>{if(A&&A.d&&A.d.bytes)fitVerses()});
 au.addEventListener('loadedmetadata',()=>{if(!A)return;au.playbackRate=rate();if(A.at>1&&A.at<len()-3)au.currentTime=A.at;A.at=0;if(pickV>=0&&A.tm.length)pickVerse(pickV);drawPlayer();fitVerses()});
-au.addEventListener('playing',drawPlayer);
+au.addEventListener('playing',()=>{drawPlayer();stayOn()});
 au.addEventListener('pause',()=>{if(A&&A.url&&len()&&!au.ended)savePos();if(A&&A.url&&!au.ended&&au.readyState>2)A.want=false;drawPlayer()}); // a phone call or the lock screen paused it
 au.addEventListener('error',()=>{if(!A||!A.url||!au.getAttribute('src'))return;const w=A.want;A.want=false;A.err=au.error||{};memo.clear();fmemo.clear();drawPlayer();if(w)toast(auWhy())});
 let posT=0;
@@ -2425,6 +2433,19 @@ au.addEventListener('ended',()=>{
 });
 $('plR').addEventListener('input',()=>{seeking=true;drawPlayer()});
 $('plR').addEventListener('change',()=>{const d=len();if(d){au.currentTime=$('plR').value/1000*d;lastT=au.currentTime;handsOff=0;nowV=-1}seeking=false;drawPlayer()});
+/* a slide the phone cut short must not leave the bar and the clock frozen */
+const endSeek=()=>setTimeout(()=>{if(seeking)$('plR').dispatchEvent(new Event('change'))},120);
+['touchend','touchcancel','pointerup','pointercancel'].forEach(n=>$('plR').addEventListener(n,endSeek,{passive:true}));
+document.addEventListener('visibilitychange',endSeek);
+/* the iPhone can drop the click of a tap (after the screen dims, for one). If a finger taps a bottom button and no click follows, press it anyway, once */
+(()=>{
+  let d=null,t=0,did=null,at=0;const on=p=>{const e=document.elementFromPoint(p.clientX,p.clientY),b=e&&e.closest('.rd-f button');return b&&!b.closest('#hp')&&!b.disabled?b:null},o={capture:true,passive:true};
+  document.addEventListener('touchstart',e=>{did=null;const p=e.touches[0],b=R&&e.touches.length===1?on(p):null;d=b?{b,x:p.clientX,y:p.clientY}:null},o);
+  document.addEventListener('touchmove',e=>{const p=e.touches[0];if(d&&Math.hypot(p.clientX-d.x,p.clientY-d.y)>12)d=null},o);
+  document.addEventListener('touchcancel',()=>{d=null},o);
+  document.addEventListener('touchend',e=>{const k=d;d=null;if(!k||on(e.changedTouches[0])!==k.b)return;clearTimeout(t);t=setTimeout(()=>{if(!R||k.b.disabled)return;k.b.click();did=k.b;at=Date.now()},150)},o);
+  document.addEventListener('click',e=>{if(!e.isTrusted)return;clearTimeout(t);if(did&&did.contains(e.target)&&Date.now()-at<700){did=null;e.stopImmediatePropagation();e.preventDefault()}},true);
+})();
 /* follow along: with verse timings the verse is lit and kept in view; without them the page just drifts at the pace of the reading */
 function mapVerses(){mapSegs();verses=new Map();nowV=-1;$('rdC').querySelectorAll('[data-v]').forEach(el=>{const m=/\.(\d+)[a-z]?(?:-(?:.*\.)?(\d+)[a-z]?)?$/.exec(el.dataset.v);if(!m)return;for(let v=+m[1];v<=+(m[2]||m[1]);v++){if(!verses.has(v))verses.set(v,[]);verses.get(v).push(el)}})}
 /* s is the exact part being read: a title, or one half of a verse */
